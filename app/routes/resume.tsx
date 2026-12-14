@@ -57,7 +57,7 @@ export default function Resume() {
           <h1 className="hero-heading">Product Engineer</h1>
           <a
             className="download-link"
-            href="/humza-khan-resume.pdf?v=20261214"
+            href={`/humza-khan-resume.pdf?v=${__RESUME_PDF_VERSION__}`}
             download="humza-khan-resume.pdf"
           >
             ↓ DOWNLOAD PDF
