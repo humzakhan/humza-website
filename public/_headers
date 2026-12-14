@@ -12,3 +12,9 @@
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+
+/humza-khan-resume.pdf
+  Cache-Control: public, max-age=0, must-revalidate
+
+/cv.html
+  Cache-Control: public, max-age=0, must-revalidate

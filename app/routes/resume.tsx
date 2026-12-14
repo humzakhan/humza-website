@@ -55,7 +55,11 @@ export default function Resume() {
         <section className="hero">
           <p className="eyebrow">— RESUME</p>
           <h1 className="hero-heading">Product Engineer</h1>
-          <a className="download-link" href="/humza-khan-resume.pdf" download>
+          <a
+            className="download-link"
+            href="/humza-khan-resume.pdf?v=20261214"
+            download="humza-khan-resume.pdf"
+          >
             ↓ DOWNLOAD PDF
           </a>
         </section>
