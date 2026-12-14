@@ -1,276 +1,162 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Humza Khan — Resume</title>
-  <meta name="description" content="Humza Khan: product engineer working on AI safety and security for agents, LLM evaluation, and fine-tuning small open models. Python, TypeScript, Go.">
-  <meta name="robots" content="noindex">
-  <style>
-    @page { size: Letter; margin: 0.42in 0.5in; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humza Khan — Resume</title>
+<meta name="description" content="Humza Khan: founding engineer at Verstack, building AI agents, evals and safeguards. Ten years across applied AI, mobile security and financial data.">
+<meta name="robots" content="noindex">
+<style>
+  @page { size: Letter; margin: 0; }
+  @font-face { font-family: "CV Inter"; font-weight: 400; font-display: block; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "CV Inter"; font-weight: 700; font-display: block; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); }
 
-    /* Self-hosted (SIL OFL), so print and PDF match the screen */
-    @font-face { font-family: "CV Lora"; font-weight: 600; font-display: block; src: url("/fonts/lora-latin-600-normal.woff2") format("woff2"); }
-    @font-face { font-family: "CV Inter"; font-weight: 400; font-display: block; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
-    @font-face { font-family: "CV Inter"; font-weight: 600; font-display: block; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); }
-    @font-face { font-family: "CV Geist Mono"; font-weight: 400; font-display: block; src: url("/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); }
-    @font-face { font-family: "CV Geist Mono"; font-weight: 500; font-display: block; src: url("/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #e7e7e7; color-scheme: light; }
+  body { font-family: "CV Inter", Arial, sans-serif; font-size: 9.6pt; line-height: 13.6pt; color: #000; }
 
+  .page { width: 8.5in; height: 11in; margin: 0.35in auto; padding: 0.6in 0.7in; background: #fff;
+          box-shadow: 0 1px 8px rgba(0,0,0,.16); break-after: page; }
+  .page:last-child { break-after: auto; }
 
-    :root {
-      --ink: #000;
-      --soft: #3a3a3a;
-      --rule: #000;
-      --accent: #1d3557;
-      --link: #0645ad;
-      --rail: 0.86in;
-      --gap: 0.16in;
-      --serif: "CV Lora", Georgia, serif;
-      --sans: "CV Inter", "Helvetica Neue", Arial, sans-serif;
-      --mono: "CV Geist Mono", "SFMono-Regular", Menlo, monospace;
-    }
+  a { color: #0645ad; text-decoration: underline; text-decoration-thickness: .5pt; text-underline-offset: 1.5pt; }
+  b { font-weight: 700; }
+  h1 { font-size: 16pt; line-height: 20pt; font-weight: 700; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16pt; }
+  .headline { margin-top: 3pt; }
+  .contact { text-align: right; line-height: 13pt; }
+  .contact span { display: block; }
+  .scope { margin: 1pt 0 1pt; }
+  h2 { font-size: 9.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+       margin: 14pt 0 5pt; padding-bottom: 2pt; border-bottom: .6pt solid #000; }
+  .job { margin-bottom: 9pt; }
+  .job-line { display: flex; justify-content: space-between; gap: 12pt; }
+  ul { margin-top: 2pt; padding-left: 14pt; }
+  li { margin-bottom: 2pt; }
+  p + p { margin-top: 3pt; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { background: #e7e7e7; color-scheme: light; }
-
-    body {
-      font-family: var(--sans);
-      font-size: 8.3pt;
-      line-height: 11.25pt; /* 15px exactly, so screen and print lay out identically */
-      color: var(--ink);
-      font-feature-settings: "tnum" 1, "cv11" 1;
-    }
-
-    .page {
-      width: 8.5in;
-      min-height: 11in;
-      margin: 0.4in auto;
-      padding: 0.42in 0.5in;
-      background: #fff;
-      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.16);
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: underline;
-      text-decoration-thickness: 0.5pt;
-      text-underline-offset: 1.6pt;
-    }
-    strong { font-weight: 600; }
-    .metric { font-weight: 600; color: var(--accent); }
-
-    /* Header: name left, contact stacked right */
-    header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: var(--gap);
-      padding-bottom: 7pt;
-      border-bottom: 1.2pt solid var(--accent);
-    }
-    h1 {
-      color: var(--accent);
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 24pt;
-      line-height: 1;
-      letter-spacing: -0.01em;
-    }
-    .headline {
-      margin-top: 5pt;
-      font-size: 9.2pt;
-      color: var(--soft);
-    }
-    .contact {
-      font-family: var(--mono);
-      font-size: 7.4pt;
-      line-height: 1.55;
-      text-align: right;
-      color: var(--soft);
-    }
-    .contact span { display: block; }
-    .contact .sep { display: none; }
-
-    /* Sections: label in the left rail, content on the right */
-    section {
-      display: grid;
-      grid-template-columns: var(--rail) 1fr;
-      gap: var(--gap);
-      padding: 7pt 0;
-      border-bottom: 0.5pt solid var(--rule);
-    }
-    section:last-of-type { border-bottom: none; }
-    h2 {
-      font-family: var(--sans);
-      font-weight: 600;
-      font-size: 7pt;
-      text-transform: uppercase;
-      padding-top: 1.6pt;
-      color: var(--accent);
-    }
-
-    .lede { font-size: 8.6pt; line-height: 12pt; }
-
-    /* Numbered interests, echoing the site */
-    ol.interests { list-style: none; display: grid; gap: 2.4pt; }
-    ol.interests li { display: grid; grid-template-columns: 18pt 1fr; }
-    .num { font-family: var(--mono); font-size: 7.2pt; padding-top: 1.2pt; color: var(--accent); }
-
-    /* Roles */
-    .role + .role { margin-top: 5.5pt; }
-    .role-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10pt;
-      margin-bottom: 1.5pt;
-    }
-    .role-title { font-family: var(--serif); font-weight: 600; font-size: 10pt; }
-    .role-org { color: var(--soft); }
-    .when { font-family: var(--mono); font-size: 7.2pt; white-space: nowrap; color: var(--accent); }
-
-    /* Hanging dash kept in normal flow: positioned bullets get written to the PDF out of reading order */
-    ul { list-style: none; }
-    ul li {
-      padding-left: 10pt;
-      text-indent: -10pt;
-      margin-bottom: 2pt;
-    }
-    ul li::before {
-      content: "–";
-      display: inline-block;
-      width: 10pt;
-      text-indent: 0;
-      color: var(--soft);
-    }
-
-    /* Projects */
-    .projects li { padding-left: 0; text-indent: 0; margin-bottom: 2.5pt; }
-    .projects li::before { content: none; }
-    .proj { font-weight: 600; }
-    .lang { font-family: var(--mono); font-size: 7pt; color: var(--soft); }
-
-    footer {
-      margin-top: 6pt;
-      padding-top: 6pt;
-      border-top: 1.2pt solid var(--accent);
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 7.2pt;
-      color: var(--soft);
-    }
-
-    @media print {
-      html { background: none; }
-      .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
-    }
-  </style>
+  @media print { html { background: none; } .page { margin: 0; box-shadow: none; } }
+</style>
 </head>
 <body>
-<main class="page">
 
+<div class="page">
   <header>
     <div>
       <h1>Humza Khan</h1>
-      <p class="headline">Product Engineer · AI safety &amp; security for agents · LLM evaluation · Learning to fine-tune</p>
+      <p class="headline">Founding Engineer · AI agents, evals and safeguards</p>
+      <p>Montréal, Canada</p>
     </div>
     <p class="contact">
-      <span>Montréal, Canada</span><span class="sep"> · </span>
-      <span><a href="mailto:hello@humza.io">hello@humza.io</a></span><span class="sep"> · </span>
-      <span><a href="https://humza.io/resume">humza.io/resume</a></span><span class="sep"> · </span>
-      <span><a href="https://github.com/humzakhan">github.com/humzakhan</a></span><span class="sep"> · </span>
+      <span><a href="mailto:hello@humza.io">hello@humza.io</a></span>
+      <span><a href="https://humza.io/resume">humza.io/resume</a></span>
+      <span><a href="https://github.com/humzakhan">github.com/humzakhan</a></span>
       <span><a href="https://www.linkedin.com/in/humzakhaan/">linkedin.com/in/humzakhaan</a></span>
     </p>
   </header>
 
-  <section>
-    <h2>Summary&nbsp;</h2>
-    <p class="lede">
-      Self-taught product engineer who started programming by running multiplayer game servers as a teenager; a decade of experience across financial data, mobile security, and applied AI.
-      Currently founding engineer at Verstack, building its AI agents, evals and safeguards. Moving into
-      empirical AI safety research; available full-time January–April 2027.
-    </p>
-  </section>
+  <h2>Summary</h2>
+  <p>Founding engineer at <a href="https://verstack.ai">Verstack</a>, building AI agents, evals and safeguards. Self-taught product engineer with ten years across applied AI, mobile security and financial data. I own systems end to end, from ambiguous requirements to production, and I care most about making AI agents behave reliably under real-world and adversarial inputs.</p>
 
-  <section>
-    <h2>Research Interests&nbsp;</h2>
-    <ol class="interests">
-      <li><span class="num">01.&nbsp;</span><span><strong>AI safety &amp; security for agents.</strong> Adversarial robustness and AI control: keeping agents controllable under hostile inputs, and measuring how often defenses hold.</span></li>
-      <li><span class="num">02.&nbsp;</span><span><strong>Specialised local models.</strong> Fine-tuning small open models for narrow, high-stakes tasks, evaluated against frontier baselines.</span></li>
-      <li><span class="num">03.&nbsp;</span><span><strong>Autonomous workflows with provenance.</strong> Agent outputs a human can verify and replay, from source to claim.</span></li>
-    </ol>
-  </section>
+  <h2>Experience</h2>
 
-  <section>
-    <h2>Education&nbsp;</h2>
-    <p>Self-taught; left university to build full-time. AWS Certified Solutions Architect – Associate · Y Combinator Startup School '18.</p>
-  </section>
-
-  <section>
-    <h2>Experience&nbsp;</h2>
-    <div>
-      <div class="role">
-        <div class="role-head"><p><span class="role-title">Founding Engineer</span> <span class="role-org">· Verstack (AI for residential property operations)</span></p><span class="when">&nbsp;Apr 2026 – Present</span></div>
-        <ul>
-          <li>Built the spatial intelligence pipeline: phone walk-throughs become AI findings pinned to room, timestamp and video frame, raising issues caught from <span class="metric">56%</span> to <span class="metric">92%</span>.</li>
-          <li>Built an automations engine that turns one plain-English sentence into a validated, scheduled AI workflow with approval on risky steps.</li>
-          <li>Built the AI agent across work orders, vendors, inspections and quotes, answering in <span class="metric">15</span> rich output types grounded in live data.</li>
-          <li>Cut mobile launch time <span class="metric">54%</span> (<span class="metric">3.7s → 1.7s</span>) and manager API p95 latency <span class="metric">48%</span>, and shipped an offline-first app for every role.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-head"><p><span class="role-title">Senior Software Engineer</span> <span class="role-org">· Integral (AI accounting platform)</span></p><span class="when">&nbsp;Apr 2024 – Sep 2025</span></div>
-        <ul>
-          <li>Owned the ingestion pipeline as the platform grew from crypto to small-business accounting: built the source integrations, deduplicated transactions across overlapping feeds to raise data quality, and used AI heavily to build the pipelines (FastAPI, SQLAlchemy).</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-head"><p><span class="role-title">Senior Software Engineer</span> <span class="role-org">· <a href="https://www.lookout.com/">Lookout</a> (mobile security)</span></p><span class="when">&nbsp;Aug 2022 – Feb 2024</span></div>
-        <ul>
-          <li>Redesigned the ingestion service feeding the mobile security graph for <span class="metric">~12M devices</span> (<span class="metric">$60K/yr</span> saved); separately cut API latency <span class="metric">55%</span> and infrastructure spend <span class="metric">30%</span>.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-head"><p><span class="role-title">Full Stack Engineer</span> <span class="role-org">· <a href="https://revelate.co/">Revelate</a> (financial data)</span></p><span class="when">&nbsp;Mar 2019 – Jul 2022</span></div>
-        <ul>
-          <li>Built and scaled a real-time trade-analytics engine processing <span class="metric">200–400M messages/day</span> across NYSE, NASDAQ, and TSX (Java, Kafka, Spark, Airflow); cut metrics delivery from 30 to 12 minutes.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-head"><p><span class="role-title">Principal Consultant</span> <span class="role-org">· Self-employed</span></p><span class="when">&nbsp;May 2016 – Feb 2019</span></div>
-        <ul>
-          <li>Took SaaS, telecom, and fintech products from ambiguous requirements to shipped MVPs, owning architecture end to end. Earlier: full-stack roles, 2015–2018.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Latest Projects&nbsp;</h2>
-    <div>
-    <ul class="projects">
-      <li><span class="proj">Fine-Tuned Statement Extraction</span> <span class="lang">Python · in progress</span> · Supervised fine-tuning (LoRA) of small open models on bilingual bank statements, to be benchmarked against Qwen3.5-4B and NuExtract3; synthetic ground truth; sandboxed pipeline that treats PDF text as untrusted.</li>
-      <li><span class="proj">Provenant</span> <span class="lang">Go · <a href="https://provenant.sh/">provenant.sh</a></span> · Provenance layer for agent outputs: fail-closed reads, schema-first validation, deterministic replay.</li>
-      <li><span class="proj">Fauxbooks</span> <span class="lang">Go · <a href="https://fauxbooks.xyz/">fauxbooks.xyz</a></span> · Reconcilable synthetic accounting datasets, byte-identical across platforms, for testing financial pipelines and models.</li>
+  <div class="job">
+    <div class="job-line"><span><b>Founding Engineer</b>, <a href="https://verstack.ai">Verstack</a> (AI for residential property operations)</span><span>Apr 2026 – Present</span></div>
+    <p class="scope">Own engineering end to end, from architecture to production, across web, mobile and AI.</p>
+    <ul>
+      <li>Built the spatial intelligence pipeline: phone walk-throughs become AI findings pinned to room, timestamp and video frame, <b>raising issues caught from 56% to 92%</b>.</li>
+      <li>Built an automations engine that turns one plain-English sentence into a validated, scheduled AI workflow, with human approval on risky steps.</li>
+      <li>Built the AI agent across work orders, vendors, inspections and quotes, answering in 15 rich output types grounded in live data.</li>
+      <li>Made the mobile app <b>launch 54% faster (3.7s to 1.7s)</b> and cut server response times 48%.</li>
+      <li>Shipped an offline-first mobile app for every role, so <b>inspections keep working without signal</b>.</li>
     </ul>
-    </div>
-  </section>
+  </div>
 
-  <section>
-    <h2>Toolkit&nbsp;</h2>
-    <p>Python, TypeScript, Go · Claude Code (Opus, Sonnet), Codex · Promptfoo, DeepEval, LLM-as-judge · Qwen, NuExtract · Temporal, Postgres, Kafka, AWS</p>
-  </section>
+  <div class="job">
+    <div class="job-line"><span><b>Senior Software Engineer</b>, Integral (AI accounting platform)</span><span>Apr 2024 – Sep 2025</span></div>
+    <ul>
+      <li>Owned the ingestion pipeline end to end, turning transactions from many sources into one accounting-ready ledger (FastAPI, SQLAlchemy).</li>
+      <li>Built the source integrations that <b>carried the product from crypto accounting to small and mid-sized businesses</b>.</li>
+      <li>Deduplicated transactions across overlapping feeds, <b>keeping customers' books accurate</b>.</li>
+    </ul>
+  </div>
 
+  <div class="job">
+    <div class="job-line"><span><b>Senior Software Engineer</b>, <a href="https://www.lookout.com/">Lookout</a> (mobile security)</span><span>Aug 2022 – Feb 2024</span></div>
+    <ul>
+      <li>Redesigned the core ingestion service behind the mobile security platform for ~12M devices, <b>saving $60K a year</b>.</li>
+      <li><b>Cut client-facing API latency 55%</b> with batched requests and database partitioning, and infrastructure spend 30%.</li>
+      <li>Automated compliance workflows, <b>returning 6–8 engineering hours a week per person</b> to product work.</li>
+      <li>Stood up Datadog observability, lifting system visibility 35–45% with cross-channel alerting.</li>
+    </ul>
+  </div>
 
-  <footer>
-    Full resume and case studies at <a href="https://humza.io/resume">humza.io/resume</a> · <a href="https://humza.io/works">humza.io/works</a>
-  </footer>
+  <div class="job">
+    <div class="job-line"><span><b>Full Stack Engineer</b>, <a href="https://revelate.co/">Revelate</a> (financial data)</span><span>Mar 2019 – Jul 2022</span></div>
+    <ul>
+      <li>Built and scaled a real-time trade-analytics engine <b>processing 200–400M messages a day</b> across NYSE, NASDAQ and TSX (Java, Kafka, Spark).</li>
+      <li><b>Cut metrics delivery from 30 to 12 minutes</b> by reworking the data store and orchestration (Airflow, Athena, Kudu).</li>
+      <li>Shipped a real-time data table for CME Group with filtering and infinite scroll, <b>contributing to new ARR</b>.</li>
+      <li>Protected query-engine costs with a circuit breaker on runaway queries.</li>
+    </ul>
+  </div>
+</div>
 
-</main>
+<div class="page">
+  <div class="job">
+    <div class="job-line"><span><b>Principal Consultant</b>, Self-employed</span><span>May 2016 – Feb 2019</span></div>
+    <ul>
+      <li>Delivered a SaaS MVP to launch as lead engineer across backend, infrastructure, frontend and product. The client called it <b>"the sole reason it was delivered successfully."</b></li>
+      <li>Took a UK telecom leader's fibre-optic product from concept to MVP on an aggressive timeline, owning architecture and build.</li>
+      <li>Kept a <b>100% five-star record</b> across every engagement, with work delivered ahead of deadline (<a href="https://www.upwork.com/freelancers/~01da283dbe40c60c70">client reviews on Upwork</a>).</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-line"><span><b>Full Stack Web Developer</b>, Muballigh Travels</span><span>Nov 2016 – Jan 2018</span></div>
+    <ul>
+      <li>Digitised core manual operations with custom web tooling.</li>
+      <li>Built the REST APIs (Node.js, ASP.NET Web API) and the React client on top of them.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-line"><span><b>Intern Web Developer</b>, Geneve Travel &amp; Tours</span><span>May 2015 – Aug 2016</span></div>
+    <ul>
+      <li>Shipped responsive front-ends and back-end services from client requirements.</li>
+      <li>Reworked the CMS user experience to lift engagement.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <ul>
+    <li>Fine-Tuned Statement Extraction (Python, in progress): LoRA fine-tuning of small open models on bilingual bank statements, benchmarked against Qwen3.5-4B and NuExtract3, in a sandboxed pipeline that treats PDF text as untrusted.</li>
+    <li><a href="https://provenant.sh/">Provenant</a> (Go): provenance layer for agent outputs with fail-closed reads, schema-first validation and deterministic replay.</li>
+    <li><a href="https://fauxbooks.xyz/">Fauxbooks</a> (Go): reconcilable synthetic accounting datasets, byte-identical across platforms.</li>
+    <li><a href="https://syndic.dev">Syndic</a>: mobile orchestration for cloud coding agents, with goals, templates and scheduled workflows.</li>
+  </ul>
+
+  <h2>Current Focus</h2>
+  <ul>
+    <li>Agent security: keeping agents controllable under hostile inputs, and measuring how often defenses hold.</li>
+    <li>Small specialised models: fine-tuning small open models for narrow, high-stakes tasks, evaluated against frontier baselines.</li>
+    <li>Verifiable agent outputs: results a human can check and replay, from source to claim.</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <p>Languages: Python, TypeScript, Go, Java</p>
+  <p>AI: Claude Code (Opus, Sonnet), Codex (Astra, Sol), Promptfoo, DeepEval, LLM-as-judge, Qwen, NuExtract</p>
+  <p>Data and infrastructure: Temporal, Postgres, Kafka, Spark, Airflow, AWS, Datadog</p>
+
+  <h2>Education and Certifications</h2>
+  <p>Self-taught; left university to build full-time.</p>
+  <p>AWS Certified Solutions Architect – Associate · Y Combinator Startup School 2018</p>
+
+  <h2>Languages</h2>
+  <p>English (fluent) · French (conversational)</p>
+
+  <p style="margin-top:14pt">Full resume and case studies: <a href="https://humza.io/resume">humza.io/resume</a> · <a href="https://humza.io/works">humza.io/works</a></p>
+</div>
+
 </body>
 </html>
