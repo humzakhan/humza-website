@@ -117,15 +117,15 @@ export default function Resume() {
 
             <section className="section">
               <p className="section-label">— HOW I WORK WITH AI</p>
-              <p className="ai-intro">I mostly use Claude: Opus to plan, Sonnet to build. OpenAI models handle the grunt work. <span>(Claude Code / Codex)</span></p>
+              <p className="ai-intro">I pair Claude with OpenAI models: Opus and Astra plan, Sonnet and Sol build. <span>(Claude Code / Codex)</span></p>
               <dl className="ai-spec">
                 <div className="ai-row">
                   <dt>Planning</dt>
-                  <dd>Opus 5.5</dd>
+                  <dd>Opus 5.5 · GPT-6.3 Astra (high)</dd>
                 </div>
                 <div className="ai-row">
                   <dt>Building</dt>
-                  <dd>Sonnet 5.5</dd>
+                  <dd>Sonnet 5.5, alongside GPT-6.2 Sol (high)</dd>
                 </div>
                 <div className="ai-row">
                   <dt>Review</dt>
