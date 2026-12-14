@@ -1,12 +1,17 @@
 import { reactRouter } from "@react-router/dev/vite";
 import { cloudflareDevProxy } from "@react-router/dev/vite/cloudflare";
 import { defineConfig } from "vite";
-import { createReadStream, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { resolve, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ServerResponse } from "node:http";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const resumePdfVersion = createHash("sha256")
+  .update(readFileSync(resolve(__dirname, "public", "humza-khan-resume.pdf")))
+  .digest("hex")
+  .slice(0, 10);
 
 function staticHtmlPlugin() {
   return {
@@ -35,6 +40,9 @@ function staticHtmlPlugin() {
 
 export default defineConfig({
   plugins: [cloudflareDevProxy(), reactRouter(), staticHtmlPlugin()],
+  define: {
+    __RESUME_PDF_VERSION__: JSON.stringify(resumePdfVersion),
+  },
   resolve: {
     alias: {
       "~": resolve(__dirname, "app"),
