@@ -161,7 +161,7 @@ export default function Resume() {
                   <span className="job-title-note">(AI for residential property operations)</span>
                 </h2>
                 <p className="job-meta job-meta-lead">
-                  <span className="org">Founding Engineer</span> · Apr 2026 — Present · Leads engineering end to end
+                  <span className="org">Founding Engineer</span> · Oct 2025 — Present · Leads engineering end to end
                 </p>
                 <ul className="job-bullets">
                   <li>Built the spatial intelligence pipeline: phone walk-throughs become AI findings pinned to room, timestamp and video frame, raising issues caught from <strong>56%</strong> to <strong>92%</strong>.</li>
