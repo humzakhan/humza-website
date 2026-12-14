@@ -36,7 +36,7 @@ Every page is available as Markdown: request it with \`Accept: text/markdown\` o
 
 - [Home](${mdUrl("/")}): Overview of Humza Khan, a product engineer in Montréal, Canada.
 - [Works](${mdUrl("/works")}): Projects across AI agent safeguards, LLM evaluation, trade analytics at 200-400M messages per day, and open-source Go tools.
-- [Resume](${mdUrl("/resume")}): Experience, tech stack and recognition. [PDF version](${SITE_URL}/humza-khan-resume.pdf).
+- [Resume](${mdUrl("/resume")}): Experience, tech stack and recognition. [PDF version](${SITE_URL}/humza-khan-resume.pdf?v=20261214).
 - [Writings](${mdUrl("/writings")}): Essays and notes on AI agents, verifying AI-generated code, LLM evaluation and production systems.
 - [Blog](${mdUrl("/blog/")}): Full-text essays on AI engineering.`,
     `## Blog\n\n${postLines.length ? postLines.join("\n") : "- No posts yet."}`,
