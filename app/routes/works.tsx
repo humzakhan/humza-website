@@ -28,7 +28,7 @@ export const meta: MetaFunction = () => [
         { "@type": "ListItem", position: 1, name: "Real-Time Trade Analytics", description: "Sub-15-minute analytics over every trade on NYSE, NASDAQ, and TSX." },
         { "@type": "ListItem", position: 2, name: "Ingestion Redesign", description: "Rebuilt the pipeline feeding a mobile security graph for 12M devices." },
         { "@type": "ListItem", position: 3, name: "Crypto-Native Payments", description: "A neobank MVP that let freelancers get paid through a single link, settled on-chain in USDC." },
-        { "@type": "ListItem", position: 4, name: "Stealth", description: "Spatial intelligence that turns ordinary captures of physical spaces into 3D maps models can reason over." },
+        { "@type": "ListItem", position: 4, name: "Verstack", url: "https://verstack.ai", description: "Inspection and maintenance coordination for residential property operators, with AI findings pinned to room, time and video frame." },
         { "@type": "ListItem", position: 5, name: "Syndic", url: "https://syndic.dev", description: "Mobile control plane for AI coding agents, running on the subscriptions you already pay for." },
         {
           "@type": "ListItem",
@@ -355,76 +355,76 @@ export default function Works() {
           </div>
         </section>
 
-        {/* Chapter 02: Building Now — Stealth + Syndic flagships */}
+        {/* Chapter 02: Building Now — Verstack + Syndic flagships */}
         <section className="chapter-section">
           <p className="chapter-eyebrow">— 02 · BUILDING NOW</p>
           <div className="tile-grid">
 
-            {/* Flagship tile: Stealth */}
+            {/* Flagship tile: Verstack */}
             <div
               className="tile tile-flagship"
-              data-case="stealth"
-              onClick={() => toggleCase("stealth")}
+              data-case="verstack"
+              onClick={() => toggleCase("verstack")}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCase("stealth"); } }}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCase("verstack"); } }}
             >
               <div className="tile-flagship-top">
-                <span className="tile-tag">SPATIAL INTELLIGENCE · STEALTH</span>
+                <span className="tile-tag">PROPERTY OPERATIONS · AI</span>
                 <span className="tile-role-chip">Founding engineer</span>
               </div>
-              <h2 className="tile-name">Stealth</h2>
-              <p className="tile-desc">Spatial intelligence that turns ordinary captures of physical spaces into 3D maps models can reason over, cutting the on-site work those spaces need.</p>
-              <div className="tile-stat-row tile-stat-row--text">
+              <h2 className="tile-name">Verstack</h2>
+              <p className="tile-desc">Inspection and maintenance coordination for residential property operators: walk a unit on your phone, get AI findings with evidence, and route every repair to the right trade.</p>
+              <div className="tile-stat-row">
                 <div className="tile-stat">
-                  <span className="tile-stat-value">3D</span>
-                  <span className="tile-stat-label">SPATIAL MAPS</span>
+                  <span className="tile-stat-value">56→92%</span>
+                  <span className="tile-stat-label">ISSUES CAUGHT</span>
                 </div>
                 <div className="tile-stat">
-                  <span className="tile-stat-value">Capture once</span>
-                  <span className="tile-stat-label">ACT REMOTELY</span>
+                  <span className="tile-stat-value">−54%</span>
+                  <span className="tile-stat-label">APP LAUNCH TIME</span>
                 </div>
               </div>
               <div className="tile-footer">
-                <span>in stealth</span>
+                <span>verstack.ai</span>
                 <span className="tile-cta">read <span>→</span></span>
               </div>
             </div>
 
-            {/* Case: Stealth */}
-            <div className={`case${openCase === "stealth" ? " open" : ""}`} id="case-stealth">
+            {/* Case: Verstack */}
+            <div className={`case${openCase === "verstack" ? " open" : ""}`} id="case-verstack">
               <button className="case-close" onClick={(e) => { e.stopPropagation(); closeCase(); }} aria-label="Close case study">×</button>
               <div className="case-inner">
                 <div className="case-header">
                   <p className="case-eyebrow">— BUILDING NOW</p>
-                  <h2 className="case-title">Stealth</h2>
-                  <p className="case-tagline">Teaching machines to understand physical space, so the physical world needs fewer visits.</p>
+                  <h2 className="case-title">Verstack</h2>
+                  <p className="case-tagline">AI that turns a unit walk-through into evidence-backed repairs.</p>
                 </div>
                 <div className="case-grid">
                   <div>
                     <p className="case-cell-label">PROBLEM</p>
-                    <p className="case-cell-text">Most decisions about a physical space still need someone to be there to look, measure and record, and then to go back when something was missed. That works for one building and falls apart across thousands.</p>
+                    <p className="case-cell-text">Property operators still inspect units on paper and chase repairs by hand. Findings get lost between the walk-through, the manager and the trade who fixes them.</p>
                   </div>
                   <div>
                     <p className="case-cell-label">APPROACH</p>
-                    <p className="case-cell-text">We're building spatial intelligence: models that turn casual captures into structured 3D representations, and the systems to store, index and query those spaces like any other data.</p>
+                    <p className="case-cell-text">A spatial intelligence pipeline pins every AI finding to its room, timestamp and video frame. An in-product agent answers questions across the operator&apos;s data, and plain-English automations run the follow-up.</p>
                   </div>
                   <div>
                     <p className="case-cell-label">OUTCOME</p>
-                    <p className="case-cell-text">A space captured once can be understood, compared over time and acted on remotely, so the physical work shrinks to the visits that matter.</p>
+                    <p className="case-cell-text">In a pilot eval, issues caught rose from 56% to 92%. Mobile launch time fell 54%, and managers act on evidence instead of notes.</p>
                   </div>
                 </div>
                 <div className="case-section">
                   <p className="case-section-label">— THE DETAIL</p>
                   <div className="case-section-body">
-                    <p>I'm the founding engineer and lead engineering end to end, from the model pipeline to the systems behind it. We're in stealth, so I'm keeping the specifics light. The problems I spend my days on are reconstructing 3D scenes from imperfect capture, grounding model outputs in physical locations, and keeping a spatial record queryable as the space changes.</p>
-                    <p>Because the models read untrusted video, audio, and documents, much of my work is keeping them honest: treating that input as data, suppressing findings that can't cite a time and place, and measuring the model against human-labelled references.</p>
+                    <p>I&apos;m the founding engineer and lead engineering end to end. I built the spatial intelligence pipeline, an automations engine that turns one plain-English sentence into a validated, scheduled AI workflow, and an agent that answers in 15 rich output types grounded in live data.</p>
+                    <p>Because the models read untrusted video and records, much of my work is keeping them honest: treating that input as data, dropping findings that can&apos;t cite a time and place, asking a manager before risky actions, and measuring the model against human-labelled references.</p>
                   </div>
                 </div>
                 <div className="case-section">
                   <p className="case-section-label">— LINKS</p>
                   <div className="case-links">
-                    <p className="case-section-body">More when we launch. If you're working on spatial AI, <a className="project-link" href="mailto:hello@humza.io">I'd like to hear from you</a>.</p>
+                    <p className="case-section-body">See it live at <a className="project-link" href="https://verstack.ai" target="_blank" rel="noopener noreferrer">verstack.ai <span className="ext">↗</span></a>.</p>
                   </div>
                 </div>
               </div>

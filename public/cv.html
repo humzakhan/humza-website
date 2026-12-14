@@ -188,7 +188,7 @@
     <h2>Summary&nbsp;</h2>
     <p class="lede">
       Self-taught product engineer who started programming by running multiplayer game servers as a teenager; a decade of experience across financial data, mobile security, and applied AI.
-      Currently a founding engineer at a multimodal AI startup, focused on evaluation and safeguards. Moving into
+      Currently founding engineer at Verstack, building its AI agents, evals and safeguards. Moving into
       empirical AI safety research; available full-time January–April 2027.
     </p>
   </section>
@@ -211,12 +211,12 @@
     <h2>Experience&nbsp;</h2>
     <div>
       <div class="role">
-        <div class="role-head"><p><span class="role-title">Founding Engineer</span> <span class="role-org">· Stealth startup (spatial intelligence, multimodal AI)</span></p><span class="when">&nbsp;Apr 2026 – Present</span></div>
+        <div class="role-head"><p><span class="role-title">Founding Engineer</span> <span class="role-org">· Verstack (AI for residential property operations)</span></p><span class="when">&nbsp;Apr 2026 – Present</span></div>
         <ul>
-          <li>Lead engineering end to end for a multimodal LLM pipeline (video, audio, documents) producing spatially grounded findings; built primarily in Python (Temporal, pydantic, OpenCV).</li>
-          <li>Ran a pilot eval of a video-language model against a human-labelled reference: a prompt matrix with 5 repeated runs and consensus-of-3 raised the share of labelled issues caught from <span class="metric">56%</span> to <span class="metric">92%</span>. Showed the baseline was stably wrong, not noisy, and traced a false positive repeated in 4 of 5 runs.</li>
-          <li>Kept the model advisory where its output affects people's money: findings lacking a timestamp, source capture, or lease basis are dropped, unsupported dollar estimates are suppressed, injected instructions in model output are filtered, and weak evidence goes to a human who makes the final call.</li>
-          <li>Isolated each customer's homes and footage: fail-closed tenant scoping at the data layer, short-lived scoped storage URLs, revocable share links that never expose raw video, and a hash-chained, append-only audit log.</li>
+          <li>Built the spatial intelligence pipeline: phone walk-throughs become AI findings pinned to room, timestamp and video frame, raising issues caught from <span class="metric">56%</span> to <span class="metric">92%</span>.</li>
+          <li>Built an automations engine that turns one plain-English sentence into a validated, scheduled AI workflow with approval on risky steps.</li>
+          <li>Built the AI agent across work orders, vendors, inspections and quotes, answering in <span class="metric">15</span> rich output types grounded in live data.</li>
+          <li>Cut mobile launch time <span class="metric">54%</span> (<span class="metric">3.7s → 1.7s</span>) and manager API p95 latency <span class="metric">48%</span>, and shipped an offline-first app for every role.</li>
         </ul>
       </div>
 
