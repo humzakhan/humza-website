@@ -24,7 +24,7 @@ Every page is available as Markdown: request it with \`Accept: text/markdown\` o
     `## Key facts
 
 - Location: Montréal, Québec, Canada
-- Current role: Founding Engineer at a stealth spatial-intelligence startup (since April 2026)
+- Current role: Founding Engineer at [Verstack](https://verstack.ai), AI for residential property inspection and maintenance (since April 2026)
 - Past roles: Senior Software Engineer at Integral (2024-2025); Senior Software Engineer at Lookout (2022-2024); Full Stack Engineer at Revelate (2019-2022); earlier consulting
 - Stack: Python, TypeScript, Go, Postgres, pgvector, React, Next.js; also experienced with Java, Scala, Kafka, AWS, Terraform
 - Focus: AI agents, LLM evaluation, AI safety and safeguards, distributed systems, financial data platforms

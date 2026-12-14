@@ -10,7 +10,7 @@ export const meta: MetaFunction = () => [
     path: "/resume",
     title: "Humza Khan Resume | Founding & Software Engineer",
     description:
-      "Resume of Humza Khan, software engineer in Montréal: founding engineer, ex-Lookout, Revelate and Integral. Distributed systems, fintech data, AI evals.",
+      "Resume of Humza Khan, software engineer in Montréal: founding engineer at Verstack, ex-Lookout, Revelate and Integral. AI agents, evals, distributed systems.",
     type: "profile",
   }),
   jsonLd({
@@ -20,7 +20,7 @@ export const meta: MetaFunction = () => [
     name: "Humza Khan Resume",
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": PERSON_ID },
-    dateModified: "2026-10-19",
+    dateModified: "2026-12-14",
     inLanguage: "en-CA",
   }),
 ];
@@ -157,18 +157,17 @@ export default function Resume() {
 
               <article className="job">
                 <h2 className="job-title">
-                  Stealth startup
-                  <span className="job-title-note">(spatial intelligence)</span>
+                  <a className="org" href="https://verstack.ai" target="_blank" rel="noopener noreferrer">Verstack <span className="ext">↗</span></a>
+                  <span className="job-title-note">(AI for residential property operations)</span>
                 </h2>
                 <p className="job-meta job-meta-lead">
                   <span className="org">Founding Engineer</span> · Apr 2026 — Present · Leads engineering end to end
                 </p>
                 <ul className="job-bullets">
-                  <li>Building spatial intelligence that maps and understands physical spaces, reducing the on-site work it takes to manage them at scale.</li>
-                  <li>Designed the pipeline from capture to 3D reconstruction to spatially grounded model outputs, with every finding anchored to where it occurred.</li>
-                  <li>Hardened the multimodal model pipeline (video, audio, documents) against prompt injection: untrusted evidence is delimited as data, and any finding without a timestamp, location, and cited basis is suppressed.</li>
-                  <li>Ran a pilot eval of a video-language model against human labels, across a prompt matrix with repeated runs and consensus-of-3: raised the share of labelled issues caught from <strong>56%</strong> to <strong>92%</strong>, and isolated a false positive the model repeated in 4 of 5 runs.</li>
-                  <li>Turned a multi-day manual workflow into minutes.</li>
+                  <li>Built the spatial intelligence pipeline: phone walk-throughs become AI findings pinned to room, timestamp and video frame, raising issues caught from <strong>56%</strong> to <strong>92%</strong>.</li>
+                  <li>Built an automations engine that turns one plain-English sentence into a validated, scheduled AI workflow with approval on risky steps.</li>
+                  <li>Built the AI agent across work orders, vendors, inspections and quotes, answering in <strong>15</strong> rich output types grounded in live data.</li>
+                  <li>Cut mobile launch time <strong>54%</strong> (<strong>3.7s → 1.7s</strong>) and manager API p95 latency <strong>48%</strong>, and shipped an offline-first app for every role.</li>
                 </ul>
               </article>
 
