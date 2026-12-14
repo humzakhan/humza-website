@@ -30,19 +30,19 @@ writer = PdfWriter(clone_from=raw)
 writer.add_metadata({
     "/Title": "Humza Khan — Resume",
     "/Author": "Humza Khan",
-    "/Subject": "Resume: product engineer, AI safety and security for agents, LLM evaluation",
-    "/Keywords": "AI safety, AI control, adversarial robustness, LLM evaluation, prompt injection, fine-tuning, Python",
+    "/Subject": "Resume: founding engineer building AI agents, evals and safeguards",
+    "/Keywords": "AI agents, LLM evaluation, agent security, fine-tuning, Python, TypeScript, Go",
 })
 with open(out, "wb") as f:
     writer.write(f)
 
 reader = PdfReader(out)
 problems = []
-if len(reader.pages) != 1:
-    problems.append(f"expected 1 page, got {len(reader.pages)}")
+if len(reader.pages) != 2:
+    problems.append(f"expected 2 pages, got {len(reader.pages)}")
 if "/StructTreeRoot" not in reader.trailer["/Root"]:
     problems.append("PDF is not tagged")
-for name, text in (("pypdf", reader.pages[0].extract_text()), ("pdfminer", extract_text(out))):
+for name, text in (("pypdf", "\n".join(page.extract_text() for page in reader.pages)), ("pdfminer", extract_text(out))):
     # Letter-spaced words ("S U M M A R Y") mean a parser will misread a heading.
     if re.search(r"\b(?:[A-Z] ){3,}[A-Z]\b", text):
         problems.append(f"{name}: letter-spaced text")
@@ -52,7 +52,7 @@ for name, text in (("pypdf", reader.pages[0].extract_text()), ("pdfminer", extra
 
 if problems:
     sys.exit("PDF check failed:\n  " + "\n  ".join(problems))
-print(f"{out}: 1 page, tagged, text extracts cleanly")
+print(f"{out}: 2 pages, tagged, text extracts cleanly")
 PY
 
 uv run -q --no-project --with pypdf --with pdfminer.six python -I "$WORK/finish.py" "$WORK/raw.pdf" "$OUT"
