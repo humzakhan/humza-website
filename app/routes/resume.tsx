@@ -157,7 +157,7 @@ export default function Resume() {
 
               <article className="job">
                 <h2 className="job-title">
-                  <a className="org" href="https://verstack.ai" target="_blank" rel="noopener noreferrer">Verstack <span className="ext">↗</span></a>
+                  <a className="job-title-link" href="https://verstack.ai" target="_blank" rel="noopener noreferrer">Verstack <span className="ext">↗</span></a>
                   <span className="job-title-note">(AI for residential property operations)</span>
                 </h2>
                 <p className="job-meta job-meta-lead">
