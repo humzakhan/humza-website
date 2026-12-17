@@ -1,9 +1,8 @@
 import { Link } from "react-router";
 import { Clock } from "./Clock";
-import { ThemeToggle } from "./ThemeToggle";
 
 interface NavProps {
-  /** Static (JS-free) pages hide the clock and theme toggle, which need JS. */
+  /** Static (JS-free) pages hide the clock, which needs JS. */
   staticPage?: boolean;
 }
 
@@ -17,12 +16,7 @@ export function Nav({ staticPage = false }: NavProps) {
         <Link to="/resume">resume</Link>
         {/* Plain anchor: blog pages are static documents, so force a full page load. */}
         <a href="/blog/">blog</a>
-        {!staticPage && (
-          <>
-            <Clock />
-            <ThemeToggle />
-          </>
-        )}
+        {!staticPage && <Clock />}
       </div>
     </nav>
   );

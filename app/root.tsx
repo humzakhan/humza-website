@@ -14,7 +14,7 @@ import "~/styles/landing.css";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   // Static pages (blog, discovery files) ship no app JS: no hydration, no
-  // theme script. They follow the system colour scheme through CSS alone.
+  // client-side navigation.
   const isStatic = useMatches().some(
     (m) => (m.handle as { staticPage?: boolean } | undefined)?.staticPage,
   );
@@ -29,22 +29,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         : `${pathname}.md`;
 
   return (
-    <html lang="en-CA" data-theme={isStatic ? undefined : "light"}>
+    <html lang="en-CA">
       <head>
-        {/* No-FOUC blocking script — must be first, before stylesheets */}
-        {!isStatic && (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `(function(){
-  var s=localStorage.getItem('theme');
-  var p=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  document.documentElement.setAttribute('data-theme', s||p);
-})();`,
-            }}
-          />
-        )}
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0e1320" />
         {/* Plausible Analytics (self-hosted) */}
         <script
           async

@@ -4,7 +4,6 @@ import { absoluteUrl } from "~/lib/blog";
 import { PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
-import { ThemeToggle } from "~/components/ThemeToggle";
 import { Bento } from "~/components/works/Bento";
 import { AgentPhone, BeforeAfter, DraggedColumn, EightWeeks, IssuesCaught, OneCommand, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
@@ -95,7 +94,6 @@ export default function Works() {
             <Link to="/resume">resume</Link>
             <a href="/blog/">blog</a>
             <Clock />
-            <ThemeToggle />
           </div>
         </nav>
 

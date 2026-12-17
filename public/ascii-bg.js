@@ -58,12 +58,6 @@ export function start() {
   const ripples = [];
   const MAX_RIPPLES = 6;
 
-  function isDark() {
-    const theme = document.documentElement.getAttribute('data-theme');
-    if (theme) return theme === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-
   function resize() {
     cols = Math.ceil(window.innerWidth / charW);
     rows = Math.ceil(window.innerHeight / charH);
@@ -127,7 +121,6 @@ export function start() {
 
   function render() {
     if (!running) return;
-    const dark = isDark();
     const aspect = window.innerWidth / window.innerHeight;
 
     // Smooth cursor

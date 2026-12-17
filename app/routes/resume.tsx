@@ -2,7 +2,6 @@ import { type MetaFunction, Link } from "react-router";
 import { PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
-import { ThemeToggle } from "~/components/ThemeToggle";
 import "~/styles/resume.css";
 
 export const meta: MetaFunction = () => [
@@ -49,7 +48,6 @@ export default function Resume() {
             <a href="/blog/">blog</a>
             {/* Clock already renders its own nav-clock + dot-blink — do NOT wrap */}
             <Clock />
-            <ThemeToggle />
           </div>
         </nav>
 

@@ -1,7 +1,6 @@
 import { type MetaFunction, Link } from "react-router";
 import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
-import { ThemeToggle } from "~/components/ThemeToggle";
 import { Footer } from "~/components/Footer";
 import { BLOG_PATH, absoluteUrl, getPosts, postPath } from "~/lib/blog";
 import { PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
@@ -154,7 +153,6 @@ export default function Writings() {
             <Link to="/resume">resume</Link>
             <a href="/blog/">blog</a>
             <Clock />
-            <ThemeToggle />
           </div>
         </nav>
 

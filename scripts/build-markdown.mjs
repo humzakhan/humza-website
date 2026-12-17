@@ -77,7 +77,7 @@ td.remove((node) => {
   if (node.getAttribute?.("aria-hidden") === "true") return true;
   if (name === "button" && /^\s*[\u00d7x]?\s*$/i.test(node.textContent ?? "")) return true;
   const cls = node.getAttribute?.("class") ?? "";
-  return /(^|\s)(ascii-bg|theme-toggle|clock|scroll-cue|skip-link)(\s|$)/.test(cls);
+  return /(^|\s)(ascii-bg|clock|scroll-cue|skip-link)(\s|$)/.test(cls);
 });
 
 // Card-style links wrap headings and paragraphs; flatten them to one line so

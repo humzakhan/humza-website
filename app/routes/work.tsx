@@ -2,7 +2,6 @@ import type { ComponentType } from "react";
 import { Link } from "react-router";
 import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
-import { ThemeToggle } from "~/components/ThemeToggle";
 import { BlockUnionPage } from "~/components/works/BlockUnionPage";
 import { FauxbooksPage } from "~/components/works/FauxbooksPage";
 import { LookoutPage } from "~/components/works/LookoutPage";
@@ -109,7 +108,6 @@ export default function WorkPage({ loaderData }: Route.ComponentProps) {
             <Link to="/resume">resume</Link>
             <a href="/blog/">blog</a>
             <Clock />
-            <ThemeToggle />
           </div>
         </nav>
 
