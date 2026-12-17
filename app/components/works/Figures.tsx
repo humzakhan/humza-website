@@ -86,6 +86,17 @@ export function UnitWalk() {
   );
 }
 
+/** Verstack: what a vendor sees when they open the link. */
+export function VendorLink() {
+  return (
+    <div className="ask-card">
+      <small>Private link · no account needed</small>
+      <b>Kitchen faucet leaking, unit 204</b>
+      <div><span className="yes">Accept</span><span>Send a bid</span><span>Ask</span><span>Decline</span></div>
+    </div>
+  );
+}
+
 /** Verstack: one finding, pinned to its frame. */
 export function VideoFrames() {
   return (

@@ -87,7 +87,7 @@
 .ask-card, .walk, .still { padding: 1rem 1.15rem; border-radius: 12px; background: var(--bg); color: var(--ink); }
 .ask-card small { display: block; font-size: 13px; color: var(--ink-faint); }
 .ask-card b { display: block; margin-top: 0.15rem; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
-.ask-card div { display: flex; gap: 6px; margin-top: 0.8rem; }
+.ask-card div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.8rem; }
 .ask-card span { padding: 0.35rem 0.9rem; border-radius: 7px; background: var(--bg-hover); font-size: 13.5px; font-weight: 500; }
 .ask-card .yes { background: var(--accent); color: var(--bg); font-weight: 600; }
 .ask-done { font-size: 14px; font-weight: 500; color: var(--bg); animation: ask-done 0.5s ease 0.9s both; }

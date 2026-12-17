@@ -99,7 +99,8 @@ export function VerstackPage() {
         title: "Also at Verstack",
         items: [
           { title: "The AI agent that does the follow-up", to: workPathById("agent"), text: "It proposes the next step, works within limits the manager sets, and leaves a receipt." },
-          { title: "AI inspections without signal", to: workPathById("capture"), text: "Film a whole unit in one take. The phone does the rest when it’s back online." },
+          { title: "AI inspections without signal", to: workPathById("capture"), text: "Film a whole unit in one walk. The phone does the rest when it’s back online." },
+          { title: "No account for vendors, less latency", to: workPathById("experience"), text: "Vendors answer from a private link, and pages load faster for managers." },
         ],
       }}
       stack="Python, TypeScript, React and Postgres"

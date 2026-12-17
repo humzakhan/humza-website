@@ -4,6 +4,7 @@ export type CaseId =
   | "agent"
   | "capture"
   | "verstack"
+  | "experience"
   | "tca"
   | "dashboard"
   | "lookout"
@@ -61,10 +62,10 @@ export const WORKS: Work[] = [
     slug: "verstack-offline-ai-inspections",
     org: "Verstack",
     meta: "Verstack · AI inspections",
-    title: "AI inspections filmed in one take, even with no signal",
+    title: "AI inspections filmed in one walk, even with no signal",
     seoTitle: "Verstack: AI Property Inspections That Work Offline",
-    description: "A phone app that films a whole rental unit in one take, cuts a clip per room, lists missed rooms and uploads for AI review when there is signal.",
-    keywords: ["offline property inspection app", "AI property inspection app", "offline-first mobile app", "video inspection app", "React Native offline uploads", "mobile app launch time"],
+    description: "How I built a phone app that films inspections offline in SQLite-backed storage, resumes dropped uploads and syncs for AI review when signal returns.",
+    keywords: ["offline property inspection app", "AI property inspection app", "offline-first mobile app", "offline sync with SQLite", "resumable video uploads", "video inspection app", "React Native offline uploads", "mobile app launch time"],
     size: "tall",
   },
   {
@@ -76,6 +77,17 @@ export const WORKS: Work[] = [
     seoTitle: "Verstack: AI Property Inspection From Phone Video",
     description: "AI turns a phone walk-through of a rental unit into repair findings, each shown on the clearest frame, with a box only when a second check agrees.",
     keywords: ["AI property inspection", "phone video inspection", "repair findings from video", "AI damage detection", "inspection findings with evidence", "video analysis AI"],
+    size: "wide",
+  },
+  {
+    id: "experience",
+    slug: "verstack-vendor-portal-no-login",
+    org: "Verstack",
+    meta: "Verstack · Customer experience",
+    title: "No account for vendors, 48% less latency for managers",
+    seoTitle: "Verstack: A Vendor Portal With No Login",
+    description: "How I built a private link that lets repair vendors bid, book, send photos and bill without an account, and cut server latency by 48% in tests.",
+    keywords: ["vendor portal without login", "property maintenance vendors", "vendor bid comparison", "customer experience engineering", "p95 latency reduction", "property management software"],
     size: "wide",
   },
   {

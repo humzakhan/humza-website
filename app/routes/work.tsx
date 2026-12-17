@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { AgentPage } from "~/components/works/AgentPage";
 import { BlockUnionPage } from "~/components/works/BlockUnionPage";
 import { CapturePage } from "~/components/works/CapturePage";
+import { ExperiencePage } from "~/components/works/ExperiencePage";
 import { FauxbooksPage } from "~/components/works/FauxbooksPage";
 import { LookoutPage } from "~/components/works/LookoutPage";
 import { MetricsDashboardPage } from "~/components/works/MetricsDashboardPage";
@@ -23,6 +24,7 @@ const PAGES: Record<CaseId, ComponentType> = {
   agent: AgentPage,
   capture: CapturePage,
   verstack: VerstackPage,
+  experience: ExperiencePage,
   tca: TradeAnalyticsPage,
   lookout: LookoutPage,
   dashboard: MetricsDashboardPage,
