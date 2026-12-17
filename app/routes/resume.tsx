@@ -168,7 +168,7 @@ export default function Resume() {
                   <span className="org">Founding Engineer</span> · Oct 2025 — Present · Leads engineering end to end
                 </p>
                 <ul className="job-bullets">
-                  <li>Built the spatial intelligence pipeline: phone walk-throughs become AI findings pinned to room, timestamp and video frame, raising issues caught from <strong>56%</strong> to <strong>92%</strong>.</li>
+                  <li>Built the spatial intelligence pipeline: phone walk-throughs become AI findings pinned to room, timestamp and video frame, raising issues caught from <strong>79%</strong> to <strong>92%</strong>.</li>
                   <li>Built an automations engine that turns one plain-English sentence into a validated, scheduled AI workflow with approval on risky steps.</li>
                   <li>Built the AI agent across work orders, vendors, inspections and quotes, answering in <strong>15</strong> rich output types grounded in live data.</li>
                   <li>Cut mobile launch time <strong>54%</strong> (<strong>3.7s → 1.7s</strong>) and manager API p95 latency <strong>48%</strong>, and shipped an offline-first app for every role.</li>

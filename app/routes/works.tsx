@@ -377,7 +377,7 @@ export default function Works() {
               <p className="tile-desc">Inspection and maintenance coordination for residential property operators: walk a unit on your phone, get AI findings with evidence, and route every repair to the right trade.</p>
               <div className="tile-stat-row">
                 <div className="tile-stat">
-                  <span className="tile-stat-value">56→92%</span>
+                  <span className="tile-stat-value">79→92%</span>
                   <span className="tile-stat-label">ISSUES CAUGHT</span>
                 </div>
                 <div className="tile-stat">
@@ -411,7 +411,7 @@ export default function Works() {
                   </div>
                   <div>
                     <p className="case-cell-label">OUTCOME</p>
-                    <p className="case-cell-text">In a pilot eval, issues caught rose from 56% to 92%. Mobile launch time fell 54%, and managers act on evidence instead of notes.</p>
+                    <p className="case-cell-text">In a pilot eval, issues caught rose from 79% to 92%. Mobile launch time fell 54%, and managers act on evidence instead of notes.</p>
                   </div>
                 </div>
                 <div className="case-section">
