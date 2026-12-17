@@ -311,6 +311,50 @@ body { position: relative; }
   letter-spacing: normal;
 }
 
+.hero-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+
+.home-hero .hero-location {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+/* Flag artwork from flag-icons (MIT). 10 strips of 2px make up the 20px width. */
+@property --wave {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0.8px;
+}
+
+.flag {
+  display: inline-flex;
+  width: 20px;
+  height: 14px;
+  filter: drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.45));
+  transition: --wave 0.4s ease;
+}
+
+.flag span {
+  width: 2px;
+  background: url("./flag-ca.svg") 0 0 / 20px 14px;
+  animation: flag-wave 2.4s ease-in-out infinite;
+}
+
+.hero-location:hover .flag { --wave: 1.8px; }
+
+@keyframes flag-wave {
+  0%, 100% { transform: translateY(calc(var(--wave) * -1)); }
+  50% { transform: translateY(var(--wave)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flag span { animation: none; }
+}
+
 .home-hero .hero-heading {
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -862,10 +906,7 @@ a.building-tile:focus-visible { border-color: var(--accent); }
 }
 
 /* ── Interests ───────────────────────────────── */
-.interests-list {
-  list-style: none;
-  border-bottom: 1px solid var(--hairline);
-}
+.interests-list { list-style: none; }
 
 .interest {
   display: grid;
