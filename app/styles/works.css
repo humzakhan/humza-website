@@ -142,7 +142,19 @@
 .phone-task small { display: flex; justify-content: space-between; align-items: center; margin-top: 0.15rem; font-size: 11.5px; color: var(--ink-faint); }
 .phone-task b { padding: 0.15rem 0.6rem; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 600; }
 
+@container (max-width: 360px) {
+  .traced { font-size: 21px; }
+  .tile--small .traced-source { margin-top: 0.5rem; }
+  .tile--small .traced-source div + div { display: none; }
+}
 @container (max-width: 180px) { .phone-task b { display: none; } }
+
+/* Metrics dashboard: one column dragged into place */
+.columns { --rest: color-mix(in srgb, var(--whisper) 22%, var(--bg-hover)); --moved: var(--accent); --moved-ink: var(--bg); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.columns > div { padding: 0.7rem 0.75rem 0.9rem; border-radius: 8px; background: var(--rest); color: var(--ink-muted); }
+.columns > :nth-child(2) { background: var(--moved); color: var(--moved-ink); }
+.columns b { display: block; overflow: hidden; font-size: clamp(10px, 2.2cqi, 14px); font-weight: 500; white-space: nowrap; }
+.columns i { display: block; width: var(--width); height: 7px; margin-top: 11px; border-radius: 9px; background: currentColor; opacity: 0.4; }
 
 /* Provenant: a number and where it came from */
 .traced { font-size: clamp(22px, 5.4cqi, 30px); letter-spacing: -0.02em; line-height: 1.35; color: var(--ink-faint); }
@@ -151,7 +163,7 @@
 .traced-source b { font-weight: 500; color: var(--accent); }
 
 /* Sorbet: eight weeks, the last one shipped */
-.weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(5px, 1.2cqi, 8px); }
+.weeks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(2.9em, 1.2fr); font-size: clamp(10px, 2.6cqi, 15px); gap: clamp(3px, 1.2cqi, 8px); }
 .weeks i {
   display: grid;
   place-items: center;
@@ -360,6 +372,8 @@
   .tile--small h2 { font-size: 14.5px; }
   .tile--large h2 { font-size: 21px; }
   .issues-dots { grid-template-columns: repeat(20, 1fr); }
+  .columns { gap: 5px; }
+  .columns > div { padding: 0.55rem 0.35rem 0.75rem; }
   .work-more { grid-template-columns: minmax(0, 1fr); }
   .work-list { grid-column: auto; }
   .tools { padding-left: 0; }

@@ -4,7 +4,8 @@ import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { CASE_STUDIES, type CaseId } from "~/components/works/caseStudies";
-import { RevelatePage } from "~/components/works/RevelatePage";
+import { MetricsDashboardPage } from "~/components/works/MetricsDashboardPage";
+import { TradeAnalyticsPage } from "~/components/works/TradeAnalyticsPage";
 import { pageMeta } from "~/lib/seo";
 import { WORKS, fullTitle, workPath } from "~/lib/works";
 import type { Route } from "./+types/work";
@@ -13,7 +14,8 @@ import "~/styles/work.css";
 
 // Projects with a designed page. The rest show their original write-up.
 const PAGES: Partial<Record<CaseId, ComponentType>> = {
-  tca: RevelatePage,
+  tca: TradeAnalyticsPage,
+  dashboard: MetricsDashboardPage,
 };
 
 export function loader({ params }: Route.LoaderArgs) {

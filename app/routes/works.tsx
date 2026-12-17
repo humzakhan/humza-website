@@ -6,7 +6,7 @@ import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { Bento } from "~/components/works/Bento";
 import type { CaseId } from "~/components/works/caseStudies";
-import { AgentPhone, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
+import { AgentPhone, DraggedColumn, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
 import type { TileSize } from "~/lib/bento";
 import { WORKS, workPath, type Work } from "~/lib/works";
@@ -61,6 +61,7 @@ export const meta: MetaFunction = () => [
         { "@type": "ListItem", position: 8, name: "Fine-Tuned Statement Extraction", description: "Fine-tuning small open models to read bilingual bank statements." },
         { "@type": "ListItem", position: 9, name: "BlockUnion Architecture", description: "First-version architecture and platform build for a token-incentivized reputation network." },
         { "@type": "ListItem", position: 10, name: "MTM Infrastructure Strategy", description: "Platform architecture for a student opportunity app connecting qualified students to scholarships, grants, and loans." },
+        { "@type": "ListItem", position: 11, name: "Metrics Dashboard", url: "https://humza.io/works/revelate-metrics-dashboard", description: "Rebuilt a jQuery metrics app in React, cutting load times from 40–70 seconds to under 10." },
       ],
     },
     inLanguage: "en-CA",
@@ -70,6 +71,7 @@ export const meta: MetaFunction = () => [
 // Drawings for particular projects. A tile without one shows its stat.
 const FIGURES: Partial<Record<CaseId, ReactNode>> = {
   verstack: <IssuesCaught />,
+  dashboard: <DraggedColumn rows={3} />,
   syndic: <AgentPhone />,
   provenant: <TracedNumber />,
   sorbet: <EightWeeks />,

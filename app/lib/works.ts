@@ -62,6 +62,15 @@ export const WORKS: Work[] = [
     stat: { value: "$60K" },
   },
   {
+    id: "dashboard",
+    slug: "revelate-metrics-dashboard",
+    org: "Revelate",
+    meta: "Revelate · 2019\u2060–\u20602022",
+    title: "A metrics dashboard in under 10 seconds, not 70",
+    description: "How Humza Khan rebuilt a jQuery metrics app in React at Revelate, cutting load times from 40–70 seconds to under 10 and letting each team build its own view.",
+    size: "wide",
+  },
+  {
     id: "syndic",
     slug: "syndic",
     org: "Syndic",
@@ -77,7 +86,7 @@ export const WORKS: Work[] = [
     meta: "Provenant · building",
     title: "Every number comes with its source",
     description: "A provenance layer for finance workflows, with evidence you can verify and replay.",
-    size: "wide",
+    size: "small",
   },
   {
     id: "sorbet",
@@ -86,7 +95,7 @@ export const WORKS: Work[] = [
     meta: "Sorbet",
     title: "A payments MVP in 8 weeks",
     description: "A payments MVP that let freelancers get paid through one link, settled in USDC.",
-    size: "wide",
+    size: "small",
   },
   {
     id: "fauxbooks",

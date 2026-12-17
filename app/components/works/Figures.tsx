@@ -110,3 +110,22 @@ export function EightWeeks() {
     </div>
   );
 }
+
+// A table where the Spread column has been dragged to second place.
+const COLUMNS = ["Symbol", "Spread", "Volume", "Price", "Fill rate"];
+const CELLS = [52, 78, 40, 66, 88, 47, 71];
+
+export function DraggedColumn({ rows }: { rows: number }) {
+  return (
+    <div className="columns">
+      {COLUMNS.map((name, column) => (
+        <div key={name}>
+          <b>{name}</b>
+          {Array.from({ length: rows }, (_, row) => (
+            <i style={vars({ "--width": `${CELLS[(row * 2 + column * 3) % CELLS.length]}%` })} key={row} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Link } from "react-router";
 import { Animated, vars } from "./Figures";
+import { Steps, type Step } from "./Steps";
 import { Tenure } from "./Tenure";
 
 // A half dial where the full sweep is 30 minutes. It starts full and closes to 12.
@@ -96,7 +97,7 @@ function SideBySide() {
   );
 }
 
-const STEPS: { title: string; body: string[]; drawing: ReactNode }[] = [
+const STEPS: Step[] = [
   {
     title: "Read Impala’s source to find the slow part",
     body: [
@@ -131,7 +132,7 @@ const STEPS: { title: string; body: string[]; drawing: ReactNode }[] = [
   },
 ];
 
-export function RevelatePage() {
+export function TradeAnalyticsPage() {
   return (
     <>
       <div className="work-hero" aria-hidden="true"><Clock /></div>
@@ -170,18 +171,7 @@ export function RevelatePage() {
         <p>Clients used these numbers to make live trading decisions. Getting them sooner helped them make better ones.</p>
       </section>
 
-      <section className="work-section">
-        <h2>How I did it</h2>
-        {STEPS.map(({ title, body, drawing }) => (
-          <div className="work-step" key={title}>
-            <div>
-              <h3>{title}</h3>
-              {body.map((text) => <p key={text}>{text}</p>)}
-            </div>
-            <div className="work-drawing" aria-hidden="true">{drawing}</div>
-          </div>
-        ))}
-      </section>
+      <Steps steps={STEPS} />
 
       <section className="work-section">
         <h2>What was already there, and what I added</h2>
@@ -195,6 +185,10 @@ export function RevelatePage() {
       <section className="work-section">
         <h2>Also at Revelate</h2>
         <div className="work-also">
+          <div>
+            <h3><Link to="/works/revelate-metrics-dashboard">A dashboard each team could build →</Link></h3>
+            <p>I rebuilt the page where teams read these metrics. It went from 40 to 70 seconds to load, to under 10.</p>
+          </div>
           <div>
             <h3>A time limit on every query</h3>
             <p>Some questions took 200 milliseconds and others took minutes, so a few slow ones could block everyone. We stopped any query that ran over, and answered it from a smaller window worked out in advance.</p>

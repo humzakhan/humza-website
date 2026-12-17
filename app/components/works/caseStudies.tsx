@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 export type CaseId =
   | "verstack"
   | "tca"
+  | "dashboard"
   | "lookout"
   | "sorbet"
   | "syndic"
@@ -14,7 +15,7 @@ export type CaseId =
   | "blockunion"
   | "mtm";
 
-export const CASE_STUDIES: Record<CaseId, ReactNode> = {
+export const CASE_STUDIES: Partial<Record<CaseId, ReactNode>> = {
   verstack: (
     <div className="case-inner">
       <div className="case-header">
