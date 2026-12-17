@@ -590,7 +590,7 @@
   .works-page .tile-flagship { min-height: 180px; }
   .works-page .tile-name { font-size: 24px; }
   .works-page .tile-stat-value { font-size: 30px; }
-  .works-page .tile-stat-row { gap: 1.5rem; }
+  .works-page .tile-stat-row { flex-wrap: wrap; gap: 0.75rem 1.5rem; }
   .works-page .case-inner { padding: 2rem 1.25rem 2.5rem; }
   .works-page .footer { flex-direction: column; gap: 0.5rem; }
   .works-page .chapter-section { padding: 2.5rem 0 0; }
