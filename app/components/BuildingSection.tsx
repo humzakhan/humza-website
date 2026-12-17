@@ -176,7 +176,7 @@ export function BuildingSection() {
           <div className="building-tile-heading">
             <h3>Small specialist models</h3>
           </div>
-          <p className="building-desc">Small open models that beat frontier models on one task. First: reading financial statements.</p>
+          <p className="building-desc">Post-training small open-weight models to match the performance of frontier models on hyperspecific tasks.</p>
           <ul className="building-kpis" role="list">
             <li><strong>CA + US</strong> public filings</li>
             <li><strong>0</strong> network calls</li>
