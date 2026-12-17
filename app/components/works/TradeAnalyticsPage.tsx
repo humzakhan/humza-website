@@ -139,7 +139,7 @@ export function TradeAnalyticsPage() {
         <div className="work-hero" aria-hidden="true"><Clock /></div>
 
         <header className="work-header">
-          <h1>Trade analytics in 12 minutes, not 30</h1>
+          <h1>Showing clients how their trades went, 18 minutes sooner</h1>
           <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
         </header>
       </div>
