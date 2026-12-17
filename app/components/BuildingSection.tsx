@@ -117,10 +117,10 @@ export function BuildingSection() {
             <h3 id="verstack-heading">Verstack <span aria-hidden="true">↗</span></h3>
             <span className="home-status home-status--live">live</span>
           </div>
-          <p className="building-desc">Walk a unit with your phone. AI pins every issue to the room.</p>
+          <p className="building-desc">Spatial intelligence meets autonomous maintenance. AI finds the issue, and agents run the repair.</p>
           <ul className="building-kpis" role="list">
             <li><strong>56→92%</strong> issues caught</li>
-            <li><strong>−54%</strong> launch time</li>
+            <li><strong>Agentic</strong> from finding to work order</li>
           </ul>
         </a>
 
