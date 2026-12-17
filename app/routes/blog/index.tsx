@@ -61,7 +61,7 @@ export default function BlogIndex() {
       <main>
         <header className="blog-header">
           <h1>Essays &amp; Notes</h1>
-          <p>Practical notes on agents, evals and local inference, so what you build holds up in production.</p>
+          <p>Practical notes on agentic systems, evals, and local inference from things I’ve built and broken.</p>
         </header>
         <PostList posts={posts} />
       </main>
