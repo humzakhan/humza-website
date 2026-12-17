@@ -14,7 +14,8 @@ import { StatementPage } from "~/components/works/StatementPage";
 import { SyndicPage } from "~/components/works/SyndicPage";
 import { TradeAnalyticsPage } from "~/components/works/TradeAnalyticsPage";
 import { VerstackPage } from "~/components/works/VerstackPage";
-import { pageMeta } from "~/lib/seo";
+import { absoluteUrl } from "~/lib/blog";
+import { PERSON_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import { WORKS, workPath, type CaseId } from "~/lib/works";
 import type { Route } from "./+types/work";
 import "~/styles/works.css";
@@ -40,15 +41,52 @@ export function loader({ params }: Route.LoaderArgs) {
   return { work: WORKS[index], next: WORKS[(index + 1) % WORKS.length] };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData }) =>
-  loaderData
-    ? pageMeta({
-        path: workPath(loaderData.work),
-        title: `${loaderData.work.org}: ${loaderData.work.title} | Humza Khan`,
-        description: loaderData.work.description,
-        type: "article",
-      })
-    : [];
+const REPOS: Partial<Record<CaseId, string>> = {
+  provenant: "https://github.com/humzakhan/provenant",
+  fauxbooks: "https://github.com/humzakhan/fauxbooks",
+};
+
+export const meta: Route.MetaFunction = ({ loaderData }) => {
+  if (!loaderData) return [];
+  const { work } = loaderData;
+  const path = workPath(work);
+  const url = absoluteUrl(path);
+  const image = ogImage(`works/${work.id}`, `${work.org}: ${work.title}`);
+  const repo = REPOS[work.id];
+
+  return [
+    ...pageMeta({
+      path,
+      title: `${work.org}: ${work.title} | Humza Khan`,
+      description: work.description,
+      image,
+      type: "article",
+    }),
+    jsonLd(
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Works", item: absoluteUrl("/works") },
+          { "@type": "ListItem", position: 3, name: work.title, item: url },
+        ],
+      },
+      {
+        "@type": repo ? "SoftwareSourceCode" : "CreativeWork",
+        "@id": `${url}#work`,
+        url,
+        mainEntityOfPage: url,
+        name: work.title,
+        description: work.description,
+        image: image.url,
+        author: { "@id": PERSON_ID },
+        creator: { "@id": PERSON_ID },
+        ...(repo && { codeRepository: repo, programmingLanguage: "Go" }),
+      },
+    ),
+  ];
+};
 
 export default function WorkPage({ loaderData }: Route.ComponentProps) {
   const { work, next } = loaderData;

@@ -7,7 +7,7 @@ import { BuildingSection } from "~/components/BuildingSection";
 import { InterestsSection } from "~/components/InterestsSection";
 import { Contact } from "~/components/Contact";
 import { Footer } from "~/components/Footer";
-import { jsonLd, pageMeta, PERSON_ID, WEBSITE_ID } from "~/lib/seo";
+import { jsonLd, ogImage, pageMeta, PERSON_ID, WEBSITE_ID } from "~/lib/seo";
 
 export const meta: MetaFunction = () => [
   ...pageMeta({
@@ -15,6 +15,7 @@ export const meta: MetaFunction = () => [
     title: "Humza Khan | Product Engineer in Montréal, Canada",
     description:
       "Humza Khan is a product engineer in Montréal (Montreal), Canada. Founding engineer building AI agents, LLM evals and production systems at scale.",
+    image: ogImage("home", "Humza Khan, Sr. Product Engineer"),
     type: "profile",
   }),
   jsonLd({

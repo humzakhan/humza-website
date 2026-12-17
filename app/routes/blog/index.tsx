@@ -3,7 +3,7 @@ import { useLoaderData } from "react-router";
 import { Nav } from "~/components/Nav";
 import { PostList } from "~/components/PostList";
 import { BLOG_PATH, SITE_NAME, absoluteUrl, getPosts, postPath } from "~/lib/blog";
-import { BLOG_ID, PERSON_ID, WEBSITE_ID, jsonLd, pageMeta } from "~/lib/seo";
+import { BLOG_ID, PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import "~/styles/blog.css";
 
 // Static page: prerendered, shipped without app JS.
@@ -21,7 +21,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
   const posts = data?.posts ?? [];
   const url = absoluteUrl(BLOG_PATH);
   return [
-    ...pageMeta({ path: BLOG_PATH, title: TITLE, description: DESCRIPTION }),
+    ...pageMeta({ path: BLOG_PATH, title: TITLE, description: DESCRIPTION, image: ogImage("blog", "Humza Khan, Essays & Notes") }),
     jsonLd(
       {
         "@type": "Blog",

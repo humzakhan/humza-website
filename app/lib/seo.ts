@@ -18,6 +18,14 @@ export const canonicalLink = (path: string) => ({
 
 type OgImage = { url: string; alt: string; width: number; height: number };
 
+/** Per-page card from public/og (built by `pnpm og`). `file` is the PNG path without extension. */
+export const ogImage = (file: string, alt: string): OgImage => ({
+  url: absoluteUrl(`/og/${file}.png`),
+  alt,
+  width: 1200,
+  height: 630,
+});
+
 export function pageMeta(opts: {
   path: string;
   title: string;

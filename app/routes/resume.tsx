@@ -1,5 +1,5 @@
 import { type MetaFunction, Link } from "react-router";
-import { PERSON_ID, WEBSITE_ID, jsonLd, pageMeta } from "~/lib/seo";
+import { PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
@@ -11,6 +11,7 @@ export const meta: MetaFunction = () => [
     title: "Humza Khan Resume | Founding & Software Engineer",
     description:
       "Resume of Humza Khan, software engineer in Montréal: founding engineer at Verstack, ex-Lookout, Revelate and Integral. AI agents, evals, distributed systems.",
+    image: ogImage("resume", "Humza Khan, resume: Product Engineer"),
     type: "profile",
   }),
   jsonLd({

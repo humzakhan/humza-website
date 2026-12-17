@@ -4,7 +4,7 @@ import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { Footer } from "~/components/Footer";
 import { BLOG_PATH, absoluteUrl, getPosts, postPath } from "~/lib/blog";
-import { PERSON_ID, WEBSITE_ID, jsonLd, pageMeta } from "~/lib/seo";
+import { PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import "~/styles/writings.css";
 
 type WritingItem = {
@@ -68,7 +68,7 @@ export const meta: MetaFunction = () => {
     "Essays and notes by Humza Khan, a Montréal product engineer, on AI agents, verifying AI-generated code, LLM evaluation and production systems.";
   const url = absoluteUrl("/writings");
   return [
-    ...pageMeta({ path: "/writings", title, description }),
+    ...pageMeta({ path: "/writings", title, description, image: ogImage("writings", "Humza Khan, Writings") }),
     jsonLd({
       "@type": "CollectionPage",
       "@id": `${url}#page`,
