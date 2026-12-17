@@ -1,4 +1,4 @@
-import { Bars, Partitions, Rows } from "./Drawings";
+import { Bars, Flow, Rows } from "./Drawings";
 import { vars } from "./Figures";
 import { ProjectPage } from "./ProjectPage";
 import type { Step } from "./Steps";
@@ -22,33 +22,57 @@ function Funnel() {
   );
 }
 
-function Batches() {
-  return (
-    <div className="batches">
-      <div>{Array.from({ length: 12 }, (_, index) => <i key={index} />)}</div>
-      <small>One at a time</small>
-      <div>{[0, 1, 2].map((batch) => <span key={batch}>{[0, 1, 2, 3].map((item) => <i className="on" key={item} />)}</span>)}</div>
-      <small>In batches</small>
-    </div>
-  );
-}
-
 const STEPS: Step[] = [
   {
-    title: "Redesigned how data comes in",
+    title: "Redesigned ingestion around Kafka",
     body: [
-      "Data from about 12 million phones fed the graph Lookout used to spot threats. The service taking it in was expensive to run and hard to debug.",
-      "I redesigned it to do more work per machine, handling data in batches. It kept up with the same 12 million devices and cost $60K a year less.",
+      "Telemetry from about 12 million phones fed the security graph Lookout used to spot threats. The service taking it in was expensive to run and hard to debug.",
+      "I redesigned it as an event-driven pipeline. Kafka sits between the phones and the processing, with the work split across more queues, so a spike in traffic waits in a topic and doesn’t overwhelm the services behind it. Consumers read in batches and scale out separately from the intake.",
+      "It kept up with the same 12 million devices and cost $60K a year less.",
     ],
-    drawing: <Batches />,
+    drawing: (
+      <Flow items={[
+        { label: "12M phones" },
+        { label: "Kafka", detail: "Holds the spikes, feeds consumers in batches", on: true },
+        { label: "Security graph" },
+      ]} />
+    ),
+  },
+  {
+    title: "Made sure no message was lost",
+    body: [
+      "At this volume some messages will always fail. One malformed event, a poison message, can hold up everything queued behind it or get dropped without anyone knowing.",
+      "I added dead letter queues. A message that can’t be processed moves to its own queue, where we can inspect it, and the rest of the stream keeps moving.",
+    ],
+    drawing: (
+      <Rows rows={[
+        { label: "Message processed", value: "Security graph" },
+        { label: "Message failed", value: "Dead letter queue", on: true },
+        { label: "Message dropped", value: "Never", on: true },
+      ]} />
+    ),
   },
   {
     title: "Cut API latency by 55%",
     body: [
-      "Nothing exotic here. We grouped calls that had been made one by one, split the biggest tables so the busy parts stayed small, and stored some data together so it no longer had to be joined.",
-      "The hard part was the order: making all three changes without breaking anything customers were using.",
+      "Too many requests went all the way to the database. I designed more caching layers between it and the API, so repeated reads are answered from memory.",
+      "For the reads that still reach the database, I partitioned the largest tables. Partition pruning means a query scans only the slice it needs. We also batched calls that had been made one by one, and denormalised data that was always read together to avoid the joins.",
     ],
-    drawing: <Partitions />,
+    drawing: (
+      <Flow items={[
+        { label: "API" },
+        { label: "Cache", detail: "Answers repeated reads", on: true },
+        { label: "Database" },
+      ]} />
+    ),
+  },
+  {
+    title: "Made every stage observable",
+    body: [
+      "A pipeline with more queues has more places to go wrong. I set up detailed Datadog monitoring across the critical systems, with alerts that reached people in the channels they used.",
+      "By our measure, that made 35 to 45% more of the system visible.",
+    ],
+    drawing: <Bars bars={[{ label: "Visible before", size: 69 }, { label: "Visible after", size: 97, on: true }]} />,
   },
   {
     title: "Automated the compliance work",
@@ -64,14 +88,6 @@ const STEPS: Step[] = [
       ]} />
     ),
   },
-  {
-    title: "Made problems easier to see",
-    body: [
-      "You can’t fix what you can’t see. I set up Datadog across the critical systems, with alerts that reached people in the channels they used.",
-      "By our measure, that made 35 to 45% more of the system visible.",
-    ],
-    drawing: <Bars bars={[{ label: "Visible before", size: 69 }, { label: "Visible after", size: 97, on: true }]} />,
-  },
 ];
 
 export function LookoutPage() {
@@ -82,7 +98,7 @@ export function LookoutPage() {
       role={<Tenure role="Senior software engineer" org="Lookout" from={[2022, 8]} to={[2024, 2]} />}
       facts={[
         { label: "The problem", text: <>The service that took in phone data was <b>costly to run</b> and <b>hard to debug</b>. Compliance work took another <b>6 to 8 hours a week</b> from each engineer.</> },
-        { label: "What I helped with", text: <>Redesigning <b>the way data came in</b>, speeding up <b>the API customers used</b>, and <b>automating the compliance work</b>.</> },
+        { label: "What I designed", text: <>A <b>Kafka ingestion pipeline</b> with dead letter queues, the <b>caching and partitioning</b> behind the API, and the <b>Datadog monitoring</b> across both.</> },
         { label: "What changed", text: <><b>$60K a year</b> saved, <b>30% less</b> spent on infrastructure, and <b>55% less latency</b> on the API.</> },
       ]}
       outcome={{
@@ -96,8 +112,9 @@ export function LookoutPage() {
         text: (
           <>
             The phones were already sending data, and the service and API were already running.
-            I <mark>redesigned the service</mark> and <mark>set up Datadog</mark>, and worked with the team to{" "}
-            <mark>cut the API’s latency</mark> and <mark>automate compliance</mark>.
+            I designed the <mark>Kafka pipeline</mark>, the <mark>dead letter queues</mark>, the{" "}
+            <mark>caching and partitioning</mark> and the <mark>Datadog monitoring</mark>, and worked with the team to
+            build it and to <mark>automate compliance</mark>.
           </>
         ),
       }}

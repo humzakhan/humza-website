@@ -214,13 +214,6 @@
 .approval span { display: grid; place-items: center; padding: 0.7rem 0.4rem; border-radius: 8px; background: var(--rest); font-size: 13.5px; line-height: 1.25; text-align: center; color: var(--ink); }
 .approval .on { font-weight: 600; color: var(--bg); }
 
-.batches > div { display: flex; justify-content: space-between; align-items: center; }
-.batches i { display: block; width: 5%; height: 26px; border-radius: 4px; background: var(--rest); }
-.batches span { display: flex; gap: 4px; width: 29%; padding: 6px; border: 1.5px solid var(--accent); border-radius: 8px; }
-.batches span i { flex: 1; height: 18px; }
-.batches small { display: block; margin: 0.45rem 0 1.1rem; }
-.batches small:last-child { margin-bottom: 0; }
-
 .work-drawing .diff p { margin: 0; padding: 0.35rem 0.6rem; overflow: hidden; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-faint); }
 .work-drawing .diff .out { text-decoration: line-through; }
 .work-drawing .diff .in { border-radius: 5px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
