@@ -139,6 +139,12 @@
 .columns b { display: block; overflow: hidden; font-size: clamp(10px, 2.2cqi, 12.5px); font-weight: 500; white-space: nowrap; }
 .columns i { display: block; width: var(--width); height: 5px; margin-top: 7px; border-radius: 9px; background: currentColor; opacity: 0.4; }
 
+/* Fauxbooks: one command, and the files that come out */
+.command code { display: block; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.4; color: var(--ink-muted); }
+.command code b { font-weight: 400; color: var(--accent); }
+.command div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.7rem; }
+.command span { flex: 1 1 auto; padding: 0.25rem 0.4rem; border-radius: 6px; background: color-mix(in srgb, var(--whisper) 22%, var(--bg-hover)); font-size: 12px; text-align: center; color: var(--ink-muted); }
+
 /* Provenant: a number and where it came from */
 .traced { font-size: 15px; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink-faint); }
 .traced mark { background: none; border-bottom: 1.5px solid var(--accent); font-weight: 600; color: var(--ink); }

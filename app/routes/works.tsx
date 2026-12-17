@@ -5,7 +5,7 @@ import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { Bento } from "~/components/works/Bento";
-import { AgentPhone, BeforeAfter, DraggedColumn, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
+import { AgentPhone, BeforeAfter, DraggedColumn, EightWeeks, IssuesCaught, OneCommand, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
 import type { TileSize } from "~/lib/bento";
 import { WORKS, workPath, type CaseId, type Work } from "~/lib/works";
@@ -75,6 +75,7 @@ const FIGURES: Partial<Record<CaseId, ReactNode>> = {
   dashboard: <DraggedColumn rows={1} />,
   syndic: <AgentPhone />,
   provenant: <TracedNumber />,
+  fauxbooks: <OneCommand />,
   sorbet: <EightWeeks />,
 };
 

@@ -101,6 +101,16 @@ export function TracedNumber() {
   );
 }
 
+/** Fauxbooks: the real command, and some of the files it writes. */
+export function OneCommand() {
+  return (
+    <div className="command">
+      <code><b>$</b> fbx gen monthly-close</code>
+      <div>{["Ledger", "Bank", "Invoices", "Reports"].map((file) => <span key={file}>{file}</span>)}</div>
+    </div>
+  );
+}
+
 /** Two bars to scale. `share` is what is left, as a percentage of before. */
 export function BeforeAfter({ before, after, share }: { before: string; after: string; share: number }) {
   return (
