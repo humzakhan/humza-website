@@ -130,7 +130,7 @@ export function CapturePage() {
         items: [
           { title: "Spatial data into real-world repairs", to: workPathById("verstack"), text: "What happens to the video next: a list of repairs, each with the frame that shows it." },
           { title: "The AI agent that does the follow-up", to: workPathById("agent"), text: "It proposes the next step, works within limits the manager sets, and leaves a receipt." },
-          { title: "No account for vendors, less latency", to: workPathById("experience"), text: "Vendors answer from a private link, and pages load faster for managers." },
+          { title: "Less friction in property repairs", to: workPathById("experience"), text: "Fewer steps between broken and fixed, for vendors and managers." },
         ],
       }}
       stack="React Native, TypeScript, SQLite, Python and Postgres"

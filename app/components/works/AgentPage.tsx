@@ -92,7 +92,7 @@ export function AgentPage() {
         items: [
           { title: "Spatial data into real-world repairs", to: workPathById("verstack"), text: "A phone video becomes a list of repairs, each with the frame that shows it." },
           { title: "AI inspections without signal", to: workPathById("capture"), text: "Film a whole unit in one walk, even in a basement." },
-          { title: "No account for vendors, less latency", to: workPathById("experience"), text: "Vendors answer from a private link, and pages load faster for managers." },
+          { title: "Less friction in property repairs", to: workPathById("experience"), text: "Fewer steps between broken and fixed, for vendors and managers." },
         ],
       }}
       stack="TypeScript, Python, React and Postgres"

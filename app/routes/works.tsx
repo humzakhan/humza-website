@@ -3,7 +3,7 @@ import { type MetaFunction, Link } from "react-router";
 import { absoluteUrl } from "~/lib/blog";
 import { PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import { Bento } from "~/components/works/Bento";
-import { AgentAsk, AgentPhone, Animated, BeforeAfter, DraggedColumn, EightWeeks, OneCommand, TracedNumber, UnitWalk, VendorLink, VideoFrames } from "~/components/works/Figures";
+import { AgentAsk, AgentPhone, Animated, BeforeAfter, DraggedColumn, EightWeeks, OneCommand, TracedNumber, Stats, UnitWalk, VideoFrames } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
 import type { TileSize } from "~/lib/bento";
 import { WORKS, workPath, type CaseId, type Work } from "~/lib/works";
@@ -46,7 +46,7 @@ const FIGURES: Partial<Record<CaseId, ReactNode>> = {
   agent: <Animated><AgentAsk /></Animated>,
   capture: <UnitWalk />,
   verstack: <VideoFrames />,
-  experience: <VendorLink />,
+  experience: <Stats stats={[{ value: "0", label: "vendor accounts" }, { value: "1", label: "link for the whole job" }, { value: "30 sec", label: "to undo a choice" }]} />,
   tca: <BeforeAfter before="30 min" after="12 min" share={40} />,
   lookout: <BeforeAfter before="Before" after="55% less" share={45} />,
   dashboard: <DraggedColumn rows={1} />,

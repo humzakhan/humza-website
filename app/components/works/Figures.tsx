@@ -97,6 +97,29 @@ export function VendorLink() {
   );
 }
 
+export interface Stat { value: string; label: string }
+
+/** Two or three numbers in a row. */
+export function Stats({ stats }: { stats: Stat[] }) {
+  return (
+    <div className="stats">
+      {stats.map(({ value, label }) => <p key={label}><b>{value}</b> {label}</p>)}
+    </div>
+  );
+}
+
+/** Verstack: arranging a repair the usual way, and with the steps taken out. */
+export function TwoPaths() {
+  return (
+    <div className="walk two-paths">
+      <small>The usual way</small>
+      <ol>{["Call", "Voicemail", "Text", "Email", "Invoice"].map((step) => <li key={step}>{step}</li>)}</ol>
+      <small>With Verstack</small>
+      <ol className="on">{["Send", "Choose", "Done"].map((step) => <li key={step}>{step}</li>)}</ol>
+    </div>
+  );
+}
+
 /** Verstack: one finding, pinned to its frame. */
 export function VideoFrames() {
   return (

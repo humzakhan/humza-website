@@ -1,5 +1,5 @@
-import { Bars, Flow, Rows } from "./Drawings";
-import { VendorLink } from "./Figures";
+import { Flow, Rows } from "./Drawings";
+import { TwoPaths, VendorLink } from "./Figures";
 import { ProjectPage } from "./ProjectPage";
 import type { Step } from "./Steps";
 import { Tenure } from "./Tenure";
@@ -7,55 +7,40 @@ import { workPathById } from "~/lib/works";
 
 const STEPS: Step[] = [
   {
-    title: "Let vendors answer from a link",
+    title: "Vendors could answer right away",
     body: [
-      "A plumber won’t create an account to answer one question, so the manager ends up calling.",
-      "Now the manager sends a private link. The vendor opens it on their phone, sees only what the manager chose to share, and can accept, bid, ask or decline.",
+      "A plumber won’t sign up for another app to answer one question. So the manager calls, leaves a voicemail and waits.",
+      "I removed the sign-up. The vendor opens a private link on their phone, sees only what the manager chose to share, and replies there.",
     ],
-    drawing: (
-      <Rows rows={[
-        { label: "Account", value: "Not needed", on: true },
-        { label: "App to install", value: "None", on: true },
-        { label: "What they see", value: "What was shared" },
-      ]} />
-    ),
+    drawing: <VendorLink />,
   },
   {
-    title: "Kept the whole job on that link",
+    title: "Managers could choose in one look",
     body: [
-      "The vendor goes back to the same link to pick a visit, add photos of the finished work and send the bill. If a photo fails to upload, it can be retried without sending a duplicate.",
-      "Once the bill is settled, the link closes. The photos, messages and bill stay on the job.",
-    ],
-    drawing: <Flow items={[{ label: "Accept" }, { label: "One link", detail: "visit, photos, bill", on: true }, { label: "Job closed" }]} />,
-  },
-  {
-    title: "Made choosing a bid simple",
-    body: [
-      "Quotes arrive by text, email and phone, so comparing them is its own job.",
-      "Each vendor sees only their own bid. The manager sees price and start date side by side, picks one, and has 30 seconds to undo before any vendor is told.",
+      "Bids arrive by text, email and phone, so comparing them becomes its own job.",
+      "I put price and start date side by side, because those are the two things a manager weighs up. Each vendor sees only their own bid.",
     ],
     drawing: (
       <Rows rows={[
         { label: "Vendor A", value: "Lowest price" },
-        { label: "Vendor B", value: "Earliest start" },
-        { label: "Vendor B chosen", value: "Undo", on: true },
+        { label: "Vendor B", value: "Earliest start", on: true },
+        { label: "Vendor C", value: "Declined" },
       ]} />
     ),
   },
   {
-    title: "Cut server latency by 48%",
+    title: "A wrong tap stopped being a problem",
     body: [
-      "Managers move between work orders all day, so every slow page adds up.",
-      "In a test with 500 work orders, I took p95 latency from 247 to 129 milliseconds. That means 95% of requests finish within that time.",
-      "The inspector’s schedule improved most. With 200 jobs it went from 1.5 seconds to 34 milliseconds, by making about 20 database queries instead of 3,211.",
+      "People slow down when a mistake is awkward to take back. Telling the wrong vendor they got the job is one of those.",
+      "So the choice waits 30 seconds before anyone hears about it. The manager can decide quickly and still change their mind.",
     ],
-    drawing: <Bars bars={[{ label: "Before · 247 ms at p95", size: 100 }, { label: "Now · 129 ms at p95", size: 52, on: true }]} />,
+    drawing: <Flow items={[{ label: "Choose" }, { label: "30 seconds", detail: "to undo", on: true }, { label: "Vendors told" }]} />,
   },
   {
-    title: "Said so when a message didn’t arrive",
+    title: "Silence got an explanation",
     body: [
-      "Silence is confusing. Did the vendor ignore the job, or did the message never reach them?",
-      "The job shows how long it has been waiting and whether delivery failed. The manager can resend the link, replace it or turn it off.",
+      "Did the vendor ignore the job, or did the message never reach them? Not knowing is what makes people chase.",
+      "The job says how long it has been waiting and whether delivery failed. The next step, sending the link again, is right beside it.",
     ],
     drawing: (
       <Rows rows={[
@@ -65,33 +50,55 @@ const STEPS: Step[] = [
       ]} />
     ),
   },
+  {
+    title: "Everything stayed in one place",
+    body: [
+      "Photos end up in one app, the bill in another, and the visit in somebody’s head.",
+      "The vendor uses the same link to pick a visit, add photos and send the bill. It all stays on the job after the link closes.",
+    ],
+    drawing: <Flow items={[{ label: "Bid" }, { label: "One link", detail: "visit, photos, bill", on: true }, { label: "Job closed" }]} />,
+  },
 ];
 
 export function ExperiencePage() {
   return (
     <ProjectPage
-      title="No account for vendors, 48% less latency for managers"
-      hero={<VendorLink />}
+      title="Taking the friction out of property repairs"
+      tagline="Fewer steps between broken and fixed."
+      hero={<TwoPaths />}
       heroClass="work-hero--card"
       role={<Tenure role="Founding engineer" org="Verstack" from={[2025, 10]} />}
       link={{ href: "https://verstack.ai", label: "verstack.ai" }}
+      stats={[
+        { value: "0", label: "accounts for a vendor to create" },
+        { value: "1", label: "link for the whole job, from bid to bill" },
+        { value: "30 sec", label: "to undo a choice before vendors hear about it" },
+      ]}
       facts={[
-        { label: "The problem", text: <>A repair needs a manager and a vendor, and both lose time to the software: <b>one more login</b>, <b>one more slow page</b>.</> },
-        { label: "What I built", text: <>A <b>private link</b> that lets a vendor do the whole job <b>without an account</b>, and <b>faster pages</b> for the people who work in Verstack all day.</> },
-        { label: "What changed", text: <>Vendors can <b>bid, book, send photos and bill</b> from a phone. Server latency fell <b>48% at p95</b> in tests.</> },
+        { label: "The problem", text: <>Fixing a faucet is quick. <b>Arranging it</b> is slow: calls, voicemails, scattered bids and bills that go missing.</> },
+        { label: "How I approached it", text: <>I followed <b>one repair from start to finish</b>, found where people get stuck, and <b>removed that step</b>.</> },
       ]}
       outcome={{
         label: "What it means for customers",
-        lead: "Less chasing, less waiting.",
-        text: "Vendors answer where they already are, and managers see every reply in one place.",
+        lead: "Less chasing, more fixing.",
+        text: "Vendors answer from their phone, and managers see every reply in one place.",
       }}
+      stepsTitle="Where people got stuck, and what I changed"
       steps={STEPS}
+      notes={{
+        title: "What I chose not to build",
+        items: [
+          { title: "A sign-up wall", text: "Vendors who work with a manager often can still sign in. Nobody should need an account to answer about one job." },
+          { title: "A winner picked by the software", text: "The cheapest vendor isn’t always the right one. The product shows the facts, and the manager decides." },
+        ],
+      }}
       credit={{
         title: "Where it stands",
         text: (
           <>
-            I built <mark>the vendor link</mark>, <mark>the bid comparison</mark> and <mark>the faster pages</mark>. The link is built
-            and tested end to end, and not switched on by default yet. The speed numbers come from tests, not live traffic.
+            I made <mark>the product decisions</mark> and built <mark>the vendor link</mark>, <mark>the bid comparison</mark> and{" "}
+            <mark>the faster pages</mark>. The link is built and tested end to end, and not switched on by default yet. In a test with
+            200 jobs, the inspector’s schedule data now loads in 34 milliseconds, down from 1.5 seconds.
           </>
         ),
       }}
