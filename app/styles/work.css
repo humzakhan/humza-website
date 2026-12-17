@@ -17,7 +17,7 @@
   color: var(--ink);
   text-wrap: balance;
 }
-.work-header .work-meta { margin-top: 0.9rem; font-size: 15px; }
+.work-header .work-meta { margin-top: 0.9rem; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
 
 /* The original write-ups sit inside their own frame. */
 .work-page .case-inner { border-top: 1px solid var(--hairline); padding: 2.25rem 0 1rem; }
@@ -37,8 +37,8 @@
 @keyframes clock-close { from { stroke-dasharray: 30 60; } }
 
 .work-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; margin: 2rem 0 0; }
-.work-facts dt { margin-bottom: 0.4rem; font-size: 14px; color: var(--ink-faint); }
-.work-facts dd { font-size: 17px; line-height: 1.5; color: var(--ink); }
+.work-facts dt { margin-bottom: 0.45rem; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.work-facts dd { font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
 
 .work-section { margin-top: 5rem; }
 .work-section h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -0.028em; line-height: 1.14; color: var(--ink); text-wrap: balance; }
@@ -91,6 +91,7 @@
 @media (max-width: 760px) {
   .work-back { margin-top: 1.5rem; }
   .clock text { font-size: 124px; }
+  .work-header .work-meta { font-size: 15.5px; }
   .work-facts { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
   .work-section { margin-top: 3.75rem; }
   .work-step { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.75rem 0; }
