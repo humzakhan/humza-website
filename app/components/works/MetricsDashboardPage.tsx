@@ -2,6 +2,7 @@ import { DraggedColumn } from "./Figures";
 import { ProjectPage } from "./ProjectPage";
 import type { Step } from "./Steps";
 import { Tenure } from "./Tenure";
+import { workPathById } from "~/lib/works";
 
 function Parts() {
   return (
@@ -55,7 +56,7 @@ const STEPS: Step[] = [
     title: "Rebuilt the page in React",
     body: [
       "The old app was one big jQuery page. In code like that, everything can touch everything else, so each new feature is a risk.",
-      "I moved it to React and split it into parts that each do one job. That made the next three changes much easier to add.",
+      "I migrated it to React and split it into parts that each do one job. That made the next three changes much easier to add.",
     ],
     drawing: <Parts />,
   },
@@ -117,7 +118,7 @@ export function MetricsDashboardPage() {
         title: "Also at Revelate",
         items: [{
           title: "Trade analytics in 12 minutes, not 30",
-          to: "/works/revelate-trade-analytics",
+          to: workPathById("tca"),
           text: "How I cut the time it took for trade metrics to reach clients.",
         }],
       }}

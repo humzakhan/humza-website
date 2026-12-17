@@ -33,7 +33,7 @@ const STEPS: Step[] = [
   {
     title: "Set the bar before training",
     body: [
-      "A trained model is only worth it if it beats the easy options. So first I’ll test plain rules, a small model with no training, and one already made for pulling out data.",
+      "A trained model is only worth it if it beats the easy options. So first I’ll test plain rules, a small model with no training, and one already made for data extraction.",
       "Then I’ll train my own and see how much it improves as it gets more examples.",
     ],
     drawing: <Rows rows={[{ label: "Plain rules", value: "Next" }, { label: "Qwen3.5-4B, untrained", value: "Next" }, { label: "NuExtract3", value: "Next" }, { label: "My model", value: "Then this", on: true }]} />,
@@ -57,7 +57,7 @@ export function StatementPage() {
       role={<Role role="Independent research" detail="In progress · no results yet" />}
       facts={[
         { label: "The problem", text: <>Bank statements are <b>private</b>, <b>messy</b> and, in Canada, often in <b>English and French</b>. Most AI tools need you to <b>send them away</b> to be read.</> },
-        { label: "What I’m building", text: <>A <b>small open model</b> trained for this one job, that runs <b>on your own computer</b>.</> },
+        { label: "What I’m building", text: <>A <b>small open model</b> trained for this one job, that runs <b>locally, on your own computer</b>.</> },
         { label: "Where it is", text: <>The <b>data</b> and the <b>tests</b> are built. The first training run is next.</> },
       ]}
       outcome={{

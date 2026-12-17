@@ -3,6 +3,7 @@ import { vars } from "./Figures";
 import { ProjectPage } from "./ProjectPage";
 import type { Step } from "./Steps";
 import { Tenure } from "./Tenure";
+import { workPathById } from "~/lib/works";
 
 // A half dial where the full sweep is 30 minutes. It starts full and closes to 12.
 const DIAL = { x: 600, y: 468, radius: 400 };
@@ -83,7 +84,7 @@ const STEPS: Step[] = [
     title: "Read Impala’s source to find the slow part",
     body: [
       "We used Impala to query the data. From the outside you can see that a query is slow, but not why.",
-      "Impala is open source, so I read the C++ behind it to see what it did with our queries. Once I knew where the time went, I could take some of it out.",
+      "Impala is open source, so I read the C++ behind it to see what it did with our queries. Once I knew where the time went, I could tune query performance and take some of it out.",
     ],
     drawing: <QueryPath />,
   },
@@ -145,7 +146,7 @@ export function TradeAnalyticsPage() {
         items: [
           {
             title: "A dashboard each team could build",
-            to: "/works/revelate-metrics-dashboard",
+            to: workPathById("dashboard"),
             text: "I rebuilt the page where teams read these metrics. It went from 40 to 70 seconds to load, to under 10.",
           },
           {

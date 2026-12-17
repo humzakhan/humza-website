@@ -84,7 +84,7 @@ export function FauxbooksPage() {
       link={{ href: "https://github.com/humzakhan/fauxbooks", label: "GitHub" }}
       facts={[
         { label: "The problem", text: <>To test finance software you need realistic books. <b>Real ones are private</b>, and ones made by hand <b>don’t add up</b>.</> },
-        { label: "What I’m building", text: <>A command line tool that makes <b>a full month of accounts</b> for a company that doesn’t exist.</> },
+        { label: "What I’m building", text: <>A command line tool that generates <b>a full month of synthetic accounting data</b> for a company that doesn’t exist.</> },
         { label: "What changes", text: <>You get a ledger, a bank statement, invoices and reports that <b>all agree with each other</b>.</> },
       ]}
       outcome={{

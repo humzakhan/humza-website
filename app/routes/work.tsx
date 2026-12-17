@@ -57,8 +57,10 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
   return [
     ...pageMeta({
       path,
-      title: `${work.org}: ${work.title} | Humza Khan`,
+      title: work.seoTitle,
+      socialTitle: `${work.org}: ${work.title} | Humza Khan`,
       description: work.description,
+      keywords: work.keywords,
       image,
       type: "article",
     }),
@@ -79,6 +81,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
         mainEntityOfPage: url,
         name: work.title,
         description: work.description,
+        keywords: work.keywords,
         image: image.url,
         author: { "@id": PERSON_ID },
         creator: { "@id": PERSON_ID },

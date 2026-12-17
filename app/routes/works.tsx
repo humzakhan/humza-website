@@ -15,9 +15,10 @@ import "~/styles/works.css";
 export const meta: MetaFunction = () => [
   ...pageMeta({
     path: "/works",
-    title: "Works: AI Agents, Evals & Data Systems | Humza Khan",
+    title: "Engineering Case Studies: AI, Data & Fintech | Humza Khan",
     description:
       "Projects by Humza Khan, an AI engineer in Montréal: agent safeguards, LLM evaluation, trade analytics at 200–400M msgs/day, and open-source Go tools.",
+    keywords: ["engineering case studies", "AI agents", "data pipelines", "trade analytics latency", "Kafka ingestion", "open-source Go tools", "AI engineer portfolio"],
     image: ogImage("works", "Works by Humza Khan: Things I built, and what changed."),
   }),
   jsonLd({

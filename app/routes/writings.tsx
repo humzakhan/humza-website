@@ -68,7 +68,7 @@ export const meta: MetaFunction = () => {
     "Essays and notes by Humza Khan, a Montréal product engineer, on AI agents, verifying AI-generated code, LLM evaluation and production systems.";
   const url = absoluteUrl("/writings");
   return [
-    ...pageMeta({ path: "/writings", title, description, image: ogImage("writings", "Humza Khan, Writings") }),
+    ...pageMeta({ path: "/writings", title, description, keywords: ["AI agents essays", "verifying AI-generated code", "LLM evaluation", "local LLM cost", "agent infrastructure", "product engineering"], image: ogImage("writings", "Humza Khan, Writings") }),
     jsonLd({
       "@type": "CollectionPage",
       "@id": `${url}#page`,

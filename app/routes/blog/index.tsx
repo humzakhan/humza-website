@@ -21,7 +21,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
   const posts = data?.posts ?? [];
   const url = absoluteUrl(BLOG_PATH);
   return [
-    ...pageMeta({ path: BLOG_PATH, title: TITLE, description: DESCRIPTION, image: ogImage("blog", "Humza Khan, Essays & Notes") }),
+    ...pageMeta({ path: BLOG_PATH, title: TITLE, description: DESCRIPTION, keywords: ["AI engineering blog", "verify AI-generated code", "local LLM cost", "AI agent specs", "agent infrastructure"], image: ogImage("blog", "Humza Khan, Essays & Notes") }),
     jsonLd(
       {
         "@type": "Blog",

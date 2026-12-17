@@ -71,7 +71,7 @@ export function MtmPage() {
         title: "What I was responsible for",
         text: (
           <>
-            They had the idea. I <mark>designed the system</mark>, <mark>chose the technology</mark> and{" "}
+            They had the idea. I <mark>designed the system architecture</mark>, <mark>chose the technology</mark> and{" "}
             <mark>planned how it would run</mark>.
           </>
         ),

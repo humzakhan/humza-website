@@ -13,10 +13,12 @@ const escapeXml = (s: string) =>
 
 const SITE_UPDATED = "2026-10-19";
 const WORKS_UPDATED = "2026-12-16";
+const HOME_UPDATED = "2026-12-16";
+const BLOG_INDEX_UPDATED = "2026-12-16";
 
 /** Last-modified dates for static pages. "/blog/" follows the newest post. */
 const STATIC_LASTMOD: Record<string, string> = {
-  "/": SITE_UPDATED,
+  "/": HOME_UPDATED,
   "/works": WORKS_UPDATED,
   "/resume": SITE_UPDATED,
   "/writings": SITE_UPDATED,
@@ -33,7 +35,7 @@ export async function loader() {
   );
 
   const pages = STATIC_PATHS.map((path) => {
-    const lastmod = path === "/blog/" ? newestPost || SITE_UPDATED : (STATIC_LASTMOD[path] ?? WORKS_UPDATED);
+    const lastmod = path === "/blog/" ? (newestPost > BLOG_INDEX_UPDATED ? newestPost : BLOG_INDEX_UPDATED) : (STATIC_LASTMOD[path] ?? WORKS_UPDATED);
     return `  <url>\n    <loc>${escapeXml(absoluteUrl(path))}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n  </url>`;
   });
 

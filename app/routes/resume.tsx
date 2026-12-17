@@ -11,6 +11,7 @@ export const meta: MetaFunction = () => [
     title: "Humza Khan Resume | Founding & Software Engineer",
     description:
       "Resume of Humza Khan, software engineer in Montréal: founding engineer at Verstack, ex-Lookout, Revelate and Integral. AI agents, evals, distributed systems.",
+    keywords: ["product engineer resume", "founding engineer", "AI agents", "distributed systems", "Kafka", "Python TypeScript Go", "Montréal"],
     image: ogImage("resume", "Humza Khan, resume: Product Engineer"),
     type: "profile",
   }),

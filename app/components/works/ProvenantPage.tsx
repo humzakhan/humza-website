@@ -50,7 +50,7 @@ const STEPS: Step[] = [
   {
     title: "Edits to the record show up",
     body: [
-      "The audit log is hash-chained: each entry is locked to the one before it. Change one, and every entry after it stops matching.",
+      "The audit trail is a hash-chained log: each entry is locked to the one before it. Change one, and every entry after it stops matching.",
     ],
     drawing: <Chain />,
   },
