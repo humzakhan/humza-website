@@ -90,7 +90,7 @@ export function MtmPage() {
       also={{
         title: "The same job, for another startup",
         items: [{
-          title: "Paid reviews, from idea to public beta",
+          title: "Helping people find blockchain apps they could trust",
           to: workPathById("blockunion"),
           text: "The same approach, and that time I built the first version too.",
         }],
