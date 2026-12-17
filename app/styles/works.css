@@ -236,6 +236,13 @@
   .works-page .footer { flex-direction: column; gap: 0.5rem; }
 }
 
+@media (max-width: 350px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .tile { grid-column: 1; grid-row: auto; }
+  .columns { gap: 4px; }
+  .columns > div { padding-inline: 0.2rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .issues-dots .new { animation: none; }
   .work::after, .tile { transition: none; }

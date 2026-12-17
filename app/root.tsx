@@ -9,6 +9,7 @@ import {
   useMatches,
   useRouteError,
 } from "react-router";
+import { Nav } from "~/components/Nav";
 import "~/styles/theme.css";
 import "~/styles/landing.css";
 
@@ -91,19 +92,22 @@ export function ErrorBoundary() {
   const title = notFound ? "Page not found | Humza Khan" : "Something went wrong | Humza Khan";
 
   return (
-    <main style={{ maxWidth: "40rem", margin: "4rem auto", padding: "0 1.5rem" }}>
-      <title>{title}</title>
-      <meta name="robots" content="noindex" />
-      <h1>{notFound ? "Page not found" : "Something went wrong"}</h1>
-      <p>
-        {notFound
-          ? "That page does not exist or has moved."
-          : "An unexpected error occurred. Please try again."}
-      </p>
-      <p>
-        <a href="/">Home</a> · <a href="/works">Works</a> · <a href="/resume">Resume</a> ·{" "}
-        <a href="/blog/">Blog</a>
-      </p>
-    </main>
+    <div className="content">
+      <Nav />
+      <main className="not-found">
+        <title>{title}</title>
+        <meta name="robots" content="noindex" />
+        <h1>{notFound ? "Page not found" : "Something went wrong"}</h1>
+        <p>
+          {notFound
+            ? "That page does not exist or has moved."
+            : "An unexpected error occurred. Please try again."}
+        </p>
+        <p>
+          <a href="/">Home</a> · <a href="/works">Works</a> · <a href="/resume">Resume</a> ·{" "}
+          <a href="/blog/">Blog</a>
+        </p>
+      </main>
+    </div>
   );
 }

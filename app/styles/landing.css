@@ -69,6 +69,15 @@ body { position: relative; }
   font-size: 13.5px;
 }
 
+/* A bigger tap area that leaves the layout where it was. */
+.nav-name,
+.nav-links a { padding: 0.45rem 0.3rem; margin: -0.45rem -0.3rem; }
+
+.not-found { padding: var(--page-top) 0 4rem; }
+.not-found h1 { margin-bottom: 0.75rem; font-size: var(--page-title); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
+.not-found p { margin-top: 0.5rem; font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+.not-found a { color: var(--accent); text-underline-offset: 3px; }
+
 .nav-dot {
   color: var(--accent);
   font-size: 1.5em;
@@ -956,6 +965,7 @@ a.interest-proof:focus-visible {
   .ledger-row { grid-template-columns: 1fr; gap: 0.2rem; }
   .ledger-metric { text-align: left; }
   .ascii-bg { font-size: 9px; }
+  .section-heading p, .building-desc, .interest-desc { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

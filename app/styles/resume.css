@@ -204,6 +204,7 @@
   text-decoration: none;
   border-bottom: 1px solid var(--accent);
   padding-bottom: 1px;
+  white-space: nowrap;
   transition: opacity 0.2s ease;
 }
 
@@ -247,6 +248,7 @@
   cursor: pointer;
   border-bottom: 1px solid var(--ink-faint);
   padding-bottom: 1px;
+  white-space: nowrap;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -509,6 +511,11 @@
 }
 
 @media (max-width: 640px) {
+  .resume-page .job-title-note {
+    display: block;
+    margin: 0.2rem 0 0;
+  }
+
   .resume-page .ai-row {
     grid-template-columns: 140px 1fr;
     gap: 0.75rem;
@@ -524,6 +531,15 @@
 
   .resume-page .sidebar {
     position: static;
+  }
+}
+
+/* Between phone and desktop the sidebar sits in two columns above the rest. */
+@media screen and (min-width: 560px) and (max-width: 880px) {
+  .resume-page .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
   }
 }
 

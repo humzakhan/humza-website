@@ -219,6 +219,7 @@
   .writing-channel,
   .writing-status {
     display: grid;
+    grid-template-columns: 1fr;
     gap: 0.65rem;
   }
 
