@@ -479,7 +479,6 @@ body { position: relative; }
   border-radius: 12px;
   color: var(--ink);
   text-decoration: none;
-  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .building-arrow {
@@ -500,25 +499,9 @@ body { position: relative; }
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.3s ease;
 }
 
 a.building-tile:focus-visible { border-color: var(--accent); }
-
-/* Hover: the tile glows and its window rises inside the stage. The tile itself
-   stays put so the two titles keep the same baseline. */
-@media (hover: hover) {
-  .building-tile:hover {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 5%, var(--bg));
-    box-shadow: 0 14px 32px -14px color-mix(in srgb, var(--accent) 50%, transparent);
-  }
-  .building-tile:hover .vs-window {
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    transform: translateY(-5px);
-  }
-  .building-tile:hover .building-arrow svg { transform: translate(1px, -1px); }
-}
 
 .building-stage {
   position: relative;
@@ -576,7 +559,7 @@ a.building-tile:focus-visible { border-color: var(--accent); }
   font-size: 10px;
   line-height: 1.35;
   overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.5s ease;
+  transition: background-color 0.5s ease;
 }
 
 .vs-rail {
@@ -851,8 +834,6 @@ a.building-tile:focus-visible { border-color: var(--accent); }
   .fs-label,
   .fs-highlight { animation: none !important; }
   .vs-pointer { display: none; }
-  .building-tile:hover .vs-window,
-  .building-tile:hover .building-arrow svg { transform: none; }
 }
 
 /* ── Interests ───────────────────────────────── */
