@@ -167,10 +167,11 @@
 .work-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 3rem; }
 
 .work-list { grid-column: span 2; }
-.work-list .work { align-items: baseline; gap: 0.9rem; padding: 0.8rem 0; }
+.work-list .work { flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; padding: 1.1rem 0; }
 .work-list .work + .work { border-top: 1px solid var(--hairline); }
-.work-list h2 { flex: 1; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.work-list h2 { flex: 1; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .work-list .work-meta { white-space: nowrap; }
+.list-blurb { order: 1; flex-basis: 100%; max-width: 36em; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
 
 .tools { padding: 0.85rem 0 0 1.5rem; }
 .tools h2 { margin-bottom: 0.7rem; font-size: 13px; font-weight: 400; color: var(--ink-faint); }

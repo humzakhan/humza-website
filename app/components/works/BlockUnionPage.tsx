@@ -2,6 +2,7 @@ import { Flow, Rows } from "./Drawings";
 import { ProjectPage } from "./ProjectPage";
 import type { Step } from "./Steps";
 import { Role } from "./Tenure";
+import { workPathById } from "~/lib/works";
 
 function Review() {
   return (
@@ -16,14 +17,24 @@ const STEPS: Step[] = [
   {
     title: "Turned a review into a reward",
     body: [
-      "Someone shares their experience of a blockchain service. The platform counts it towards that service’s reputation, then pays the reviewer in tokens worth real money.",
+      "Someone shares their experience of a blockchain service, anywhere on the web. The platform counts it towards that service’s reputation, then pays the reviewer in tokens worth real money.",
+      "That gave people a reason to write, and gave everyone else something to go on before trusting a service.",
     ],
     drawing: <Flow items={[{ label: "Review" }, { label: "Reputation", detail: "for the service", on: true }, { label: "Tokens" }]} />,
+  },
+  {
+    title: "Built the services behind it",
+    body: [
+      "I chose the stack and built the backend: C# services with a SQL database for accounts, reviews and reputation, and REST APIs for the app to talk to.",
+      "The business side came to me as needs, not specs. Part of the job was turning those into a system someone could run.",
+    ],
+    drawing: <Flow items={[{ label: "App" }, { label: "REST APIs", detail: "C# services", on: true }, { label: "SQL", detail: "database" }]} />,
   },
   {
     title: "Connected the app to Ethereum",
     body: [
       "Rewards were paid on the blockchain, so anyone could see them. I connected the app to the smart contracts that sent them.",
+      "The contracts were deployed and tokens moved during the beta, so the reward was real and not a points score.",
     ],
     drawing: (
       <Rows rows={[
@@ -69,7 +80,15 @@ export function BlockUnionPage() {
           </>
         ),
       }}
-      stack="Ethereum, Web3, smart contracts, C#, SQL and AWS"
+      also={{
+        title: "The same job, for another startup",
+        items: [{
+          title: "A student funding app, from idea to build-ready plan",
+          to: workPathById("mtm"),
+          text: "I used the same approach to plan the first version of an app for scholarships, grants and loans.",
+        }],
+      }}
+      stack="Ethereum, Web3, smart contracts, REST APIs, C#, SQL and AWS"
     />
   );
 }

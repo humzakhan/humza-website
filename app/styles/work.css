@@ -97,7 +97,7 @@
 
 @keyframes draw { from { stroke-dashoffset: 1; } }
 
-.source-card, .pay-link, .balance, .statement { padding: 1.1rem 1.25rem; border-radius: 12px; background: var(--bg); color: var(--ink); }
+.source-card, .pay-link, .balance { padding: 1.1rem 1.25rem; border-radius: 12px; background: var(--bg); color: var(--ink); }
 .source-card p { font-size: clamp(17px, 6cqi, 22px); font-weight: 500; letter-spacing: -0.025em; }
 .source-card mark { border-bottom: 2px solid var(--accent); background: none; font-weight: 600; color: var(--ink); }
 .source-card small { display: block; margin-top: 0.5rem; font-family: 'Geist Mono', monospace; font-size: 12.5px; animation: rise 0.5s ease 0.7s both; }
@@ -114,10 +114,6 @@
 .balance p + p i:nth-child(4) { width: 55%; }
 .balance b { display: block; margin-top: 0.6rem; padding-top: 0.35rem; border-top: 1.5px solid var(--ink); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
 
-.statement { display: grid; gap: 12px; }
-.statement p { display: flex; justify-content: space-between; }
-.statement i { width: var(--size); height: 11px; border-radius: 4px; background: color-mix(in srgb, var(--whisper) 34%, var(--bg)); }
-.statement .read { background: var(--accent); animation: rise 0.4s ease var(--delay) both; }
 
 .plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .plan span { padding: 0.5rem 0.25rem; border: 1.5px dashed var(--bg); border-radius: 8px; text-align: center; font-size: 13px; font-weight: 500; }
@@ -298,5 +294,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clock-after, .work-hero--table .columns > div:nth-child(n), .funnel path, .source-card small, .pay-link b, .statement .read, .work-hero .issues-dots .new { animation: none; }
+  .clock-after, .work-hero--table .columns > div:nth-child(n), .funnel path, .source-card small, .pay-link b, .work-hero .issues-dots .new { animation: none; }
 }

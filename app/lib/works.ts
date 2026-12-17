@@ -9,7 +9,6 @@ export type CaseId =
   | "syndic"
   | "provenant"
   | "fauxbooks"
-  | "finlab"
   | "blockunion"
   | "mtm";
 
@@ -133,21 +132,12 @@ export const WORKS: Work[] = [
     size: "small",
   },
   {
-    id: "finlab",
-    slug: "local-bank-statement-extraction",
-    org: "Extraction",
-    meta: "Extraction · building",
-    title: "Bank statements read without leaving your machine",
-    seoTitle: "Bank Statement Extraction With a Small Local Model",
-    description: "Fine-tuning small open models to read English and French bank statements on your own machine. The data and tests are built; training is next.",
-    keywords: ["bank statement extraction", "local model", "English and French bank statements", "fine-tune small model", "private document extraction"],
-  },
-  {
     id: "blockunion",
     slug: "blockunion-review-rewards",
     org: "BlockUnion",
     meta: "BlockUnion · 2018",
     title: "Paid reviews, from idea to public beta",
+    blurb: "People reviewed blockchain services and got paid in tokens. I designed and built the first version, from the servers to the smart contract rewards.",
     seoTitle: "BlockUnion: Paying Tokens for Blockchain Reviews",
     description: "Designed and built the first version of a reputation platform that paid reviewers in tokens. It launched as a public beta on Ethereum, running on AWS.",
     keywords: ["blockchain service reviews paid in tokens", "review rewards platform", "Ethereum smart contract rewards", "blockchain reputation platform", "token rewards for reviews", "public beta"],
@@ -158,6 +148,7 @@ export const WORKS: Work[] = [
     org: "MTM",
     meta: "MTM",
     title: "A student funding app, from idea to build-ready plan",
+    blurb: "A startup wanted to help students find scholarships, grants and loans. I turned the idea into a full plan: the system, the API, security and releases.",
     seoTitle: "Student Funding App: Architecture Plan for a Startup",
     description: "Architecture for a startup helping students find scholarships, grants and loans: diagrams, API design, storage, security and release plans, ready to build.",
     keywords: ["scholarship finder app architecture", "student funding platform", "scholarships grants and loans", "startup architecture plan", "API design", "storage security and release plans"],

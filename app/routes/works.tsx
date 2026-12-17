@@ -92,6 +92,7 @@ export default function Works() {
             <article className="work" key={work.id}>
               <WorkTitle work={work} />
               <p className="work-meta">{work.meta}</p>
+              {work.blurb && <p className="list-blurb">{work.blurb}</p>}
             </article>
           ))}
         </div>

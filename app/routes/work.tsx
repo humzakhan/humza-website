@@ -7,7 +7,6 @@ import { MetricsDashboardPage } from "~/components/works/MetricsDashboardPage";
 import { MtmPage } from "~/components/works/MtmPage";
 import { ProvenantPage } from "~/components/works/ProvenantPage";
 import { SorbetPage } from "~/components/works/SorbetPage";
-import { StatementPage } from "~/components/works/StatementPage";
 import { SyndicPage } from "~/components/works/SyndicPage";
 import { TradeAnalyticsPage } from "~/components/works/TradeAnalyticsPage";
 import { VerstackPage } from "~/components/works/VerstackPage";
@@ -27,7 +26,6 @@ const PAGES: Record<CaseId, ComponentType> = {
   provenant: ProvenantPage,
   sorbet: SorbetPage,
   fauxbooks: FauxbooksPage,
-  finlab: StatementPage,
   blockunion: BlockUnionPage,
   mtm: MtmPage,
 };
