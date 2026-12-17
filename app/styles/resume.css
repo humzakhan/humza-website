@@ -1,18 +1,8 @@
 /* ── Resume-specific styles — ALL scoped under .resume-page ── */
 
-/* Content max-width override (source uses 1000px; landing.css uses 880px) */
-.resume-page .content {
-  max-width: 1000px;
-}
-
-/* Active nav link */
-.resume-page .nav-links a.active {
-  color: var(--ink);
-}
-
 /* ── Hero overrides ── */
 .resume-page .hero {
-  padding: 5rem 0 3rem;
+  padding-bottom: 3rem;
   max-width: 720px;
 }
 
@@ -21,7 +11,6 @@
 }
 
 .resume-page .hero-heading {
-  font-size: clamp(36px, 5vw, 52px);
   margin: 0 0 0.75rem;
 }
 
@@ -98,7 +87,7 @@
 
 .resume-page .sidebar-list {
   list-style: none;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14px;
   color: var(--ink-soft);
   line-height: 1.7;
@@ -170,7 +159,7 @@
 }
 
 .resume-page .intro-text {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 16px;
   line-height: 1.7;
   color: var(--ink-soft);
@@ -200,7 +189,7 @@
 }
 
 .resume-page .job-title {
-  font-family: 'Lora', serif;
+  font-family: 'Geist', sans-serif;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -210,11 +199,12 @@
 
 /* Linked job title — matches the hero heading font, reads as a link */
 .resume-page .job-title-link {
-  font-family: 'Lora', serif;
+  font-family: 'Geist', sans-serif;
   color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid var(--accent);
   padding-bottom: 1px;
+  white-space: nowrap;
   transition: opacity 0.2s ease;
 }
 
@@ -258,6 +248,7 @@
   cursor: pointer;
   border-bottom: 1px solid var(--ink-faint);
   padding-bottom: 1px;
+  white-space: nowrap;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -317,7 +308,7 @@
 
 .resume-page .job-bullets {
   list-style: none;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14.5px;
   line-height: 1.65;
   color: var(--ink-soft);
@@ -364,7 +355,7 @@
 .resume-page .project-list {
   list-style: none;
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--ink-soft);
@@ -429,7 +420,7 @@
 
 /* ── "How I work with AI" spec rows ── */
 .resume-page .ai-intro {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 15px;
   color: var(--ink-soft);
   margin: 0 0 1.25rem;
@@ -469,7 +460,7 @@
 
 .resume-page .ai-row dd {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14px;
   color: var(--ink-soft);
 }
@@ -496,7 +487,7 @@
 .resume-page .ai-sublist li {
   position: relative;
   padding-left: 1.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14px;
   color: var(--ink-soft);
   line-height: 1.5;
@@ -520,6 +511,11 @@
 }
 
 @media (max-width: 640px) {
+  .resume-page .job-title-note {
+    display: block;
+    margin: 0.2rem 0 0;
+  }
+
   .resume-page .ai-row {
     grid-template-columns: 140px 1fr;
     gap: 0.75rem;
@@ -538,9 +534,18 @@
   }
 }
 
+/* Between phone and desktop the sidebar sits in two columns above the rest. */
+@media screen and (min-width: 560px) and (max-width: 880px) {
+  .resume-page .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
 @media (max-width: 640px) {
   .resume-page .hero {
-    padding: 3rem 0 2rem;
+    padding-bottom: 2rem;
   }
 }
 
@@ -549,23 +554,6 @@
   /* margin:0 → the light background bleeds to the sheet edges (no white border) */
   @page { margin: 0; }
 
-  /* Force LIGHT mode in print regardless of the on-screen theme */
-  :root,
-  [data-theme="light"],
-  [data-theme="dark"] {
-    --bg: #faf8f3;
-    --bg-hover: #f5f1e8;
-    --ink: #1a1612;
-    --ink-soft: #3a3228;
-    --ink-muted: #5a4e3e;
-    --ink-faint: #6b6052;
-    --label: #8a7f6f;
-    --hairline: #e8e2d6;
-    --whisper: #b0a590;
-    --accent: #5a4e3e;
-    --row-highlight: rgba(90, 78, 62, 0.07);
-  }
-
   html {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -573,14 +561,13 @@
 
   html,
   body,
-  .resume-page,
-  .resume-page .content {
+  .resume-page {
     background: var(--bg) !important;
   }
 
   /* strip everything that isn't the résumé itself */
   .ascii-bg,
-  .resume-page .nav,
+  .nav,
   .resume-page .download-link,
   .resume-page .no-print {
     display: none !important;
@@ -594,7 +581,7 @@
     animation: none !important;
   }
 
-  .resume-page .content {
+  .content:has(.resume-page) {
     max-width: 100%;
     padding: 1cm 1.2cm;
   }

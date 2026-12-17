@@ -9,7 +9,11 @@ export function AsciiBackground({ staticPage = false }: { staticPage?: boolean }
     if (staticPage) return;
     let cleanup: (() => void) | undefined;
     let cancelled = false;
-    import(/* @vite-ignore */ SCRIPT_URL).then((m) => {
+    // Vite appends ?import to relative URLs, which fails for files in public/.
+    const scriptUrl = import.meta.env.DEV
+      ? new URL(SCRIPT_URL, window.location.origin).href
+      : SCRIPT_URL;
+    import(/* @vite-ignore */ scriptUrl).then((m) => {
       const stop = m.start() as () => void;
       if (cancelled) stop();
       else cleanup = stop;

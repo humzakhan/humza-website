@@ -28,9 +28,11 @@ Built with **React Router v7** (framework mode, SSR) + **Cloudflare Pages** (Adv
 | `/rss.xml` | `app/routes/rss[.]xml.ts` | Prerendered |
 | `/llms.txt` | `app/routes/llms[.]txt.ts` | Prerendered |
 
-Blog and discovery routes export `handle = { staticPage: true }`, which makes the root layout drop `<Scripts/>`, `<ScrollRestoration/>` and the theme script. Link to them with a plain `<a href>`, not a client-side `<Link>`.
+Blog and discovery routes export `handle = { staticPage: true }`, which makes the root layout drop `<Scripts/>` and `<ScrollRestoration/>`. Link to them with a plain `<a href>`, not a client-side `<Link>`.
 
-Blog pages ship no app JS. Their only scripts are Plausible, JSON-LD and the standalone `/ascii-bg.js` progressive enhancement (the ASCII background, shared with hydrated pages via `public/ascii-bg.js`).
+Blog pages ship no app JS. Their only scripts are Plausible, JSON-LD, a few inline lines that run the nav clock, and the standalone `/ascii-bg.js` progressive enhancement (the ASCII background, shared with hydrated pages via `public/ascii-bg.js`).
+
+Every other page renders inside `app/routes/layout.tsx`, which keeps the background and `Nav` mounted. Page width, top spacing and title size are the `--page-*` variables in `app/styles/theme.css`; set them there, not per page.
 
 ## Markdown for agents
 
