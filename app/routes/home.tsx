@@ -4,7 +4,6 @@ import { Nav } from "~/components/Nav";
 import { Hero } from "~/components/Hero";
 import { ScrollCue } from "~/components/ScrollCue";
 import { BuildingSection } from "~/components/BuildingSection";
-import { WorksSection } from "~/components/WorksSection";
 import { InterestsSection } from "~/components/InterestsSection";
 import { Contact } from "~/components/Contact";
 import { Footer } from "~/components/Footer";
@@ -40,7 +39,6 @@ export default function Home() {
         <ScrollCue />
         <BuildingSection />
         <InterestsSection />
-        <WorksSection />
         <Contact />
         <Footer />
       </div>

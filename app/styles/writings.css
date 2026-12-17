@@ -61,7 +61,7 @@
 .writing-channel-desc {
   max-width: 560px;
   color: var(--ink-muted);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -113,7 +113,7 @@
   margin: 0;
   max-width: 560px;
   color: var(--ink-muted);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14.5px;
   line-height: 1.65;
 }
@@ -176,7 +176,7 @@
 
 .writing-title {
   color: var(--ink);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
@@ -193,7 +193,7 @@
 
 .writing-why {
   color: var(--ink-muted);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14px;
   line-height: 1.55;
 }

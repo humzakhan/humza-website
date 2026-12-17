@@ -98,7 +98,7 @@
 
 .resume-page .sidebar-list {
   list-style: none;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14px;
   color: var(--ink-soft);
   line-height: 1.7;
@@ -170,7 +170,7 @@
 }
 
 .resume-page .intro-text {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 16px;
   line-height: 1.7;
   color: var(--ink-soft);
@@ -200,7 +200,7 @@
 }
 
 .resume-page .job-title {
-  font-family: 'Lora', serif;
+  font-family: 'Geist', sans-serif;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -210,7 +210,7 @@
 
 /* Linked job title — matches the hero heading font, reads as a link */
 .resume-page .job-title-link {
-  font-family: 'Lora', serif;
+  font-family: 'Geist', sans-serif;
   color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid var(--accent);
@@ -317,7 +317,7 @@
 
 .resume-page .job-bullets {
   list-style: none;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14.5px;
   line-height: 1.65;
   color: var(--ink-soft);
@@ -364,7 +364,7 @@
 .resume-page .project-list {
   list-style: none;
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--ink-soft);
@@ -429,7 +429,7 @@
 
 /* ── "How I work with AI" spec rows ── */
 .resume-page .ai-intro {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 15px;
   color: var(--ink-soft);
   margin: 0 0 1.25rem;
@@ -469,7 +469,7 @@
 
 .resume-page .ai-row dd {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14px;
   color: var(--ink-soft);
 }
@@ -496,7 +496,7 @@
 .resume-page .ai-sublist li {
   position: relative;
   padding-left: 1.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 14px;
   color: var(--ink-soft);
   line-height: 1.5;
