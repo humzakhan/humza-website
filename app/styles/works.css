@@ -19,8 +19,6 @@
 }
 
 /* ── Tiles ── */
-.work-section { margin-bottom: 1rem; }
-
 .work-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
 
 .work {
@@ -37,25 +35,15 @@
 
 .work h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.28; text-wrap: balance; }
 
-.work h2 button {
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  text-align: left;
-  cursor: pointer;
-}
+.work h2 a { color: inherit; text-decoration: none; }
 
-/* The title is the button; this makes the whole tile clickable. */
-.work h2 button::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 13px; }
-.work h2 button:focus-visible { outline: none; }
-.work:has(h2 button:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-.work h2 button[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* The title is the link; this makes the whole tile clickable. */
+.work h2 a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 13px; }
+.work h2 a:focus-visible { outline: none; }
+.work:has(h2 a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 @media (hover: hover) {
-  .work:hover h2 button { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .work:hover h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 }
 
 .work-meta { margin-top: 0.15rem; font-size: 13px; line-height: 1.45; color: var(--ink-faint); }
@@ -163,8 +151,8 @@
 /* ── The rest: a list, and small tools beside it ── */
 .work-more { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2.25rem; margin: 1.5rem 0 3rem; }
 
-.work-list > div + div { border-top: 1px solid var(--hairline); }
-.work-list .work { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border: 0; border-radius: 4px; }
+.work-list .work { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border: 0; border-radius: 0; }
+.work-list .work + .work { border-top: 1px solid var(--hairline); }
 .work-list h2 { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
 .work-list .work-meta { margin: 0; white-space: nowrap; }
 
@@ -186,47 +174,7 @@
   white-space: nowrap;
 }
 
-/* ── Write-ups, opened under their row ── */
-.works-page .case {
-  position: relative;
-  margin-top: 1.5rem;
-  scroll-margin-top: 1.5rem;
-  background: var(--bg);
-  border-top: 0.5px solid var(--hairline);
-  border-bottom: 0.5px solid var(--hairline);
-  animation: case-appear 0.3s ease both;
-}
-
-@keyframes case-appear { from { opacity: 0; } }
-
-.works-page .case[hidden] { display: none; }
-.works-page .case-inner { padding: 2.5rem 0 1rem; }
-
-.works-page .case-close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  background: transparent;
-  border: 0.5px solid var(--hairline);
-  color: var(--ink-muted);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-family: 'Geist Mono', monospace;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s, border-color 0.2s, transform 0.2s;
-}
-
-.works-page .case-close:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-  transform: rotate(90deg);
-}
-
+/* ── Original write-ups, shown on project pages until each gets its own design ── */
 .works-page .case-header {
   max-width: 720px;
   margin-bottom: 2.5rem;
@@ -389,7 +337,6 @@
 
 @media (max-width: 640px) {
   .works-header { padding: 2.25rem 0 1.5rem; }
-  .work-section { margin-bottom: 0.85rem; }
   .work-row { gap: 0.85rem; }
   .work--verstack, .work--syndic, .work--provenant { grid-column: 1 / -1; }
   .work--verstack { padding: 1.35rem; }
@@ -407,5 +354,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .issues-count, .issues-dots .new, .works-page .case { animation: none; }
+  .issues-count, .issues-dots .new { animation: none; }
 }

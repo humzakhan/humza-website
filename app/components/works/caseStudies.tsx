@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-// The full write-up for each project. The works page opens these in place;
-// they are also the starting point for the individual project pages.
+// The original write-up for each project. A project page shows its write-up
+// until it gets a designed page of its own (see PAGES in routes/work.tsx).
 export type CaseId =
   | "verstack"
   | "tca"

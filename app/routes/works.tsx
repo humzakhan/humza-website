@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { type MetaFunction, Link } from "react-router";
 import { PERSON_ID, WEBSITE_ID, jsonLd, pageMeta } from "~/lib/seo";
 import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
-import { CASE_STUDIES, type CaseId } from "~/components/works/caseStudies";
+import type { CaseId } from "~/components/works/caseStudies";
 import { AgentPhone, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
+import { WORKS, workPath, type Work } from "~/lib/works";
 import "~/styles/works.css";
 
 export const meta: MetaFunction = () => [
@@ -64,118 +65,39 @@ export const meta: MetaFunction = () => [
   }),
 ];
 
-interface Work {
-  id: CaseId;
-  title: string;
-  meta: string;
-  blurb?: string;
-  // The number drawn large in the tile. `spoken` puts it back in the title for
-  // screen readers and the Markdown version, which skip the figure.
-  spoken?: string;
-  figure?: ReactNode;
+// Every tile shows its project in a different way, and only Verstack moves.
+const FIGURES: Partial<Record<CaseId, ReactNode>> = {
+  verstack: <IssuesCaught />,
+  tca: <><s>30 min</s><strong>12 min</strong></>,
+  lookout: <strong>$60K</strong>,
+  syndic: <AgentPhone />,
+  provenant: <TracedNumber />,
+  sorbet: <EightWeeks />,
+};
+
+const TILES = WORKS.filter(({ id }) => FIGURES[id]);
+const LIST = WORKS.filter(({ id }) => !FIGURES[id]);
+
+function WorkTile({ work }: { work: Work }) {
+  const { id, title, number, meta } = work;
+  return (
+    <article className={`work work--${id}`}>
+      <h2>
+        <Link to={workPath(work)}>
+          {number && <span className="sr-only">{number} </span>}
+          {title}
+        </Link>
+      </h2>
+      <p className="work-meta">{meta}</p>
+      {FIGURES[id] && <div className="work-figure" aria-hidden="true">{FIGURES[id]}</div>}
+      {id === "verstack" && (
+        <p className="work-blurb">A phone walk-through becomes repair findings with evidence. Pilot result.</p>
+      )}
+    </article>
+  );
 }
 
-// \u2060 keeps a date range on one line.
-// Rows run from most to least impact. Every tile shows its project in a
-// different way, and only Verstack moves.
-const ROWS: Work[][] = [
-  [
-    {
-      id: "verstack",
-      spoken: "92%",
-      title: "of issues caught, up from 79%",
-      meta: "Verstack · 2025–now",
-      blurb: "A phone walk-through becomes repair findings with evidence. Pilot result.",
-      figure: <IssuesCaught />,
-    },
-    {
-      id: "tca",
-      spoken: "12 minutes, down from 30,",
-      title: "to deliver trade analytics",
-      meta: "Revelate · 2019\u2060–\u20602022",
-      figure: <><s>30 min</s><strong>12 min</strong></>,
-    },
-    {
-      id: "lookout",
-      spoken: "$60K",
-      title: "saved a year, with 55% less latency",
-      meta: "Lookout · 2022\u2060–\u20602024",
-      figure: <strong>$60K</strong>,
-    },
-  ],
-  [
-    { id: "syndic", title: "Run coding agents from your phone", meta: "Syndic · live", figure: <AgentPhone /> },
-    { id: "provenant", title: "Every number comes with its source", meta: "Provenant · building", figure: <TracedNumber /> },
-  ],
-  [{ id: "sorbet", title: "A payments MVP in 8 weeks", meta: "Sorbet", figure: <EightWeeks /> }],
-];
-
-const MORE_WORK: Work[] = [
-  { id: "fauxbooks", title: "Test books that balance", meta: "Fauxbooks · building" },
-  { id: "finlab", title: "Bank statements, read on your own machine", meta: "Extraction · building" },
-  { id: "blockunion", title: "Rewards for honest reviews", meta: "BlockUnion · 2018" },
-  { id: "mtm", title: "Student funding, easier to find", meta: "MTM" },
-];
-
 export default function Works() {
-  const [openCase, setOpenCase] = useState<CaseId | null>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  function closeCase(id: CaseId) {
-    setOpenCase(null);
-    document.getElementById(`open-${id}`)?.focus();
-  }
-
-  useEffect(() => {
-    if (!openCase) return;
-
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    panelRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" && openCase) closeCase(openCase);
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [openCase]);
-
-  function renderWork({ id, title, spoken, meta, blurb, figure }: Work) {
-    return (
-      <article className={`work work--${id}`} key={id}>
-        <h2>
-          <button
-            id={`open-${id}`}
-            type="button"
-            aria-expanded={openCase === id}
-            aria-controls={`case-${id}`}
-            onClick={() => setOpenCase(openCase === id ? null : id)}
-          >
-            {spoken && <span className="sr-only">{spoken} </span>}
-            {title}
-          </button>
-        </h2>
-        <p className="work-meta">{meta}</p>
-        {figure && <div className="work-figure" aria-hidden="true">{figure}</div>}
-        {blurb && <p className="work-blurb">{blurb}</p>}
-      </article>
-    );
-  }
-
-  function renderCase({ id }: Work) {
-    return (
-      <div
-        className="case"
-        id={`case-${id}`}
-        key={`case-${id}`}
-        hidden={openCase !== id}
-        ref={openCase === id ? panelRef : undefined}
-      >
-        <button className="case-close" type="button" onClick={() => closeCase(id)} aria-label="Close case study">×</button>
-        {CASE_STUDIES[id]}
-      </div>
-    );
-  }
-
   return (
     <div className="works-page">
       <AsciiBackground />
@@ -200,22 +122,14 @@ export default function Works() {
           <h1>Things I built, and what changed.</h1>
         </header>
 
-        {ROWS.map((works) => (
-          <section className="work-section" key={works[0].id}>
-            <div className="work-row">{works.map(renderWork)}</div>
-            {works.map(renderCase)}
-          </section>
-        ))}
+        <div className="work-row">
+          {TILES.map((work) => <WorkTile work={work} key={work.id} />)}
+        </div>
 
         <div className="work-more">
-          <section className="work-list">
-            {MORE_WORK.map((work) => (
-              <div key={work.id}>
-                {renderWork(work)}
-                {renderCase(work)}
-              </div>
-            ))}
-          </section>
+          <div className="work-list">
+            {LIST.map((work) => <WorkTile work={work} key={work.id} />)}
+          </div>
           <OpenSourceTools />
         </div>
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-const vars = (values: Record<`--${string}`, string | number>) => values as CSSProperties;
+export const vars = (values: Record<`--${string}`, string | number>) => values as CSSProperties;
 
 function figureAnimations(figure: HTMLElement) {
   return figure
@@ -8,14 +8,15 @@ function figureAnimations(figure: HTMLElement) {
     .filter((animation) => animation instanceof CSSAnimation);
 }
 
-// Plays once, when first seen, and again when a mouse enters the tile.
-function Animated({ children }: { children: ReactNode }) {
+// Plays once, when first seen, and again when a mouse enters the figure, or the
+// tile around it on the works page.
+export function Animated({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const figure = ref.current;
-    const tile = figure?.closest(".work");
-    if (!figure || !tile) return;
+    if (!figure) return;
+    const target = figure.closest(".work") ?? figure;
 
     // CSS starts the animations on load. Below the fold, hold them at the
     // first frame until the figure scrolls into view.
@@ -44,11 +45,11 @@ function Animated({ children }: { children: ReactNode }) {
         animation.play();
       }
     }
-    tile.addEventListener("pointerenter", onEnter);
+    target.addEventListener("pointerenter", onEnter);
 
     return () => {
       observer.disconnect();
-      tile.removeEventListener("pointerenter", onEnter);
+      target.removeEventListener("pointerenter", onEnter);
     };
   }, []);
 
