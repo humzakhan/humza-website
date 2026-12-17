@@ -623,7 +623,7 @@ a.building-tile:focus-visible { border-color: var(--accent); }
   border-radius: 6px;
 }
 
-.vs-lane:first-child .vs-job:last-child {
+:where(.vs-lane:first-child) .vs-job:last-child {
   border-color: var(--accent);
   background: var(--row-highlight);
   animation: vs-job 8.4s ease-in-out infinite;
@@ -827,12 +827,72 @@ a.building-tile:focus-visible { border-color: var(--accent); }
   98%, 100% { opacity: 0; transform: none; }
 }
 
+/* The models tile only shows a pointer while the visitor is driving it. */
+.fs-window .vs-pointer { display: none; }
+
+/* Hover: the loop stops and the visitor's mouse drives the demo instead.
+   See trackPointer in BuildingSection.tsx. */
+.vs-main[data-live] { cursor: none; }
+
+.vs-main[data-live] * { animation: none; }
+
+.vs-main[data-live] .vs-board { opacity: 1; }
+
+.vs-main[data-live] .vs-order { transform: translateX(105%); }
+
+.vs-main[data-live] .vs-pointer {
+  display: block;
+  left: 0;
+  top: 0;
+  transform: translate(var(--x), var(--y));
+  pointer-events: none;
+}
+
+.vs-main[data-live] .vs-job {
+  border-color: var(--hairline);
+  background: transparent;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.vs-main[data-live] .vs-job[data-active] {
+  border-color: var(--accent);
+  background: var(--row-highlight);
+}
+
+.vs-main[data-live] .fs-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -5px;
+  z-index: -1;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.vs-main[data-live] .fs-rows { isolation: isolate; }
+
+.vs-main[data-live] .fs-label {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.vs-main[data-live] .fs-row[data-active]::before { opacity: 1; }
+
+.vs-main[data-live] .fs-row[data-active] .fs-label {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vs-board,
   .vs-job,
   .vs-order,
   .fs-label,
   .fs-highlight { animation: none !important; }
+  .vs-main[data-live] * { transition: none !important; }
+  .vs-main[data-live] *::before { transition: none !important; }
   .vs-pointer { display: none; }
 }
 
