@@ -246,6 +246,17 @@
 .work-section .work-credit { max-width: 44rem; margin-top: 1.1rem; font-size: 17.5px; letter-spacing: -0.01em; line-height: 1.75; color: var(--ink-muted); }
 .work-credit mark { padding: 0.1em 0.3em; border-radius: 5px; background: var(--accent); color: var(--bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
+/* Provenant: the argument, then the two sides of it */
+.work-section .work-thesis { max-width: 34em; margin-top: 1.1rem; font-size: clamp(19px, 2.4vw, 23px); letter-spacing: -0.015em; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
+.work-thesis b { font-weight: 600; color: var(--ink); }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.versus > div { padding: 1.5rem 1.6rem; border: 1px solid var(--outline); border-radius: 14px; background: var(--bg); }
+.versus > div + div { border-color: var(--accent); }
+.versus ul { margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.versus li { padding: 0.65rem 0; border-top: 1px solid var(--hairline); font-size: 16.5px; line-height: 1.45; color: var(--ink-muted); }
+.versus > div + div li { color: var(--ink); }
+.work-facts--in { margin-top: 1.25rem; }
+
 .work-also h3 a { color: inherit; text-decoration: none; }
 .work-also h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .work-also { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.25rem; margin-top: 1.5rem; }
@@ -275,6 +286,7 @@
   .chain { gap: 8px; font-size: 12.5px; }
   .chain span + span::before { width: 8px; }
   .work-also { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .versus { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
