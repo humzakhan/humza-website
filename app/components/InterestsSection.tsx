@@ -3,7 +3,7 @@ export function InterestsSection() {
     <section className="section" id="interests" aria-labelledby="interests-heading">
       <header className="section-heading">
         <h2 id="interests-heading">What I&apos;m into</h2>
-        <p>Problems I want to spend the next years on.</p>
+        <p>Problems I&apos;m looking forward to spending the next few years on.</p>
       </header>
 
       <ol className="interests-list" role="list">
@@ -16,12 +16,9 @@ export function InterestsSection() {
               what changed, what failed, and why the answer should be trusted.
             </p>
           </div>
-          <div className="interest-side">
-            <span className="home-status home-status--live">live</span>
-            <a className="interest-proof" href="https://provenant.sh">
-              provenant.sh <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <a className="interest-proof" href="https://provenant.sh">
+            provenant.sh <span aria-hidden="true">↗</span>
+          </a>
         </li>
         <li className="interest">
           <span className="interest-num" aria-hidden="true">02</span>
@@ -32,10 +29,7 @@ export function InterestsSection() {
               measured honestly against frontier baselines.
             </p>
           </div>
-          <div className="interest-side">
-            <span className="home-status home-status--in-progress">in progress</span>
-            <span className="interest-proof">financial statements first</span>
-          </div>
+          <span className="interest-proof">financial statements first</span>
         </li>
         <li className="interest">
           <span className="interest-num" aria-hidden="true">03</span>
@@ -46,10 +40,7 @@ export function InterestsSection() {
               as data, approvals bound to the exact action, evals that measure it.
             </p>
           </div>
-          <div className="interest-side">
-            <span className="home-status home-status--production">in production</span>
-            <span className="interest-proof">injection-hardened pipeline</span>
-          </div>
+          <span className="interest-proof">injection-hardened pipeline</span>
         </li>
       </ol>
     </section>

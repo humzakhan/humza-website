@@ -468,28 +468,6 @@ body { position: relative; }
   color: var(--ink-muted);
 }
 
-.home-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
-.home-status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--status-dot);
-}
-
-.home-status--live { --status-dot: var(--accent); }
-.home-status--in-progress { --status-dot: var(--whisper); }
-.home-status--production { --status-dot: var(--ink-soft); }
-
 /* ── Building ───────────────────────────────── */
 .building-grid {
   display: grid;
@@ -892,7 +870,7 @@ a.building-tile:focus-visible { border-color: var(--accent); }
 .interest {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) 190px;
-  align-items: start;
+  align-items: baseline;
   gap: 18px;
   padding: 16px 0;
   border-top: 1px solid var(--hairline);
@@ -920,12 +898,7 @@ a.building-tile:focus-visible { border-color: var(--accent); }
   color: var(--ink-muted);
 }
 
-.interest-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
+.interest-proof { justify-self: start; }
 
 a.interest-proof {
   color: var(--ink);
@@ -944,13 +917,7 @@ a.interest-proof:focus-visible {
     grid-template-columns: 22px minmax(0, 1fr);
     gap: 10px;
   }
-  .interest-side {
-    grid-column: 2;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 10px;
-  }
+  .interest-proof { grid-column: 2; }
 }
 
 .contact {
