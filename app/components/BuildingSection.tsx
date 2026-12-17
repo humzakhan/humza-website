@@ -162,9 +162,9 @@ export function BuildingSection() {
               <svg viewBox="0 0 8 8"><path d="M1.5 6.5 6.5 1.5M2.5 1.5h4v4" /></svg>
             </span>
           </div>
-          <p className="building-desc">Spatial intelligence meets autonomous maintenance. AI finds the issue, and agents run the repair.</p>
+          <p className="building-desc">Spatial intelligence meets autonomous maintenance. AI finds the issue, and agents coordinate the repair.</p>
           <ul className="building-kpis" role="list">
-            <li><strong>79→92%</strong> issues caught</li>
+            <li><strong>79→92%</strong> issues caught in pilot</li>
             <li><strong>24/7</strong> maintenance agents</li>
           </ul>
         </a>

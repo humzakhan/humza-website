@@ -6,7 +6,7 @@ export function Hero() {
       <p className="hero-text">
         AI and product engineer building data infrastructure and long-running agents across
         enterprise, productivity and fintech, with the safeguards that keep AI useful and safe.
-        Lately I&apos;m training small models to beat frontier models on specialised business
+        Lately I&apos;m training small models to match frontier models on specialised business
         tasks, starting with finance.
       </p>
       <p className="hero-text">
