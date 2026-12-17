@@ -16,7 +16,8 @@ export type CaseId =
 export interface Work {
   id: CaseId;
   /** Page lives at /works/<slug>. A company can have several works, so client
-   *  and employer work is <company>-<project>. My own products use their name. */
+   *  and employer work is <company>-<project>. My own products use their name,
+   *  plus what they do if the name alone says little. */
   slug: string;
   /** Company or product. Several works can share one. */
   org: string;
@@ -103,10 +104,10 @@ export const WORKS: Work[] = [
   },
   {
     id: "fauxbooks",
-    slug: "fauxbooks",
+    slug: "fauxbooks-synthetic-accounting-data",
     org: "Fauxbooks",
     meta: "Fauxbooks · building",
-    title: "Test accounting data that always balances",
+    title: "A whole company’s books, in one command",
     description: "An open-source Go CLI that generates synthetic accounting data that reconciles.",
   },
   {

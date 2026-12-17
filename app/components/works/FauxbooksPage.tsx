@@ -77,7 +77,7 @@ const STEPS: Step[] = [
 export function FauxbooksPage() {
   return (
     <ProjectPage
-      title="Realistic accounting data for tests, where the books always balance"
+      title="A whole company’s books in one command, and they always balance"
       hero={<Balance />}
       heroClass="work-hero--card"
       role={<Role role="Creator" detail="Fauxbooks · open source, in development" />}
