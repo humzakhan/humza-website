@@ -102,6 +102,11 @@ td.addRule("blockLink", {
   },
 });
 // Keep adjacent inline labels apart (e.g. stat value and unit spans).
+// remove() runs after the built-in image rule, so decorative images need their own.
+td.addRule("decorativeImage", {
+  filter: (node) => node.nodeName === "IMG" && node.getAttribute("aria-hidden") === "true",
+  replacement: () => "",
+});
 td.addRule("spacedSpan", {
   filter: (node) => node.nodeName === "SPAN" && !node.closest("pre, code"),
   replacement: (content) => (content.trim() ? ` ${content.trim()} ` : content),

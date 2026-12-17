@@ -12,6 +12,8 @@ export const AUTHOR = {
   ],
 };
 
+export const SUBSCRIBE_URL = "https://humzaaa.substack.com/subscribe";
+
 /** Blog index URL path (trailing slash: Pages serves blog/index.html there). */
 export const BLOG_PATH = "/blog/";
 

@@ -1,6 +1,5 @@
 import type { MetaFunction, LoaderFunctionArgs } from "react-router";
 import { useLoaderData } from "react-router";
-import { AsciiBackground } from "~/components/AsciiBackground";
 import { Nav } from "~/components/Nav";
 import { ArticleLayout } from "~/components/ArticleLayout";
 import {
@@ -94,12 +93,9 @@ export default function BlogPost() {
   const { post } = useLoaderData<typeof loader>();
 
   return (
-    <>
-      <AsciiBackground staticPage />
-      <div className="content">
-        <Nav staticPage />
-        <ArticleLayout meta={post.meta} html={post.html} />
-      </div>
-    </>
+    <div className="content blog">
+      <Nav staticPage />
+      <ArticleLayout meta={post.meta} html={post.html} />
+    </div>
   );
 }
