@@ -114,8 +114,10 @@ export function BuildingSection() {
             <VerstackBoard />
           </div>
           <div className="building-tile-heading">
-            <h3 id="verstack-heading">Verstack <span aria-hidden="true">↗</span></h3>
-            <span className="home-status home-status--live">live</span>
+            <h3 id="verstack-heading">Verstack</h3>
+            <span className="building-arrow" aria-hidden="true">
+              <svg viewBox="0 0 8 8"><path d="M1.5 6.5 6.5 1.5M2.5 1.5h4v4" /></svg>
+            </span>
           </div>
           <p className="building-desc">Spatial intelligence meets autonomous maintenance. AI finds the issue, and agents run the repair.</p>
           <ul className="building-kpis" role="list">
@@ -130,7 +132,6 @@ export function BuildingSection() {
           </div>
           <div className="building-tile-heading">
             <h3>Small specialist models</h3>
-            <span className="home-status home-status--in-progress">training</span>
           </div>
           <p className="building-desc">Small open models that beat frontier models on one task. First: reading financial statements.</p>
           <ul className="building-kpis" role="list">
