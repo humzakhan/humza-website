@@ -77,7 +77,7 @@ export function CapturePage() {
       also={{
         title: "Also at Verstack",
         items: [
-          { title: "AI that finds repairs, with proof", to: workPathById("verstack"), text: "What happens to the video next: a list of repairs, each with the frame that shows it." },
+          { title: "Spatial data into real-world repairs", to: workPathById("verstack"), text: "What happens to the video next: a list of repairs, each with the frame that shows it." },
           { title: "The AI agent that does the follow-up", to: workPathById("agent"), text: "It proposes the next step, works within limits the manager sets, and leaves a receipt." },
         ],
       }}

@@ -62,7 +62,7 @@ const STEPS: Step[] = [
 export function AgentPage() {
   return (
     <ProjectPage
-      title="An AI agent that does the work, within limits the manager sets"
+      title="AI agent running property repairs autonomously"
       hero={<AgentAsk />}
       heroClass="work-hero--card"
       role={<Tenure role="Founding engineer" org="Verstack" from={[2025, 10]} />}
@@ -90,7 +90,7 @@ export function AgentPage() {
       also={{
         title: "Also at Verstack",
         items: [
-          { title: "AI that finds repairs, with proof", to: workPathById("verstack"), text: "A phone video becomes a list of repairs, each with the frame that shows it." },
+          { title: "Spatial data into real-world repairs", to: workPathById("verstack"), text: "A phone video becomes a list of repairs, each with the frame that shows it." },
           { title: "AI inspections without signal", to: workPathById("capture"), text: "Film a whole unit in one take, even in a basement." },
           { title: "Vendors reply without an account", text: "A manager sends a private link. The vendor can bid, accept, ask or decline from their phone." },
           { title: "48% less latency for managers", text: "From 247 to 129 ms at p95, in a test with 500 work orders." },

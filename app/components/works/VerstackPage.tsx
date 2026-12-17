@@ -69,7 +69,7 @@ const STEPS: Step[] = [
 export function VerstackPage() {
   return (
     <ProjectPage
-      title="AI that finds repairs in a phone video, and shows its proof"
+      title="AI agent turning spatial data into real-world repairs"
       hero={<div className="still"><VideoFrames /></div>}
       heroClass="work-hero--card"
       role={<Tenure role="Founding engineer" org="Verstack" from={[2025, 10]} />}
