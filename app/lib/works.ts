@@ -88,7 +88,7 @@ export const WORKS: Work[] = [
     slug: "provenant",
     org: "Provenant",
     meta: "Provenant · building",
-    title: "Every number comes with its source",
+    title: "Enforcing provenance in financial AI workflows",
     description: "A provenance layer for finance workflows, with evidence you can verify and replay.",
     size: "small",
   },
