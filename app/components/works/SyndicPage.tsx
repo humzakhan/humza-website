@@ -1,82 +1,74 @@
-import { Flow, Rows } from "./Drawings";
-import { AgentPhone } from "./Figures";
+import { Rows } from "./Drawings";
 import { ProjectPage } from "./ProjectPage";
 import type { Step } from "./Steps";
 import { Role } from "./Tenure";
 
-function Diff() {
-  return (
-    <div className="diff">
-      <p>return redirect("/home")</p>
-      <p className="out">− if (user) return next</p>
-      <p className="in">+ if (user) return redirect(next)</p>
-      <div><span>Comment</span><span className="on">Merge</span></div>
-    </div>
-  );
+/** A phone from Syndic's website, running off the foot of its frame. */
+function Screen({ name }: { name: "templates" | "running" | "review" }) {
+  return <img className="screen" src={`/works/syndic/${name}.webp`} alt="" width={616} height={1256} decoding="async" />;
 }
 
 const STEPS: Step[] = [
   {
-    title: "Give an agent a task from anywhere",
+    title: "Hand out work from your phone",
     body: [
-      "You write what you want done on your phone and send it. There are templates for the goals you set often.",
+      "You wrote what you wanted done and sent it to an agent. Goals you set often could be saved as templates, and repeat jobs could run on a schedule.",
+      "A phone paired with the server by scanning a QR code that expired after five minutes.",
     ],
-    drawing: <Flow items={[{ label: "Your phone" }, { label: "Task", detail: "in plain words", on: true }, { label: "Agent" }]} />,
+    drawing: <Screen name="templates" />,
   },
   {
-    title: "Let it run on your own server",
+    title: "Keep it running without a laptop",
     body: [
-      "The agents run on a cloud machine you control, not on your laptop. Closing the lid doesn’t stop them.",
-      "They use the Claude Code and Codex plans you already have. Syndic doesn’t resell tokens, and your keys stay yours.",
+      "The agents ran on a cloud server you controlled, so closing your laptop didn’t stop them. Each task worked in its own git worktree, so agents didn’t get in each other’s way.",
+      "Claude Code and Codex plugged in behind one interface, on the plans you already paid for. I wrote the server in Python first, then moved it to Go.",
     ],
     drawing: (
       <Rows rows={[
         { label: "Your laptop", value: "Closed", off: true },
-        { label: "Your server", value: "3 agents running", on: true },
-        { label: "Your plans and keys", value: "Yours" },
+        { label: "Your server", value: "Agents running", on: true },
+        { label: "Claude Code and Codex", value: "Your own plans" },
       ]} />
     ),
   },
   {
     title: "Review the code and merge it",
     body: [
-      "You can watch progress, read the full diff, leave comments on a line, and merge when you’re happy.",
-      "You decide what gets merged.",
+      "You could follow progress live, read the full diff, then approve, comment or reject. Nothing was merged until you said so.",
     ],
-    drawing: <Diff />,
+    drawing: <Screen name="review" />,
   },
 ];
 
 export function SyndicPage() {
   return (
     <ProjectPage
-      title="Run coding agents, review their work and merge it from your phone"
-      hero={<AgentPhone />}
-      heroClass="work-hero--phone"
-      role={<Role role="Built solo, end to end" detail="Syndic · in closed beta" />}
-      link={{ href: "https://syndic.dev", label: "syndic.dev" }}
+      title="An early bet on running coding agents from your phone"
+      hero={<Screen name="running" />}
+      heroClass="work-hero--screen"
+      role={<Role role="Built solo, end to end" detail="Syndic · started March 2026, no longer in development" />}
       facts={[
-        { label: "The problem", text: <>AI coding agents live <b>on your computer</b>. When you step away from it, <b>the work stops</b>.</> },
-        { label: "What I’m building", text: <>A phone app that <b>hands out work</b> to agents on your own server, and lets you <b>check what they did</b>.</> },
-        { label: "What changes", text: <>You can go from <b>an idea to merged code</b> without opening a laptop.</> },
+        { label: "The bet", text: <>Coding agents would soon <b>work for hours on their own</b>, and you’d need a way to manage them <b>away from your desk</b>. In March 2026, the first tools for that had only just appeared.</> },
+        { label: "What I built", text: <>An iPhone app to <b>hand out work, review it and merge it</b>, and the server that ran the agents. It put <b>Claude Code and Codex in one place</b>.</> },
+        { label: "What happened", text: <>The companies behind the agents <b>shipped their own</b>. Codex reached the ChatGPT app in May, <b>about seven weeks after I started</b>.</> },
       ]}
       outcome={{
-        label: "What it means for you",
-        lead: "Work keeps moving when you’re not at your desk.",
-        text: "Set the goal, check the result, and let the agents do the part in between.",
+        label: "Why I stopped",
+        lead: "It was no longer the best use of my time.",
+        text: "Better products were on the market before mine was ready, and more interesting projects had come my way.",
       }}
-      stepsTitle="How it works"
+      stepsTitle="How it worked"
       steps={STEPS}
       credit={{
-        title: "Where it is now",
+        title: "How far it got",
         text: (
           <>
-            Syndic is in <mark>closed beta on iOS</mark>. I <mark>built the whole platform on my own</mark>, from the phone app to
-            the part that runs the agents.
+            I <mark>built the iPhone app</mark>, <mark>the server</mark> and <mark>the command line tool</mark> on my own, and
+            got it as far as a <mark>closed beta</mark>. The screens here come from its website and show example data.
           </>
         ),
       }}
-      stack="Claude Code and Codex"
+      stack="React Native, TypeScript, Go, Python and SQLite"
     />
   );
 }

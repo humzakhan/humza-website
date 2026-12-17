@@ -82,16 +82,13 @@
 @keyframes column-make-room { from { transform: translateX(calc(-1 * var(--shift))); } }
 
 /* The other heroes share one frame: the accent, with a small drawing in the middle. */
-.work-hero:is(.work-hero--dots, .work-hero--card, .work-hero--plan, .work-hero--phone) { display: grid; align-items: center; container-type: inline-size; aspect-ratio: 2.1; padding: 1.1rem 9%; color: var(--bg); }
-.work-hero.work-hero--phone { padding-block: 0; }
+.work-hero:is(.work-hero--dots, .work-hero--card, .work-hero--plan) { display: grid; align-items: center; container-type: inline-size; aspect-ratio: 2.1; padding: 1.1rem 9%; color: var(--bg); }
 .work-hero small { font-size: 13px; color: var(--ink-muted); }
 
 .work-hero--dots { --dot: color-mix(in srgb, var(--bg) 38%, var(--accent)); }
 .work-hero--dots .issues-dots { grid-template-columns: repeat(20, 1fr); gap: 5px; }
 .work-hero--dots .new { background: var(--bg); }
 
-.work-hero--phone .fig { position: relative; height: 100%; }
-.work-hero--phone .phone { top: 20px; border: 0; color: var(--ink); }
 
 .funnel { display: block; width: 100%; }
 .funnel path { fill: none; stroke: color-mix(in srgb, var(--bg) 60%, var(--accent)); stroke-width: 4; stroke-dasharray: 1; animation: draw 1.3s ease-in-out var(--delay) both; }
@@ -214,12 +211,6 @@
 .approval span { display: grid; place-items: center; padding: 0.7rem 0.4rem; border-radius: 8px; background: var(--rest); font-size: 13.5px; line-height: 1.25; text-align: center; color: var(--ink); }
 .approval .on { font-weight: 600; color: var(--bg); }
 
-.work-drawing .diff p { margin: 0; padding: 0.35rem 0.6rem; overflow: hidden; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-faint); }
-.work-drawing .diff .out { text-decoration: line-through; }
-.work-drawing .diff .in { border-radius: 5px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
-.diff div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem; }
-.diff span { padding: 0.45rem 1rem; border-radius: 8px; background: var(--rest); font-weight: 500; color: var(--ink); }
-.diff .on { color: var(--bg); }
 
 .chain { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; font-size: 13.5px; }
 .chain span { position: relative; padding: 1.1rem 0.2rem; border-radius: 9px; background: var(--rest); text-align: center; color: var(--ink); }
@@ -257,6 +248,11 @@
 
 .headroom > div { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-bottom: 0.9rem; }
 .headroom i { aspect-ratio: 1; border-radius: 50%; background: var(--rest); }
+
+/* Syndic: a real screen, running off the foot of its frame. The radius matches the phone's. */
+.screen { display: block; width: min(250px, 78%); height: auto; margin: 0 auto; border-radius: 13% / 6.4%; }
+.work-hero--screen { height: 290px; padding-top: 24px; }
+.work-drawing:has(.screen) { align-content: start; height: 330px; padding-bottom: 0; overflow: clip; }
 
 /* Provenant: the argument, then the two sides of it */
 .work-section .work-thesis { max-width: 34em; margin-top: 1.1rem; font-size: clamp(19px, 2.4vw, 23px); letter-spacing: -0.015em; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
