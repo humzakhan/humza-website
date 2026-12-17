@@ -2,8 +2,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { type MetaFunction, Link } from "react-router";
 import { absoluteUrl } from "~/lib/blog";
 import { PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
-import { AsciiBackground } from "~/components/AsciiBackground";
-import { Clock } from "~/components/Clock";
 import { Bento } from "~/components/works/Bento";
 import { AgentPhone, BeforeAfter, DraggedColumn, EightWeeks, IssuesCaught, OneCommand, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
@@ -80,48 +78,29 @@ function WorkTile({ work, style }: { work: Work; style: CSSProperties }) {
 export default function Works() {
   return (
     <div className="works-page">
-      <AsciiBackground />
-      <div className="content">
+      <header className="works-header">
+        <h1>Things I built, and what changed.</h1>
+      </header>
 
-        {/* Nav */}
-        <nav className="nav">
-          <Link className="nav-name" to="/" style={{ textDecoration: "none", color: "var(--ink)" }}>
-            humza k<span className="nav-dot">.</span>
-          </Link>
-          <div className="nav-links">
-            <Link to="/">home</Link>
-            <Link to="/works" className="active">works</Link>
-            <Link to="/resume">resume</Link>
-            <a href="/blog/">blog</a>
-            <Clock />
-          </div>
-        </nav>
+      <Bento items={TILES}>
+        {(work, style) => <WorkTile work={work} style={style} key={work.id} />}
+      </Bento>
 
-        <header className="works-header">
-          <h1>Things I built, and what changed.</h1>
-        </header>
-
-        <Bento items={TILES}>
-          {(work, style) => <WorkTile work={work} style={style} key={work.id} />}
-        </Bento>
-
-        <div className="work-more">
-          <div className="work-list">
-            {LIST.map((work) => (
-              <article className="work" key={work.id}>
-                <WorkTitle work={work} />
-                <p className="work-meta">{work.meta}</p>
-              </article>
-            ))}
-          </div>
-          <OpenSourceTools />
+      <div className="work-more">
+        <div className="work-list">
+          {LIST.map((work) => (
+            <article className="work" key={work.id}>
+              <WorkTitle work={work} />
+              <p className="work-meta">{work.meta}</p>
+            </article>
+          ))}
         </div>
-
-        <footer className="footer">
-          <span className="footer-copyright">© 2026 <a href="mailto:hello@humza.io">Humza Khan</a></span>
-        </footer>
-
+        <OpenSourceTools />
       </div>
+
+      <footer className="footer">
+        <span className="footer-copyright">© 2026 <a href="mailto:hello@humza.io">Humza Khan</a></span>
+      </footer>
     </div>
   );
 }

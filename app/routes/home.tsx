@@ -1,6 +1,4 @@
 import type { MetaFunction } from "react-router";
-import { AsciiBackground } from "~/components/AsciiBackground";
-import { Nav } from "~/components/Nav";
 import { Hero } from "~/components/Hero";
 import { ScrollCue } from "~/components/ScrollCue";
 import { BuildingSection } from "~/components/BuildingSection";
@@ -34,16 +32,12 @@ export const meta: MetaFunction = () => [
 export default function Home() {
   return (
     <>
-      <AsciiBackground />
-      <div className="content">
-        <Nav />
-        <Hero />
-        <ScrollCue />
-        <BuildingSection />
-        <InterestsSection />
-        <Contact />
-        <Footer />
-      </div>
+      <Hero />
+      <ScrollCue />
+      <BuildingSection />
+      <InterestsSection />
+      <Contact />
+      <Footer />
     </>
   );
 }

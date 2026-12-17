@@ -2,7 +2,7 @@
 
 .work-page main { display: block; }
 
-.work-back { display: inline-block; margin-top: 2.5rem; font-size: 14px; color: var(--ink-muted); text-decoration: none; }
+.work-back { display: inline-block; margin-top: var(--page-top); font-size: 14px; color: var(--ink-muted); text-decoration: none; }
 .work-back:hover { color: var(--ink); }
 
 .work-header { padding: 1.1rem 0 2rem; }

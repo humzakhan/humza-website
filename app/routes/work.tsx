@@ -1,7 +1,5 @@
 import type { ComponentType } from "react";
 import { Link } from "react-router";
-import { AsciiBackground } from "~/components/AsciiBackground";
-import { Clock } from "~/components/Clock";
 import { BlockUnionPage } from "~/components/works/BlockUnionPage";
 import { FauxbooksPage } from "~/components/works/FauxbooksPage";
 import { LookoutPage } from "~/components/works/LookoutPage";
@@ -96,35 +94,19 @@ export default function WorkPage({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="works-page work-page">
-      <AsciiBackground />
-      <div className="content">
-        <nav className="nav">
-          <Link className="nav-name" to="/" style={{ textDecoration: "none", color: "var(--ink)" }}>
-            humza k<span className="nav-dot">.</span>
-          </Link>
-          <div className="nav-links">
-            <Link to="/">home</Link>
-            <Link to="/works" className="active">works</Link>
-            <Link to="/resume">resume</Link>
-            <a href="/blog/">blog</a>
-            <Clock />
-          </div>
-        </nav>
+      <Link className="work-back" to="/works">← Works</Link>
+      <main>
+        <Page />
+      </main>
 
-        <Link className="work-back" to="/works">← Works</Link>
-        <main>
-          <Page />
-        </main>
+      <Link className="work-next" to={workPath(next)}>
+        <span>Next: {next.org}</span>
+        {next.title} →
+      </Link>
 
-        <Link className="work-next" to={workPath(next)}>
-          <span>Next: {next.org}</span>
-          {next.title} →
-        </Link>
-
-        <footer className="footer">
-          <span className="footer-copyright">© 2026 <a href="mailto:hello@humza.io">Humza Khan</a></span>
-        </footer>
-      </div>
+      <footer className="footer">
+        <span className="footer-copyright">© 2026 <a href="mailto:hello@humza.io">Humza Khan</a></span>
+      </footer>
     </div>
   );
 }

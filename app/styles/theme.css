@@ -1,6 +1,11 @@
 /* The site is dark only. */
 :root {
   color-scheme: dark;
+  /* Page frame, the same on every page so nothing moves between them. */
+  --page-width: 1080px;
+  --page-top: 4.5rem;
+  --page-title: clamp(30px, 5vw, 44px);
+  scrollbar-gutter: stable;
   --bg: #0e1320;
   --bg-hover: #161c2c;
   --ink: #f0f4fc;
@@ -12,6 +17,10 @@
   --whisper: #6a7a96;
   --accent: #a0c0e0;
   --row-highlight: rgba(160, 192, 224, 0.12);
+}
+
+@media (max-width: 640px) {
+  :root { --page-top: 2.5rem; }
 }
 
 /* Paper is the one exception: browsers drop backgrounds when printing, so pale
