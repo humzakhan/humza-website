@@ -88,12 +88,14 @@ const STEPS: Step[] = [
 export function MetricsDashboardPage() {
   return (
     <>
-      <div className="work-hero work-hero--table" aria-hidden="true"><Animated><DraggedColumn rows={11} /></Animated></div>
+      <div className="work-top">
+        <div className="work-hero work-hero--table" aria-hidden="true"><Animated><DraggedColumn rows={11} /></Animated></div>
 
-      <header className="work-header">
-        <h1>A metrics dashboard in under 10 seconds, not 70</h1>
-        <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
-      </header>
+        <header className="work-header">
+          <h1>A metrics dashboard in under 10 seconds, not 70</h1>
+          <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
+        </header>
+      </div>
 
       <dl className="work-facts">
         <div>
@@ -108,21 +110,11 @@ export function MetricsDashboardPage() {
           <dt>What changed</dt>
           <dd>It loads in <b>under 10 seconds</b>, and each team has <b>its own dashboard</b>.</dd>
         </div>
-      </dl>
-
-      <section className="work-outcome">
-        <h2>What it meant for each team</h2>
-        <p className="outcome-lead outcome-lead--words">
-          <strong>Under 10s</strong> <span>to open a dashboard each team had built for itself</span>
-        </p>
-        <div className="outcome-bar outcome-bar--load" aria-hidden="true">
-          <span>10s</span>
-          <span>Up to 60 seconds less waiting</span>
-          <div><b>After</b></div>
-          <div><b>Before<small>40 to 70 seconds</small></b></div>
+        <div className="work-fact--outcome">
+          <dt>What it meant for each team</dt>
+          <dd><b>A dashboard they had built for themselves.</b> As soon as new metrics were processed, every team could see them in its own view.</dd>
         </div>
-        <p>As soon as new metrics were processed, every team could see them in its own view.</p>
-      </section>
+      </dl>
 
       <Steps steps={STEPS} />
 

@@ -135,12 +135,14 @@ const STEPS: Step[] = [
 export function TradeAnalyticsPage() {
   return (
     <>
-      <div className="work-hero" aria-hidden="true"><Clock /></div>
+      <div className="work-top">
+        <div className="work-hero" aria-hidden="true"><Clock /></div>
 
-      <header className="work-header">
-        <h1>Trade analytics in 12 minutes, not 30</h1>
-        <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
-      </header>
+        <header className="work-header">
+          <h1>Trade analytics in 12 minutes, not 30</h1>
+          <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
+        </header>
+      </div>
 
       <dl className="work-facts">
         <div>
@@ -155,21 +157,11 @@ export function TradeAnalyticsPage() {
           <dt>What changed</dt>
           <dd>The wait dropped to <b>12 minutes</b>, across <b>200&#8288;–&#8288;400 million messages</b> a day.</dd>
         </div>
-      </dl>
-
-      <section className="work-outcome">
-        <h2>What it meant for clients</h2>
-        <p className="outcome-lead">
-          <strong>275+</strong> <span>metrics on how their trades were executed, 12 minutes after they happened</span>
-        </p>
-        <div className="outcome-bar" aria-hidden="true">
-          <span>12 min wait</span>
-          <span>18 more minutes to act</span>
-          <div><b>Trade happens</b></div>
-          <div><b>After<small>metrics ready</small></b><b>Before<small>metrics ready</small></b></div>
+        <div className="work-fact--outcome">
+          <dt>What it meant for clients</dt>
+          <dd><b>275+ metrics on how their trades were executed, in time to use them.</b> Clients made live trading decisions with these numbers. Getting them sooner helped them make better ones.</dd>
         </div>
-        <p>Clients used these numbers to make live trading decisions. Getting them sooner helped them make better ones.</p>
-      </section>
+      </dl>
 
       <Steps steps={STEPS} />
 
