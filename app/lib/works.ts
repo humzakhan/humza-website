@@ -1,6 +1,8 @@
 import type { TileSize } from "~/lib/bento";
 
 export type CaseId =
+  | "agent"
+  | "capture"
   | "verstack"
   | "tca"
   | "dashboard"
@@ -42,16 +44,39 @@ export interface Work {
 /** Most to least impact. Tiles are placed, and "Next" links run, in this order. */
 export const WORKS: Work[] = [
   {
+    id: "agent",
+    slug: "verstack-ai-agent-property-management",
+    org: "Verstack",
+    meta: "Verstack · AI agent",
+    title: "An AI agent that does the work, within your limits",
+    seoTitle: "Verstack: An AI Agent for Property Management",
+    description: "How I built an AI agent for property managers that proposes changes, asks for approval, leaves a receipt and can undo, with limits the manager sets.",
+    keywords: ["AI agent for property management", "human approval for AI agents", "AI agent safeguards", "AI agent audit trail", "plain-English automations", "prompt injection protection"],
+    size: "large",
+    solid: true,
+    blurb: "It proposes the next step, asks when you want it to, and leaves a receipt for what it did.",
+  },
+  {
+    id: "capture",
+    slug: "verstack-offline-ai-inspections",
+    org: "Verstack",
+    meta: "Verstack · AI inspections",
+    title: "AI inspections filmed in one take, even with no signal",
+    seoTitle: "Verstack: AI Property Inspections That Work Offline",
+    description: "A phone app that films a whole rental unit in one take, cuts a clip per room, lists missed rooms and uploads for AI review when there is signal.",
+    keywords: ["offline property inspection app", "AI property inspection app", "offline-first mobile app", "video inspection app", "React Native offline uploads", "mobile app launch time"],
+    size: "tall",
+  },
+  {
     id: "verstack",
     slug: "verstack-property-inspection-ai",
     org: "Verstack",
-    meta: "Verstack · 2025–now",
-    title: "92% of issues caught, up from 79%",
+    meta: "Verstack · AI video analysis",
+    title: "AI that finds repairs on video, and shows its proof",
     seoTitle: "Verstack: AI Property Inspection From Phone Video",
-    description: "AI turns a phone walk-through of a rental unit into repair findings, each pinned to its room and frame. In a pilot, issues caught rose from 79% to 92%.",
-    keywords: ["AI property inspection", "phone video inspection", "repair findings from video", "property maintenance AI", "inspection findings with evidence", "AI inspection pilot"],
-    size: "large",
-    blurb: "A phone walk-through becomes repair findings with evidence. Pilot result.",
+    description: "AI turns a phone walk-through of a rental unit into repair findings, each shown on the clearest frame, with a box only when a second check agrees.",
+    keywords: ["AI property inspection", "phone video inspection", "repair findings from video", "AI damage detection", "inspection findings with evidence", "video analysis AI"],
+    size: "wide",
   },
   {
     id: "tca",
@@ -63,7 +88,6 @@ export const WORKS: Work[] = [
     description: "How I helped cut trade analytics delivery at Revelate from 30 minutes to 12, across 200–400 million messages a day, with Impala, Kudu and Redis.",
     keywords: ["Impala Kudu query performance tuning", "trade analytics latency", "Kudu partitioning", "Redis cache for analytics queries", "market data pipeline NYSE NASDAQ TSX", "reduce analytics latency"],
     size: "small",
-    solid: true,
   },
   {
     id: "lookout",
@@ -85,7 +109,7 @@ export const WORKS: Work[] = [
     seoTitle: "Migrating a jQuery Metrics Dashboard to React",
     description: "How I rebuilt a trading metrics app from jQuery to React, with pagination and drag-and-drop columns. Load time fell from 40–70 seconds to under 10.",
     keywords: ["migrate jQuery app to React", "jQuery to React migration", "React dashboard pagination", "drag and drop table columns React", "slow dashboard load time", "custom team dashboards"],
-    size: "wide",
+    size: "small",
   },
   {
     id: "provenant",

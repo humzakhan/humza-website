@@ -68,7 +68,7 @@
 /* The grid keeps the figure as tall as the frame, so it counts as fully in view and plays. */
 .work-hero--table { display: grid; grid-template-rows: minmax(0, 1fr); container-type: inline-size; aspect-ratio: 2.4; padding: 20px 20px 0; }
 .work-hero--table .columns { --shift: calc(100% + var(--column-gap)); --column-gap: clamp(5px, 1.2cqi, 12px); --rest: color-mix(in srgb, var(--bg) 20%, var(--accent)); --moved: var(--bg); --moved-ink: var(--ink); gap: var(--column-gap); }
-.work-hero--table .columns > div { padding: clamp(9px, 1.9cqi, 20px) clamp(5px, 1.7cqi, 18px) 30px; border-radius: clamp(8px, 1.2cqi, 12px); color: var(--bg); }
+.work-hero--table .columns > div { padding: clamp(9px, 1.9cqi, 20px) clamp(3px, 1.7cqi, 18px) 30px; border-radius: clamp(8px, 1.2cqi, 12px); color: var(--bg); }
 .work-hero--table .columns > :nth-child(2) { position: relative; z-index: 1; color: var(--ink); animation: column-drag 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.6s both; }
 .work-hero--table .columns > :is(:nth-child(3), :nth-child(4)) { animation: column-make-room 1s cubic-bezier(0.5, 0, 0.2, 1) 0.95s both; }
 .work-hero--table .columns b { font-size: clamp(10px, 2cqi, 20px); font-weight: 600; letter-spacing: -0.015em; }
@@ -82,13 +82,8 @@
 @keyframes column-make-room { from { transform: translateX(calc(-1 * var(--shift))); } }
 
 /* The other heroes share one frame: the accent, with a small drawing in the middle. */
-.work-hero:is(.work-hero--dots, .work-hero--card, .work-hero--plan) { display: grid; align-items: center; container-type: inline-size; aspect-ratio: 2.1; padding: 1.1rem 9%; color: var(--bg); }
+.work-hero:is(.work-hero--card, .work-hero--plan) { display: grid; align-items: center; container-type: inline-size; aspect-ratio: 2.1; padding: 1.1rem 9%; color: var(--bg); }
 .work-hero small { font-size: 13px; color: var(--ink-muted); }
-
-.work-hero--dots { --dot: color-mix(in srgb, var(--bg) 38%, var(--accent)); }
-.work-hero--dots .issues-dots { grid-template-columns: repeat(20, 1fr); gap: 5px; }
-.work-hero--dots .new { background: var(--bg); }
-
 
 .funnel { display: block; width: 100%; }
 .funnel path { fill: none; stroke: color-mix(in srgb, var(--bg) 60%, var(--accent)); stroke-width: 4; stroke-dasharray: 1; animation: draw 1.3s ease-in-out var(--delay) both; }
@@ -198,18 +193,6 @@
 .bars { display: grid; gap: 1rem; }
 .bars i { display: block; width: var(--size); height: 22px; margin-top: 0.35rem; border-radius: 5px; background: var(--rest); }
 
-.frames > div { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.frames i { height: 56px; border-radius: 5px; background: var(--rest); }
-.work-drawing .frames p { position: relative; width: max-content; margin: 14px 0 0 var(--at); padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--bg); font-size: 14px; line-height: 1.4; transform: translateX(-50%); }
-.frames p::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 14px; border-left: 2px solid var(--accent); }
-.frames b { display: block; font-weight: 600; color: var(--ink); }
-
-.work-drawing .approval p { margin: 0 0 1.1rem; padding: 0.75rem 1rem; border-radius: 10px; background: var(--bg); font-size: 15px; line-height: 1.45; color: var(--ink); }
-.approval div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.approval span { display: grid; place-items: center; padding: 0.7rem 0.4rem; border-radius: 8px; background: var(--rest); font-size: 13.5px; line-height: 1.25; text-align: center; color: var(--ink); }
-.approval .on { font-weight: 600; color: var(--bg); }
-
-
 .chain { --gap: clamp(6px, 4cqi, 16px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); font-size: clamp(11px, 4.6cqi, 13.5px); }
 .chain span { position: relative; padding: 1.1rem 0.2rem; border-radius: 9px; background: var(--rest); text-align: center; color: var(--ink); }
 .chain .on { color: var(--bg); font-weight: 600; }
@@ -292,5 +275,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clock-after, .work-hero--table .columns > div:nth-child(n), .funnel path, .source-card small, .pay-link b, .work-hero .issues-dots .new { animation: none; }
+  .clock-after, .work-hero--table .columns > div:nth-child(n), .funnel path, .source-card small, .pay-link b { animation: none; }
 }

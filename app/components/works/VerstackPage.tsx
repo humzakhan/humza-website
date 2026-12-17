@@ -1,35 +1,32 @@
 import { Bars, Rows } from "./Drawings";
-import { IssuesCaught, vars } from "./Figures";
+import { VideoFrames } from "./Figures";
 import { ProjectPage } from "./ProjectPage";
 import type { Step } from "./Steps";
 import { Tenure } from "./Tenure";
-
-function VideoFrames() {
-  return (
-    <div className="frames">
-      <div>{Array.from({ length: 7 }, (_, frame) => <i className={frame === 4 ? "on" : undefined} key={frame} />)}</div>
-      <p style={vars({ "--at": "64.3%" })}><b>Faucet leaking</b><small>Kitchen · 1:42</small></p>
-    </div>
-  );
-}
-
-function Approval() {
-  return (
-    <div className="approval">
-      <p>“When a leak is reported, book a plumber.”</p>
-      <div><span>Find the unit</span><span>Pick a plumber</span><span className="on">Ask the manager</span></div>
-    </div>
-  );
-}
+import { workPathById } from "~/lib/works";
 
 const STEPS: Step[] = [
   {
     title: "Pinned every finding to a place and a moment",
     body: [
       "Someone walks through a unit and films it on their phone. The AI looks for things that need fixing.",
-      "Each finding is tied to its room, its time in the video and the exact frame, so a manager can look at the problem instead of taking the AI’s word for it.",
+      "Each finding is tied to its room, its time in the video and the exact frame. Press play and the clip opens at the right second.",
     ],
     drawing: <VideoFrames />,
+  },
+  {
+    title: "Picked the clearest frame, then checked it",
+    body: [
+      "A blurry still proves nothing. So the AI looks across the moment the damage is visible and keeps the sharpest frame.",
+      "It draws a box around the damage only when a second check agrees the damage is inside it. If it can’t confirm, there’s no box.",
+    ],
+    drawing: (
+      <Rows rows={[
+        { label: "Sharpest frame", value: "Kept", on: true },
+        { label: "Second check agrees", value: "Box drawn", on: true },
+        { label: "Second check unsure", value: "No box" },
+      ]} />
+    ),
   },
   {
     title: "Threw out anything it couldn’t prove",
@@ -46,35 +43,41 @@ const STEPS: Step[] = [
     ),
   },
   {
-    title: "Checked it against people",
+    title: "Made the analysis 40% faster",
     body: [
-      "I measured the AI against walk-throughs that people had labelled by hand, so we knew what it caught and what it missed.",
-      "That’s where the 79% and the 92% come from. Both are from a pilot.",
+      "A manager is waiting for the report, so the AI now works on several parts of the video at once instead of one after another.",
+      "In tests on three short clips, the typical time fell from 44 seconds to 26.",
     ],
-    drawing: <Bars bars={[{ label: "Before · 79%", size: 79 }, { label: "Now · 92%", size: 92, on: true }]} />,
+    drawing: <Bars bars={[{ label: "Before · 44 seconds", size: 100 }, { label: "Now · 26 seconds", size: 60, on: true }]} />,
   },
   {
-    title: "Turned one sentence into the follow-up",
+    title: "Taught it to spot what’s new",
     body: [
-      "Finding a problem is only useful if someone fixes it. A manager can describe what should happen in plain English, and it becomes a checked, scheduled workflow.",
-      "Risky steps wait for the manager to say yes.",
+      "On a second inspection, the question is whether that scuff was already there. I built a comparison that lines up the same spot in both videos and says what changed, or that it can’t tell.",
+      "A person decides every change, and nothing is charged to a tenant on its own. It’s built, and not switched on yet.",
     ],
-    drawing: <Approval />,
+    drawing: (
+      <Rows rows={[
+        { label: "Scuff by the door", value: "New", on: true },
+        { label: "Cracked tile", value: "Same as before" },
+        { label: "Stain under the sink", value: "Can’t tell" },
+      ]} />
+    ),
   },
 ];
 
 export function VerstackPage() {
   return (
     <ProjectPage
-      title="92% of repair issues caught on a phone walk-through, up from 79%"
-      hero={<IssuesCaught />}
-      heroClass="work-hero--dots"
+      title="AI that finds repairs in a phone video, and shows its proof"
+      hero={<div className="still"><VideoFrames /></div>}
+      heroClass="work-hero--card"
       role={<Tenure role="Founding engineer" org="Verstack" from={[2025, 10]} />}
       link={{ href: "https://verstack.ai", label: "verstack.ai" }}
       facts={[
-        { label: "The problem", text: <>Property managers still inspect units <b>on paper</b> and chase repairs <b>by hand</b>. Problems get lost between the walk-through, the manager and the person who fixes them.</> },
+        { label: "The problem", text: <>Property managers still inspect units <b>on paper</b>. Problems get lost, and a note that says “damaged” is <b>easy to argue with</b>.</> },
         { label: "What I’m building", text: <>AI that turns <b>a phone video of a unit</b> into a list of repairs, each with <b>the evidence attached</b>.</> },
-        { label: "What changed", text: <>In a pilot, issues caught went from <b>79% to 92%</b>.</> },
+        { label: "What changed", text: <>Every finding now shows <b>the clearest frame</b> of the damage, and the video analysis runs <b>40% faster</b> in tests.</> },
       ]}
       outcome={{
         label: "What it means for managers",
@@ -86,18 +89,17 @@ export function VerstackPage() {
         title: "What I’ve built",
         text: (
           <>
-            I’m the founding engineer, and I lead engineering end to end. I built{" "}
-            <mark>the pipeline that reads the video</mark>, <mark>the automations</mark> and{" "}
-            <mark>the agent that answers questions</mark> about work orders, vendors, inspections and quotes.
+            I’m the founding engineer, and I lead engineering end to end. Here I built{" "}
+            <mark>the pipeline that reads the video</mark>, <mark>the checks on its evidence</mark> and{" "}
+            <mark>the comparison between inspections</mark>.
           </>
         ),
       }}
       also={{
         title: "Also at Verstack",
         items: [
-          { title: "An app that opens in 1.7 seconds, not 3.7", text: "I cut the mobile app’s launch time by 54%." },
-          { title: "48% less latency for managers", text: "Measured at p95 on the manager API, so it counts the slow requests too." },
-          { title: "Works without signal", text: "The app is offline-first for every role, so an inspection doesn’t stop in a basement." },
+          { title: "The AI agent that does the follow-up", to: workPathById("agent"), text: "It proposes the next step, works within limits the manager sets, and leaves a receipt." },
+          { title: "AI inspections without signal", to: workPathById("capture"), text: "Film a whole unit in one take. The phone does the rest when it’s back online." },
         ],
       }}
       stack="Python, TypeScript, React and Postgres"

@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import { Link } from "react-router";
+import { AgentPage } from "~/components/works/AgentPage";
 import { BlockUnionPage } from "~/components/works/BlockUnionPage";
+import { CapturePage } from "~/components/works/CapturePage";
 import { FauxbooksPage } from "~/components/works/FauxbooksPage";
 import { LookoutPage } from "~/components/works/LookoutPage";
 import { MetricsDashboardPage } from "~/components/works/MetricsDashboardPage";
@@ -18,6 +20,8 @@ import "~/styles/works.css";
 import "~/styles/work.css";
 
 const PAGES: Record<CaseId, ComponentType> = {
+  agent: AgentPage,
+  capture: CapturePage,
   verstack: VerstackPage,
   tca: TradeAnalyticsPage,
   lookout: LookoutPage,

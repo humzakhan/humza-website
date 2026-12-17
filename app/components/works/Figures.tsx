@@ -56,26 +56,46 @@ export function Animated({ children }: { children: ReactNode }) {
   return <div className="fig" ref={ref}>{children}</div>;
 }
 
-// One dot per issue in every hundred: 79 caught before, 13 more now, 8 missed.
-const CAUGHT_BEFORE = 79;
-const CAUGHT_NOW = 92;
+// Illustrations with made-up content, not screenshots.
 
-export function IssuesCaught() {
+/** Verstack: the agent proposes, the manager approves, and it can be undone. */
+export function AgentAsk() {
   return (
-    <Animated>
-      <div className="issues-dots">
-        {Array.from({ length: 100 }, (_, index) => {
-          if (index < CAUGHT_BEFORE) return <i key={index} />;
-          if (index >= CAUGHT_NOW) return <i className="missed" key={index} />;
-          const delay = 0.5 + (index - CAUGHT_BEFORE) * 0.11;
-          return <i className="new" key={index} style={vars({ "--delay": `${delay.toFixed(2)}s` })} />;
-        })}
+    <div className="ask">
+      <p className="ask-said">The kitchen faucet in 204 is leaking.</p>
+      <div className="ask-card">
+        <small>AI agent suggests</small>
+        <b>Open an urgent work order for unit 204</b>
+        <div><span className="yes">Approve</span><span>Not now</span></div>
       </div>
-    </Animated>
+      <p className="ask-done">✓ Done, receipt saved <u>Undo</u></p>
+    </div>
   );
 }
 
-// Illustrations with made-up content, not screenshots.
+/** Verstack: a unit filmed offline, with one room still to do. */
+export function UnitWalk() {
+  return (
+    <div className="walk">
+      <p><b>Unit 204</b><span>No signal</span></p>
+      <div><span>Kitchen</span><i>0:42</i></div>
+      <div><span>Bathroom</span><i>0:31</i></div>
+      <div><span>Bedroom</span><i>0:38</i></div>
+      <div className="missed"><span>Hallway</span><i>Missed</i></div>
+    </div>
+  );
+}
+
+/** Verstack: one finding, pinned to its frame. */
+export function VideoFrames() {
+  return (
+    <div className="frames">
+      <div>{Array.from({ length: 7 }, (_, frame) => <i className={frame === 4 ? "on" : undefined} key={frame} />)}</div>
+      <p className="frames-label"><b>Faucet leaking</b><small>Kitchen · 1:42</small></p>
+    </div>
+  );
+}
+
 export function AgentPhone() {
   return (
     <div className="phone">

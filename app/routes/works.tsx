@@ -3,7 +3,7 @@ import { type MetaFunction, Link } from "react-router";
 import { absoluteUrl } from "~/lib/blog";
 import { PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import { Bento } from "~/components/works/Bento";
-import { AgentPhone, BeforeAfter, DraggedColumn, EightWeeks, IssuesCaught, OneCommand, TracedNumber } from "~/components/works/Figures";
+import { AgentAsk, AgentPhone, Animated, BeforeAfter, DraggedColumn, EightWeeks, OneCommand, TracedNumber, UnitWalk, VideoFrames } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
 import type { TileSize } from "~/lib/bento";
 import { WORKS, workPath, type CaseId, type Work } from "~/lib/works";
@@ -43,7 +43,9 @@ export const meta: MetaFunction = () => [
 
 // Small drawings that back up each tile's outcome.
 const FIGURES: Partial<Record<CaseId, ReactNode>> = {
-  verstack: <IssuesCaught />,
+  agent: <Animated><AgentAsk /></Animated>,
+  capture: <UnitWalk />,
+  verstack: <VideoFrames />,
   tca: <BeforeAfter before="30 min" after="12 min" share={40} />,
   lookout: <BeforeAfter before="Before" after="55% less" share={45} />,
   dashboard: <DraggedColumn rows={1} />,

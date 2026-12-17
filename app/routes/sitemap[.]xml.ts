@@ -12,15 +12,15 @@ const escapeXml = (s: string) =>
     .replace(/'/g, "&apos;");
 
 const SITE_UPDATED = "2026-10-19";
-const WORKS_UPDATED = "2026-12-16";
-const HOME_UPDATED = "2026-12-16";
+const WORKS_UPDATED = "2026-12-17";
+const HOME_UPDATED = "2026-12-17";
 const BLOG_INDEX_UPDATED = "2026-12-16";
 
 /** Last-modified dates for static pages. "/blog/" follows the newest post. */
 const STATIC_LASTMOD: Record<string, string> = {
   "/": HOME_UPDATED,
   "/works": WORKS_UPDATED,
-  "/resume": SITE_UPDATED,
+  "/resume": WORKS_UPDATED,
   "/writings": SITE_UPDATED,
 };
 const WORK_PATHS = WORKS.map(workPath);

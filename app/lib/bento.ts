@@ -42,7 +42,7 @@ function growths(spots: Spot[], index: number, columns: number, height: number):
 /**
  * Places tiles in order on a grid with no holes, whatever the mix of sizes.
  * Each tile takes the first spot it fits. Gaps left over are filled by growing
- * the smallest neighbour. If nothing can grow, the last tile that isn't small
+ * the smallest neighbour, the last one if several tie. If nothing can grow, the last tile that isn't small
  * becomes small and the layout is tried again; all-small tiles always fit.
  */
 export function packBento(sizes: { cols: number; rows: number }[], columns: number): Spot[] {
@@ -67,7 +67,7 @@ export function packBento(sizes: { cols: number; rows: number }[], columns: numb
       return packBento(sizes.map((size, i) => (i === last ? TILE_SIZES.small : size)), columns);
     }
     const smallest = options.reduce((a, b) =>
-      b.spot.cols * b.spot.rows < a.spot.cols * a.spot.rows ? b : a);
+      b.spot.cols * b.spot.rows <= a.spot.cols * a.spot.rows ? b : a);
     spots[smallest.index] = smallest.spot;
   }
   return spots;
