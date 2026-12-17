@@ -5,11 +5,10 @@ import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { Bento } from "~/components/works/Bento";
-import type { CaseId } from "~/components/works/caseStudies";
 import { AgentPhone, BeforeAfter, DraggedColumn, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
 import type { TileSize } from "~/lib/bento";
-import { WORKS, workPath, type Work } from "~/lib/works";
+import { WORKS, workPath, type CaseId, type Work } from "~/lib/works";
 import "~/styles/works.css";
 
 export const meta: MetaFunction = () => [

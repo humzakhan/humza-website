@@ -3,19 +3,35 @@ import { Link } from "react-router";
 import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
-import { CASE_STUDIES, type CaseId } from "~/components/works/caseStudies";
+import { BlockUnionPage } from "~/components/works/BlockUnionPage";
+import { FauxbooksPage } from "~/components/works/FauxbooksPage";
+import { LookoutPage } from "~/components/works/LookoutPage";
 import { MetricsDashboardPage } from "~/components/works/MetricsDashboardPage";
+import { MtmPage } from "~/components/works/MtmPage";
+import { ProvenantPage } from "~/components/works/ProvenantPage";
+import { SorbetPage } from "~/components/works/SorbetPage";
+import { StatementPage } from "~/components/works/StatementPage";
+import { SyndicPage } from "~/components/works/SyndicPage";
 import { TradeAnalyticsPage } from "~/components/works/TradeAnalyticsPage";
+import { VerstackPage } from "~/components/works/VerstackPage";
 import { pageMeta } from "~/lib/seo";
-import { WORKS, workPath } from "~/lib/works";
+import { WORKS, workPath, type CaseId } from "~/lib/works";
 import type { Route } from "./+types/work";
 import "~/styles/works.css";
 import "~/styles/work.css";
 
-// Projects with a designed page. The rest show their original write-up.
-const PAGES: Partial<Record<CaseId, ComponentType>> = {
+const PAGES: Record<CaseId, ComponentType> = {
+  verstack: VerstackPage,
   tca: TradeAnalyticsPage,
+  lookout: LookoutPage,
   dashboard: MetricsDashboardPage,
+  syndic: SyndicPage,
+  provenant: ProvenantPage,
+  sorbet: SorbetPage,
+  fauxbooks: FauxbooksPage,
+  finlab: StatementPage,
+  blockunion: BlockUnionPage,
+  mtm: MtmPage,
 };
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -58,17 +74,7 @@ export default function WorkPage({ loaderData }: Route.ComponentProps) {
 
         <Link className="work-back" to="/works">← Works</Link>
         <main>
-          {Page ? (
-            <Page />
-          ) : (
-            <>
-              <header className="work-header">
-                <h1>{work.title}</h1>
-                <p className="work-meta">{work.meta}</p>
-              </header>
-              {CASE_STUDIES[work.id]}
-            </>
-          )}
+          <Page />
         </main>
 
         <Link className="work-next" to={workPath(next)}>

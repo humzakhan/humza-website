@@ -1,6 +1,6 @@
-import { Link } from "react-router";
-import { Animated, DraggedColumn } from "./Figures";
-import { Steps, type Step } from "./Steps";
+import { DraggedColumn } from "./Figures";
+import { ProjectPage } from "./ProjectPage";
+import type { Step } from "./Steps";
 import { Tenure } from "./Tenure";
 
 function Parts() {
@@ -87,57 +87,41 @@ const STEPS: Step[] = [
 
 export function MetricsDashboardPage() {
   return (
-    <>
-      <div className="work-top">
-        <div className="work-hero work-hero--table" aria-hidden="true"><Animated><DraggedColumn rows={11} /></Animated></div>
-
-        <header className="work-header">
-          <h1>Dashboard load time cut from 70 to under 10 seconds</h1>
-          <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
-        </header>
-      </div>
-
-      <dl className="work-facts">
-        <div>
-          <dt>The problem</dt>
-          <dd>Teams read their metrics in an old jQuery app. It loaded everything at once, which could take <b>40 to 70 seconds</b>, and there was <b>only one way to see it</b>.</dd>
-        </div>
-        <div>
-          <dt>What I helped with</dt>
-          <dd>Rebuilding it <b>in React</b>, loading <b>a page at a time</b>, and letting people <b>arrange the metrics themselves</b>.</dd>
-        </div>
-        <div>
-          <dt>What changed</dt>
-          <dd>It loads in <b>under 10 seconds</b>, and each team has <b>its own dashboard</b>.</dd>
-        </div>
-        <div className="work-fact--outcome">
-          <dt>What it meant for each team</dt>
-          <dd><b>A dashboard they had built for themselves.</b> As soon as new metrics were processed, every team could see them in its own view.</dd>
-        </div>
-      </dl>
-
-      <Steps steps={STEPS} />
-
-      <section className="work-section">
-        <h2>What was already there, and what I added</h2>
-        <p className="work-credit">
-          The metrics were already being worked out, and the jQuery app was already there to show them.
-          I <mark>rebuilt it in React</mark>, <mark>added pagination</mark>, <mark>made the columns drag and drop</mark> and{" "}
-          <mark>added custom views</mark>.
-        </p>
-      </section>
-
-      <section className="work-section">
-        <h2>Also at Revelate</h2>
-        <div className="work-also">
-          <div>
-            <h3><Link to="/works/revelate-trade-analytics">Trade analytics in 12 minutes, not 30 →</Link></h3>
-            <p>How I cut the time it took for trade metrics to reach clients.</p>
-          </div>
-        </div>
-      </section>
-
-      <p className="work-stack">Worked with React, JavaScript and jQuery.</p>
-    </>
+    <ProjectPage
+      title="Dashboard load time cut from 70 to under 10 seconds"
+      hero={<DraggedColumn rows={11} />}
+      heroClass="work-hero--table"
+      role={<Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />}
+      facts={[
+        { label: "The problem", text: <>Teams read their metrics in an old jQuery app. It loaded everything at once, which could take <b>40 to 70 seconds</b>, and there was <b>only one way to see it</b>.</> },
+        { label: "What I helped with", text: <>Rebuilding it <b>in React</b>, loading <b>a page at a time</b>, and letting people <b>arrange the metrics themselves</b>.</> },
+        { label: "What changed", text: <>It loads in <b>under 10 seconds</b>, and each team has <b>its own dashboard</b>.</> },
+      ]}
+      outcome={{
+        label: "What it meant for each team",
+        lead: "A dashboard they had built for themselves.",
+        text: "As soon as new metrics were processed, every team could see them in its own view.",
+      }}
+      steps={STEPS}
+      credit={{
+        title: "What was already there, and what I added",
+        text: (
+          <>
+            The metrics were already being worked out, and the jQuery app was already there to show them.
+            I <mark>rebuilt it in React</mark>, <mark>added pagination</mark>, <mark>made the columns drag and drop</mark> and{" "}
+            <mark>added custom views</mark>.
+          </>
+        ),
+      }}
+      also={{
+        title: "Also at Revelate",
+        items: [{
+          title: "Trade analytics in 12 minutes, not 30",
+          to: "/works/revelate-trade-analytics",
+          text: "How I cut the time it took for trade metrics to reach clients.",
+        }],
+      }}
+      stack="React, JavaScript and jQuery"
+    />
   );
 }

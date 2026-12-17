@@ -1,6 +1,7 @@
-import { Link } from "react-router";
-import { Animated, vars } from "./Figures";
-import { Steps, type Step } from "./Steps";
+import { Partitions } from "./Drawings";
+import { vars } from "./Figures";
+import { ProjectPage } from "./ProjectPage";
+import type { Step } from "./Steps";
 import { Tenure } from "./Tenure";
 
 // A half dial where the full sweep is 30 minutes. It starts full and closes to 12.
@@ -14,27 +15,25 @@ function dialPoint(minute: number, radius: number) {
 function Clock() {
   const half = DIAL.radius / 2;
   return (
-    <Animated>
-      <svg className="clock" viewBox="0 0 1200 500">
-        <path className="clock-before" d={`M${dialPoint(0, DIAL.radius)}A${DIAL.radius} ${DIAL.radius} 0 0 1 ${dialPoint(30, DIAL.radius)}Z`} />
-        {/* A thick stroke on a half-size arc draws the wedge, so its length can animate. */}
+    <svg className="clock" viewBox="0 0 1200 500">
+      <path className="clock-before" d={`M${dialPoint(0, DIAL.radius)}A${DIAL.radius} ${DIAL.radius} 0 0 1 ${dialPoint(30, DIAL.radius)}Z`} />
+      {/* A thick stroke on a half-size arc draws the wedge, so its length can animate. */}
+      <path
+        className="clock-after"
+        d={`M${dialPoint(0, half)}A${half} ${half} 0 0 1 ${dialPoint(30, half)}`}
+        pathLength={30}
+        strokeWidth={DIAL.radius}
+      />
+      {Array.from({ length: 31 }, (_, minute) => (
         <path
-          className="clock-after"
-          d={`M${dialPoint(0, half)}A${half} ${half} 0 0 1 ${dialPoint(30, half)}`}
-          pathLength={30}
-          strokeWidth={DIAL.radius}
+          className={minute <= 12 ? "clock-tick" : "clock-tick clock-tick--saved"}
+          d={`M${dialPoint(minute, DIAL.radius + 13)}L${dialPoint(minute, DIAL.radius + (minute % 5 ? 23 : 32))}`}
+          key={minute}
         />
-        {Array.from({ length: 31 }, (_, minute) => (
-          <path
-            className={minute <= 12 ? "clock-tick" : "clock-tick clock-tick--saved"}
-            d={`M${dialPoint(minute, DIAL.radius + 13)}L${dialPoint(minute, DIAL.radius + (minute % 5 ? 23 : 32))}`}
-            key={minute}
-          />
-        ))}
-        <text x="330" y="405">12</text>
-        <text className="clock-was" x="815" y="405">30</text>
-      </svg>
-    </Animated>
+      ))}
+      <text x="330" y="405">12</text>
+      <text className="clock-was" x="815" y="405">30</text>
+    </svg>
   );
 }
 
@@ -44,24 +43,6 @@ function QueryPath() {
       <span>Our query</span>
       <span className="on">Impala<small>open source, in C++</small></span>
       <span>Kudu</span>
-    </div>
-  );
-}
-
-// Same table twice: a query reads all of it, then only the partition it needs.
-function Partitions() {
-  return (
-    <div className="parts">
-      {["Before", "After"].map((label) => (
-        <div key={label}>
-          <div className={label === "After" ? "parts-grid parts-grid--split" : "parts-grid"}>
-            {Array.from({ length: 24 }, (_, cell) => (
-              <i className={label === "Before" || cell % 6 === 3 ? "on" : undefined} key={cell} />
-            ))}
-          </div>
-          <small>{label}</small>
-        </div>
-      ))}
     </div>
   );
 }
@@ -134,65 +115,50 @@ const STEPS: Step[] = [
 
 export function TradeAnalyticsPage() {
   return (
-    <>
-      <div className="work-top">
-        <div className="work-hero" aria-hidden="true"><Clock /></div>
-
-        <header className="work-header">
-          <h1>Analytics latency cut from 30 to 12 min at 400M messages/day</h1>
-          <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
-        </header>
-      </div>
-
-      <dl className="work-facts">
-        <div>
-          <dt>The problem</dt>
-          <dd>Clients waited <b>30 minutes</b> to see how their trades had gone. By then it was often <b>too late to act</b>.</dd>
-        </div>
-        <div>
-          <dt>What I helped with</dt>
-          <dd>Finding where the time went, then cutting it from <b>the queries, the storage and the pipeline</b>.</dd>
-        </div>
-        <div>
-          <dt>What changed</dt>
-          <dd>The wait dropped to <b>12 minutes</b>, across <b>200&#8288;–&#8288;400 million messages</b> a day.</dd>
-        </div>
-        <div className="work-fact--outcome">
-          <dt>What it meant for clients</dt>
-          <dd><b>275+ metrics on how their trades were executed, in time to use them.</b> Clients made live trading decisions with these numbers. Getting them sooner helped them make better ones.</dd>
-        </div>
-      </dl>
-
-      <Steps steps={STEPS} />
-
-      <section className="work-section">
-        <h2>What was already there, and what I added</h2>
-        <p className="work-credit">
-          Trades already flowed in from NYSE, NASDAQ and TSX. The Kudu cluster was there to store them, and Impala to query them.
-          I <mark>made the queries faster</mark>, <mark>added the partitions</mark>, <mark>introduced the Redis cache</mark> and{" "}
-          <mark>ran the pipeline in parallel</mark>.
-        </p>
-      </section>
-
-      <section className="work-section">
-        <h2>Also at Revelate</h2>
-        <div className="work-also">
-          <div>
-            <h3><Link to="/works/revelate-metrics-dashboard">A dashboard each team could build →</Link></h3>
-            <p>I rebuilt the page where teams read these metrics. It went from 40 to 70 seconds to load, to under 10.</p>
-          </div>
-          <div>
-            <h3>A time limit on every query</h3>
-            <p>Some questions took 200 milliseconds and others took minutes, so a few slow ones could block everyone. We stopped any query that ran over, and answered it from a smaller window worked out in advance.</p>
-          </div>
-          <div>
-            <h3>A live table for CME Group</h3>
-            <p>They could only get this data through an API. The table let them scroll and filter tens of thousands of rows in the browser, and it helped bring in new revenue.</p>
-          </div>
-        </div>
-      </section>
-
-      <p className="work-stack">Worked with Impala, Kudu, Redis, Kafka, Spark, Athena, Airflow, Java, Spring Boot, Datadog and React.</p>
-    </>
+    <ProjectPage
+      title="Analytics latency cut from 30 to 12 min at 400M messages/day"
+      hero={<Clock />}
+      role={<Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />}
+      facts={[
+        { label: "The problem", text: <>Clients waited <b>30 minutes</b> to see how their trades had gone. By then it was often <b>too late to act</b>.</> },
+        { label: "What I helped with", text: <>Finding where the time went, then cutting it from <b>the queries, the storage and the pipeline</b>.</> },
+        { label: "What changed", text: <>The wait dropped to <b>12 minutes</b>, across <b>200&#8288;–&#8288;400 million messages</b> a day.</> },
+      ]}
+      outcome={{
+        label: "What it meant for clients",
+        lead: "275+ metrics on how their trades were executed, in time to use them.",
+        text: "Clients made live trading decisions with these numbers. Getting them sooner helped them make better ones.",
+      }}
+      steps={STEPS}
+      credit={{
+        title: "What was already there, and what I added",
+        text: (
+          <>
+            Trades already flowed in from NYSE, NASDAQ and TSX. The Kudu cluster was there to store them, and Impala to query them.
+            I <mark>made the queries faster</mark>, <mark>added the partitions</mark>, <mark>introduced the Redis cache</mark> and{" "}
+            <mark>ran the pipeline in parallel</mark>.
+          </>
+        ),
+      }}
+      also={{
+        title: "Also at Revelate",
+        items: [
+          {
+            title: "A dashboard each team could build",
+            to: "/works/revelate-metrics-dashboard",
+            text: "I rebuilt the page where teams read these metrics. It went from 40 to 70 seconds to load, to under 10.",
+          },
+          {
+            title: "A time limit on every query",
+            text: "Some questions took 200 milliseconds and others took minutes, so a few slow ones could block everyone. We stopped any query that ran over, and answered it from a smaller window worked out in advance.",
+          },
+          {
+            title: "A live table for CME Group",
+            text: "They could only get this data through an API. The table let them scroll and filter tens of thousands of rows in the browser, and it helped bring in new revenue.",
+          },
+        ],
+      }}
+      stack="Impala, Kudu, Redis, Kafka, Spark, Athena, Airflow, Java, Spring Boot, Datadog and React"
+    />
   );
 }

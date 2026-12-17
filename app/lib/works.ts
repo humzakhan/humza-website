@@ -1,5 +1,17 @@
-import type { CaseId } from "~/components/works/caseStudies";
 import type { TileSize } from "~/lib/bento";
+
+export type CaseId =
+  | "verstack"
+  | "tca"
+  | "dashboard"
+  | "lookout"
+  | "sorbet"
+  | "syndic"
+  | "provenant"
+  | "fauxbooks"
+  | "finlab"
+  | "blockunion"
+  | "mtm";
 
 export interface Work {
   id: CaseId;
@@ -50,7 +62,7 @@ export const WORKS: Work[] = [
     org: "Lookout",
     meta: "Lookout · 2022\u2060–\u20602024",
     title: "$60K saved a year, with 55% less latency",
-    description: "Redesigning the ingestion service behind 12 million mobile devices at Lookout.",
+    description: "How Humza Khan redesigned the ingestion service behind 12 million phones at Lookout, saving $60K a year, and helped cut API latency by 55%.",
     size: "small",
   },
   {
@@ -66,7 +78,7 @@ export const WORKS: Work[] = [
     id: "syndic",
     slug: "syndic",
     org: "Syndic",
-    meta: "Syndic · live",
+    meta: "Syndic · closed beta",
     title: "Run coding agents from your phone",
     description: "A mobile-first control plane for AI coding agents, on the subscriptions you already pay for.",
     size: "tall",
@@ -94,7 +106,7 @@ export const WORKS: Work[] = [
     slug: "fauxbooks",
     org: "Fauxbooks",
     meta: "Fauxbooks · building",
-    title: "Test books that balance",
+    title: "Test accounting data that always balances",
     description: "An open-source Go CLI that generates synthetic accounting data that reconciles.",
   },
   {
@@ -102,7 +114,7 @@ export const WORKS: Work[] = [
     slug: "statement-extraction",
     org: "Extraction",
     meta: "Extraction · building",
-    title: "Bank statements, read on your own machine",
+    title: "Bank statements read without leaving your machine",
     description: "Fine-tuning small open models to read bilingual bank statements locally.",
   },
   {
@@ -110,7 +122,7 @@ export const WORKS: Work[] = [
     slug: "blockunion-review-rewards",
     org: "BlockUnion",
     meta: "BlockUnion · 2018",
-    title: "Rewards for honest reviews",
+    title: "Paid reviews, from idea to public beta",
     description: "The first version of a reputation platform that rewarded reviews with tokens.",
   },
   {
@@ -118,7 +130,7 @@ export const WORKS: Work[] = [
     slug: "mtm-student-funding",
     org: "MTM",
     meta: "MTM",
-    title: "Student funding, easier to find",
+    title: "A student funding app, from idea to build-ready plan",
     description: "Platform architecture for a startup making scholarships, grants and loans easier to find.",
   },
 ];
