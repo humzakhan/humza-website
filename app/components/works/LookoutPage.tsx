@@ -56,7 +56,7 @@ const STEPS: Step[] = [
     title: "Cut API latency by 55%",
     body: [
       "Too many requests went all the way to the database. I designed more caching layers between it and the API, so repeated reads are answered from memory.",
-      "For the reads that still reach the database, I partitioned the largest tables. Partition pruning means a query scans only the slice it needs. We also batched calls that had been made one by one, and denormalised data that was always read together to avoid the joins.",
+      "For the reads that still reach the database, I partitioned the largest tables. Partition pruning means a query scans only the slice it needs. We also batched calls that had been made one by one, and denormalized data that was always read together to avoid the joins.",
     ],
     drawing: (
       <Flow items={[
