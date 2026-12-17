@@ -84,6 +84,8 @@ export function AgentPhone() {
       <div className="phone-task">Fix login redirect<small>Ready to review <b>Merge</b></small></div>
       <div className="phone-task">Speed up search<small>Running tests</small></div>
       <div className="phone-task">Update the docs<small>Writing</small></div>
+      <div className="phone-task">Fix flaky test<small>Merged</small></div>
+      <div className="phone-task">Add dark mode<small>Queued</small></div>
     </div>
   );
 }

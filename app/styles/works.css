@@ -18,47 +18,80 @@
   text-wrap: balance;
 }
 
-/* ── Tiles ── */
-.work-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
-
-.work {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 1.4rem;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  color: var(--ink);
+/* ── Bento grid: equal cells, and tiles that span whole cells ──
+   Sizes and packing live in app/lib/bento.ts. Tiles never set their own width,
+   height or position here, so a new one always lines up with the rest. */
+.bento {
+  --gap: 1rem;
+  --cell: 232px;
+  --pad: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--cell), auto);
+  gap: var(--gap);
 }
 
+.work { position: relative; display: flex; color: var(--ink); }
 .work h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.28; text-wrap: balance; }
-
 .work h2 a { color: inherit; text-decoration: none; }
 
 /* The title is the link; this makes the whole tile clickable. */
-.work h2 a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 13px; }
+.work h2 a::after { content: ""; position: absolute; z-index: 1; inset: 0; }
 .work h2 a:focus-visible { outline: none; }
-.work:has(h2 a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.work:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.work-meta { font-size: 13px; line-height: 1.45; color: var(--ink-faint); }
 
-@media (hover: hover) {
-  .work:hover h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* Hover: the arrow steps forward and the edge brightens. */
+.work::after {
+  content: "→" / "";
+  flex: none;
+  font-size: 16px;
+  line-height: 1.2;
+  opacity: 0.45;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.work-meta { margin-top: 0.15rem; font-size: 13px; line-height: 1.45; color: var(--ink-faint); }
-.work-blurb { margin-top: 0.3rem; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+/* Every tile: label, drawing, then title. Drawings size to the tile (cqi). */
+.tile {
+  --fill: var(--bg-hover);
+  container-type: inline-size;
+  grid-column: var(--col);
+  grid-row: var(--row);
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--pad);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--fill);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.tile::after { position: absolute; top: calc(var(--pad) - 0.1rem); right: var(--pad); }
+.tile .work-meta { order: -2; padding-right: 1.5rem; }
+.tile-figure { order: -1; display: grid; flex: 1; align-content: center; min-height: 0; padding: 1rem 0; }
+.tile-blurb { margin-top: 0.3rem; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.tile--large h2, .tile:has(.tile-figure:empty) h2 { font-size: 23px; letter-spacing: -0.02em; }
+.tile--solid { --fill: var(--accent); color: var(--bg); }
+.tile--solid .work-meta, .tile--solid s { color: color-mix(in srgb, var(--bg) 78%, var(--accent)); }
 
-/* Number tiles read label, number, then title. */
-.work--verstack, .work--tca, .work--lookout { justify-content: space-between; }
-.work--verstack .work-meta, .work--tca .work-meta, .work--lookout .work-meta { order: -2; margin: 0; }
-.work--verstack .work-figure, .work--tca .work-figure, .work--lookout .work-figure { order: -1; margin: auto 0; padding: 1rem 0; }
+@media (hover: hover) {
+  .work:hover::after { opacity: 1; transform: translateX(4px); }
+  .tile:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 5%, var(--fill)); }
+  .tile--solid:hover { background: color-mix(in srgb, var(--ink) 18%, var(--fill)); }
+}
+
+/* One big number */
+.stat s { display: block; margin-bottom: 0.1rem; font-size: 21px; font-weight: 500; line-height: 1.2; text-decoration-thickness: 1.5px; }
+.stat strong {
+  display: block;
+  font-size: clamp(30px, 34cqi, 70px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  white-space: nowrap;
+}
 
 /* Verstack: the one that moves */
-.work--verstack { grid-column: span 8; grid-row: span 2; padding: 1.75rem 1.9rem; background: var(--bg-hover); }
-.work--verstack h2 { font-size: 23px; letter-spacing: -0.02em; }
-.work--verstack .work-figure { padding: 1.25rem 0 1.75rem; }
-
 /* The final number is the resting style, so it is right without animation. */
 @property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
 
@@ -66,7 +99,7 @@
   --n: var(--count);
   counter-reset: n var(--n);
   margin: 0 0 2rem -0.04em;
-  font-size: clamp(96px, 18.5vw, 188px);
+  font-size: clamp(96px, 29cqi, 188px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.065em;
@@ -83,28 +116,21 @@
 @keyframes issues-count { from { --n: var(--from); } }
 @keyframes issue-caught { from { background: transparent; box-shadow: inset 0 0 0 1px var(--dot); } }
 
-/* Revelate and Lookout: one number each */
-.work--tca, .work--lookout { grid-column: span 4; min-height: 214px; }
-.work--tca { background: var(--accent); color: var(--bg); }
-.work--tca .work-meta, .work--tca s { color: color-mix(in srgb, var(--bg) 78%, var(--accent)); }
-.work--tca s { display: block; margin-bottom: 0.1rem; font-size: 21px; font-weight: 500; line-height: 1.2; text-decoration-thickness: 1.5px; }
-.work--lookout, .work--provenant { border-color: var(--outline); background: var(--bg); }
-.work--tca strong, .work--lookout strong {
-  display: block;
-  font-size: clamp(38px, 6.6vw, 68px);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
-  white-space: nowrap;
+/* Syndic: the top of a phone, fading out. It fills whatever height it gets. */
+.tile-figure:has(.phone) {
+  position: relative;
+  min-height: 230px;
+  margin: 1.1rem 0;
+  padding: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 78%, transparent);
 }
-
-/* Syndic: a phone rising out of the tile */
-.work--syndic { grid-column: span 5; height: 300px; background: var(--bg-hover); }
 .phone {
-  width: min(226px, 100%);
-  height: 250px;
-  margin: 1.4rem auto 0;
-  padding: 1.2rem 0.75rem;
+  position: absolute;
+  inset: 0 0 -20px;
+  width: min(250px, 100%);
+  margin: 0 auto;
+  padding: 1.1rem 0.75rem;
   border: 1px solid var(--dot);
   border-radius: 26px 26px 0 0;
   background: var(--bg);
@@ -116,47 +142,38 @@
 .phone-task small { display: flex; justify-content: space-between; align-items: center; margin-top: 0.15rem; font-size: 11.5px; color: var(--ink-faint); }
 .phone-task b { padding: 0.15rem 0.6rem; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 600; }
 
+@container (max-width: 180px) { .phone-task b { display: none; } }
+
 /* Provenant: a number and where it came from */
-.work--provenant { grid-column: span 7; }
-.work--provenant .work-figure { margin: auto 0; padding: 1.25rem 0; }
-.traced { font-size: clamp(20px, 2.7vw, 27px); letter-spacing: -0.02em; line-height: 1.35; color: var(--ink-faint); }
+.traced { font-size: clamp(22px, 5.4cqi, 30px); letter-spacing: -0.02em; line-height: 1.35; color: var(--ink-faint); }
 .traced mark { background: none; border-bottom: 2px solid var(--accent); font-weight: 600; color: var(--ink); }
 .traced-source { margin-top: 1rem; font-family: 'Geist Mono', monospace; font-size: 12.5px; letter-spacing: 0; line-height: 1.75; color: var(--ink-muted); }
 .traced-source b { font-weight: 500; color: var(--accent); }
 
 /* Sorbet: eight weeks, the last one shipped */
-.work--sorbet {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  column-gap: 2rem;
-  padding: 1.15rem 1.4rem;
-  background: var(--bg-hover);
-}
-.work--sorbet .work-figure { grid-column: 2; grid-row: 1 / span 2; }
-.weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(5px, 1.2cqi, 8px); }
 .weeks i {
   display: grid;
   place-items: center;
-  height: 36px;
-  border-radius: 6px;
+  height: clamp(36px, 10cqi, 64px);
+  border-radius: 8px;
   background: color-mix(in srgb, var(--whisper) 26%, var(--bg-hover));
-  font-size: 12.5px;
+  font-size: clamp(10px, 2.6cqi, 15px);
   font-style: normal;
   color: var(--ink-muted);
 }
 .weeks .done { background: var(--accent); color: var(--bg); font-weight: 600; }
 
 /* ── The rest: a list, and small tools beside it ── */
-.work-more { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2.25rem; margin: 1.5rem 0 3rem; }
+.work-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 3rem; }
 
-.work-list .work { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border: 0; border-radius: 0; }
+.work-list { grid-column: span 2; }
+.work-list .work { align-items: baseline; gap: 0.9rem; padding: 0.8rem 0; }
 .work-list .work + .work { border-top: 1px solid var(--hairline); }
-.work-list h2 { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
-.work-list .work-meta { margin: 0; white-space: nowrap; }
+.work-list h2 { flex: 1; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.work-list .work-meta { white-space: nowrap; }
 
-.tools { padding-top: 0.85rem; }
+.tools { padding: 0.85rem 0 0 1.5rem; }
 .tools h2 { margin-bottom: 0.7rem; font-size: 13px; font-weight: 400; color: var(--ink-faint); }
 .tools ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
 .tools a { color: var(--ink); text-decoration: none; }
@@ -337,22 +354,20 @@
 
 @media (max-width: 640px) {
   .works-header { padding: 2.25rem 0 1.5rem; }
-  .work-row { gap: 0.85rem; }
-  .work--verstack, .work--syndic, .work--provenant { grid-column: 1 / -1; }
-  .work--verstack { padding: 1.35rem; }
-  .work--verstack h2 { font-size: 21px; }
+  .bento { --gap: 0.85rem; --cell: 0px; --pad: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { grid-column: var(--phone-col); grid-row: var(--phone-row); }
+  .tile--small { --pad: 1rem; min-height: 180px; }
+  .tile--small h2 { font-size: 14.5px; }
+  .tile--large h2 { font-size: 21px; }
   .issues-dots { grid-template-columns: repeat(20, 1fr); }
-  .work--tca, .work--lookout { grid-column: span 6; min-height: 180px; padding: 1rem; }
-  .work--tca h2, .work--lookout h2 { font-size: 14.5px; }
-  .work--tca .work-meta, .work--lookout .work-meta { font-size: 12px; }
-  .work--sorbet { display: flex; align-items: stretch; }
-  .work--sorbet .work-figure { margin-top: 0.9rem; }
-  .weeks i { font-size: 11px; }
-  .work-more { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .work-more { grid-template-columns: minmax(0, 1fr); }
+  .work-list { grid-column: auto; }
+  .tools { padding-left: 0; }
   .tools li a { padding: 0.55rem 0.95rem; }
   .works-page .footer { flex-direction: column; gap: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .issues-count, .issues-dots .new { animation: none; }
+  .work::after, .tile { transition: none; }
 }

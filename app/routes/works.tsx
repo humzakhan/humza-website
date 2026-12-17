@@ -1,12 +1,14 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { type MetaFunction, Link } from "react-router";
 import { PERSON_ID, WEBSITE_ID, jsonLd, pageMeta } from "~/lib/seo";
 import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
+import { Bento } from "~/components/works/Bento";
 import type { CaseId } from "~/components/works/caseStudies";
 import { AgentPhone, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
+import type { TileSize } from "~/lib/bento";
 import { WORKS, workPath, type Work } from "~/lib/works";
 import "~/styles/works.css";
 
@@ -65,34 +67,40 @@ export const meta: MetaFunction = () => [
   }),
 ];
 
-// Every tile shows its project in a different way, and only Verstack moves.
+// Drawings for particular projects. A tile without one shows its stat.
 const FIGURES: Partial<Record<CaseId, ReactNode>> = {
   verstack: <IssuesCaught />,
-  tca: <><s>30 min</s><strong>12 min</strong></>,
-  lookout: <strong>$60K</strong>,
   syndic: <AgentPhone />,
   provenant: <TracedNumber />,
   sorbet: <EightWeeks />,
 };
 
-const TILES = WORKS.filter(({ id }) => FIGURES[id]);
-const LIST = WORKS.filter(({ id }) => !FIGURES[id]);
+const TILES = WORKS.filter((work): work is Work & { size: TileSize } => Boolean(work.size));
+const LIST = WORKS.filter((work) => !work.size);
 
-function WorkTile({ work }: { work: Work }) {
-  const { id, title, number, meta } = work;
+function Stat({ value, from }: NonNullable<Work["stat"]>) {
+  return <div className="stat">{from && <s>{from}</s>}<strong>{value}</strong></div>;
+}
+
+function WorkTitle({ work }: { work: Work }) {
   return (
-    <article className={`work work--${id}`}>
-      <h2>
-        <Link to={workPath(work)}>
-          {number && <span className="sr-only">{number} </span>}
-          {title}
-        </Link>
-      </h2>
-      <p className="work-meta">{meta}</p>
-      {FIGURES[id] && <div className="work-figure" aria-hidden="true">{FIGURES[id]}</div>}
-      {id === "verstack" && (
-        <p className="work-blurb">A phone walk-through becomes repair findings with evidence. Pilot result.</p>
-      )}
+    <h2>
+      <Link to={workPath(work)}>
+        {work.number && <span className="sr-only">{work.number} </span>}
+        {work.title}
+      </Link>
+    </h2>
+  );
+}
+
+function WorkTile({ work, style }: { work: Work; style: CSSProperties }) {
+  const figure = FIGURES[work.id] ?? (work.stat && <Stat {...work.stat} />);
+  return (
+    <article className={`work tile tile--${work.size}${work.solid ? " tile--solid" : ""}`} style={style}>
+      <WorkTitle work={work} />
+      <p className="work-meta">{work.meta}</p>
+      <div className="tile-figure" aria-hidden="true">{figure}</div>
+      {work.blurb && <p className="tile-blurb">{work.blurb}</p>}
     </article>
   );
 }
@@ -122,13 +130,18 @@ export default function Works() {
           <h1>Things I built, and what changed.</h1>
         </header>
 
-        <div className="work-row">
-          {TILES.map((work) => <WorkTile work={work} key={work.id} />)}
-        </div>
+        <Bento items={TILES}>
+          {(work, style) => <WorkTile work={work} style={style} key={work.id} />}
+        </Bento>
 
         <div className="work-more">
           <div className="work-list">
-            {LIST.map((work) => <WorkTile work={work} key={work.id} />)}
+            {LIST.map((work) => (
+              <article className="work" key={work.id}>
+                <WorkTitle work={work} />
+                <p className="work-meta">{work.meta}</p>
+              </article>
+            ))}
           </div>
           <OpenSourceTools />
         </div>

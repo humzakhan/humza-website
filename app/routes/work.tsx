@@ -26,7 +26,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) =>
   loaderData
     ? pageMeta({
         path: workPath(loaderData.work),
-        title: `${loaderData.work.name}: ${fullTitle(loaderData.work)} | Humza Khan`,
+        title: `${loaderData.work.org}: ${fullTitle(loaderData.work)} | Humza Khan`,
         description: loaderData.work.description,
         type: "article",
       })
@@ -70,7 +70,7 @@ export default function WorkPage({ loaderData }: Route.ComponentProps) {
         </main>
 
         <Link className="work-next" to={workPath(next)}>
-          <span>Next: {next.name}</span>
+          <span>Next: {next.org}</span>
           {fullTitle(next)} →
         </Link>
 
