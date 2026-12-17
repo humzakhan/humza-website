@@ -88,7 +88,7 @@ const STEPS: Step[] = [
 export function MetricsDashboardPage() {
   return (
     <ProjectPage
-      title="Dashboard load time cut from 70 to under 10 seconds"
+      title="Trading metrics, 7x faster and team by team"
       hero={<DraggedColumn rows={11} />}
       heroClass="work-hero--table"
       role={<Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />}

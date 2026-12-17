@@ -70,7 +70,7 @@ export const WORKS: Work[] = [
     slug: "revelate-metrics-dashboard",
     org: "Revelate",
     meta: "Revelate · 2019\u2060–\u20602022",
-    title: "Dashboard load time cut from 70 to under 10 seconds",
+    title: "Trading metrics, 7x faster and team by team",
     description: "How Humza Khan rebuilt a jQuery metrics app in React at Revelate, cutting load times from 40–70 seconds to under 10 and letting each team build its own view.",
     size: "wide",
   },
