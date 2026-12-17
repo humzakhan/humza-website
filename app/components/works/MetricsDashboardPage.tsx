@@ -92,7 +92,7 @@ export function MetricsDashboardPage() {
         <div className="work-hero work-hero--table" aria-hidden="true"><Animated><DraggedColumn rows={11} /></Animated></div>
 
         <header className="work-header">
-          <h1>A metrics dashboard in under 10 seconds, not 70</h1>
+          <h1>Dashboard load time cut from 70 to under 10 seconds</h1>
           <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
         </header>
       </div>
