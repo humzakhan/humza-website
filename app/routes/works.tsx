@@ -5,7 +5,7 @@ import { AsciiBackground } from "~/components/AsciiBackground";
 import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { CASE_STUDIES, type CaseId } from "~/components/works/caseStudies";
-import { IngestionFigure, SketchFigure, TradeFigure, VerstackFigure } from "~/components/works/Figures";
+import { AgentPhone, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
 import "~/styles/works.css";
 
@@ -68,60 +68,53 @@ interface Work {
   id: CaseId;
   title: string;
   meta: string;
-  figure: ReactNode;
   blurb?: string;
+  // The number drawn large in the tile. `spoken` puts it back in the title for
+  // screen readers and the Markdown version, which skip the figure.
+  spoken?: string;
+  figure?: ReactNode;
 }
 
-// Rows run from most to least impact, and each row is drawn smaller than the
-// one above it. Only the first two rows have measured results, so only those
-// figures are animated.
-const ROWS: { size: "lead" | "major" | "minor" | "small"; works: Work[] }[] = [
-  {
-    size: "lead",
-    works: [
-      {
-        id: "verstack",
-        title: "Catching 92% of issues, up from 79%",
-        meta: "Verstack · 2025–now",
-        blurb: "AI that turns a phone walk-through into repair findings with evidence. Pilot result.",
-        figure: <VerstackFigure />,
-      },
-    ],
-  },
-  {
-    size: "major",
-    works: [
-      {
-        id: "tca",
-        title: "Trade analytics in 12 minutes, not 30",
-        meta: "Revelate · 2019–2022",
-        figure: <TradeFigure />,
-      },
-      {
-        id: "lookout",
-        title: "55% less latency, $60K a year saved",
-        meta: "Lookout · 2022–2024",
-        figure: <IngestionFigure />,
-      },
-    ],
-  },
-  {
-    size: "minor",
-    works: [
-      { id: "sorbet", title: "Nothing to MVP in 8 weeks", meta: "Sorbet", figure: <SketchFigure name="sorbet" /> },
-      { id: "syndic", title: "Coding agents from your phone", meta: "Syndic · live", figure: <SketchFigure name="syndic" /> },
-      { id: "provenant", title: "A source for every number", meta: "Provenant · building", figure: <SketchFigure name="provenant" /> },
-    ],
-  },
-  {
-    size: "small",
-    works: [
-      { id: "fauxbooks", title: "Test books that balance", meta: "Fauxbooks · building", figure: <SketchFigure name="fauxbooks" /> },
-      { id: "finlab", title: "Bank statements, read locally", meta: "Extraction · building", figure: <SketchFigure name="finlab" /> },
-      { id: "blockunion", title: "Rewards for honest reviews", meta: "BlockUnion · 2018", figure: <SketchFigure name="blockunion" /> },
-      { id: "mtm", title: "Student funding, easier to find", meta: "MTM", figure: <SketchFigure name="mtm" /> },
-    ],
-  },
+// \u2060 keeps a date range on one line.
+// Rows run from most to least impact. Every tile shows its project in a
+// different way, and only Verstack moves.
+const ROWS: Work[][] = [
+  [
+    {
+      id: "verstack",
+      spoken: "92%",
+      title: "of issues caught, up from 79%",
+      meta: "Verstack · 2025–now",
+      blurb: "A phone walk-through becomes repair findings with evidence. Pilot result.",
+      figure: <IssuesCaught />,
+    },
+    {
+      id: "tca",
+      spoken: "12 minutes, down from 30,",
+      title: "to deliver trade analytics",
+      meta: "Revelate · 2019\u2060–\u20602022",
+      figure: <><s>30 min</s><strong>12 min</strong></>,
+    },
+    {
+      id: "lookout",
+      spoken: "$60K",
+      title: "saved a year, with 55% less latency",
+      meta: "Lookout · 2022\u2060–\u20602024",
+      figure: <strong>$60K</strong>,
+    },
+  ],
+  [
+    { id: "syndic", title: "Run coding agents from your phone", meta: "Syndic · live", figure: <AgentPhone /> },
+    { id: "provenant", title: "Every number comes with its source", meta: "Provenant · building", figure: <TracedNumber /> },
+  ],
+  [{ id: "sorbet", title: "A payments MVP in 8 weeks", meta: "Sorbet", figure: <EightWeeks /> }],
+];
+
+const MORE_WORK: Work[] = [
+  { id: "fauxbooks", title: "Test books that balance", meta: "Fauxbooks · building" },
+  { id: "finlab", title: "Bank statements, read on your own machine", meta: "Extraction · building" },
+  { id: "blockunion", title: "Rewards for honest reviews", meta: "BlockUnion · 2018" },
+  { id: "mtm", title: "Student funding, easier to find", meta: "MTM" },
 ];
 
 export default function Works() {
@@ -145,6 +138,43 @@ export default function Works() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [openCase]);
+
+  function renderWork({ id, title, spoken, meta, blurb, figure }: Work) {
+    return (
+      <article className={`work work--${id}`} key={id}>
+        <h2>
+          <button
+            id={`open-${id}`}
+            type="button"
+            aria-expanded={openCase === id}
+            aria-controls={`case-${id}`}
+            onClick={() => setOpenCase(openCase === id ? null : id)}
+          >
+            {spoken && <span className="sr-only">{spoken} </span>}
+            {title}
+          </button>
+        </h2>
+        <p className="work-meta">{meta}</p>
+        {figure && <div className="work-figure" aria-hidden="true">{figure}</div>}
+        {blurb && <p className="work-blurb">{blurb}</p>}
+      </article>
+    );
+  }
+
+  function renderCase({ id }: Work) {
+    return (
+      <div
+        className="case"
+        id={`case-${id}`}
+        key={`case-${id}`}
+        hidden={openCase !== id}
+        ref={openCase === id ? panelRef : undefined}
+      >
+        <button className="case-close" type="button" onClick={() => closeCase(id)} aria-label="Close case study">×</button>
+        {CASE_STUDIES[id]}
+      </div>
+    );
+  }
 
   return (
     <div className="works-page">
@@ -170,48 +200,24 @@ export default function Works() {
           <h1>Things I built, and what changed.</h1>
         </header>
 
-        {ROWS.map(({ size, works }) => (
-          <section className="work-section" key={size}>
-            <div className={`work-row work-row--${size}`}>
-              {works.map(({ id, title, meta, blurb, figure }) => (
-                <article className="work" key={id}>
-                  <div className="work-figure" aria-hidden="true">{figure}</div>
-                  <div className="work-text">
-                    <h2>
-                      <button
-                        id={`open-${id}`}
-                        type="button"
-                        aria-expanded={openCase === id}
-                        aria-controls={`case-${id}`}
-                        onClick={() => setOpenCase(openCase === id ? null : id)}
-                      >
-                        {title}
-                      </button>
-                    </h2>
-                    <p className="work-meta">{meta}</p>
-                    {blurb && <p className="work-blurb">{blurb}</p>}
-                    {size === "lead" && <div className="work-more" aria-hidden="true">Read how I built it →</div>}
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {works.map(({ id }) => (
-              <div
-                className="case"
-                id={`case-${id}`}
-                key={id}
-                hidden={openCase !== id}
-                ref={openCase === id ? panelRef : undefined}
-              >
-                <button className="case-close" type="button" onClick={() => closeCase(id)} aria-label="Close case study">×</button>
-                {CASE_STUDIES[id]}
-              </div>
-            ))}
+        {ROWS.map((works) => (
+          <section className="work-section" key={works[0].id}>
+            <div className="work-row">{works.map(renderWork)}</div>
+            {works.map(renderCase)}
           </section>
         ))}
 
-        <OpenSourceTools />
+        <div className="work-more">
+          <section className="work-list">
+            {MORE_WORK.map((work) => (
+              <div key={work.id}>
+                {renderWork(work)}
+                {renderCase(work)}
+              </div>
+            ))}
+          </section>
+          <OpenSourceTools />
+        </div>
 
         <footer className="footer">
           <span className="footer-copyright">© 2026 <a href="mailto:hello@humza.io">Humza Khan</a></span>
