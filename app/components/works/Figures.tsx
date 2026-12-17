@@ -63,12 +63,11 @@ const CAUGHT_NOW = 92;
 export function IssuesCaught() {
   return (
     <Animated>
-      <div className="issues-count" style={vars({ "--from": CAUGHT_BEFORE, "--count": CAUGHT_NOW })} />
       <div className="issues-dots">
         {Array.from({ length: 100 }, (_, index) => {
           if (index < CAUGHT_BEFORE) return <i key={index} />;
           if (index >= CAUGHT_NOW) return <i className="missed" key={index} />;
-          const delay = 1 + (index - CAUGHT_BEFORE) * 0.11;
+          const delay = 0.5 + (index - CAUGHT_BEFORE) * 0.11;
           return <i className="new" key={index} style={vars({ "--delay": `${delay.toFixed(2)}s` })} />;
         })}
       </div>
@@ -98,6 +97,16 @@ export function TracedNumber() {
         <div><b>↳</b> q3-ledger.csv, row 118</div>
         <div><b>↳</b> checked, and can be replayed</div>
       </div>
+    </div>
+  );
+}
+
+/** Two bars to scale. `share` is what is left, as a percentage of before. */
+export function BeforeAfter({ before, after, share }: { before: string; after: string; share: number }) {
+  return (
+    <div className="before-after">
+      <i /><span>{before}</span>
+      <i className="after" style={vars({ "--share": `${share}%` })} /><span>{after}</span>
     </div>
   );
 }

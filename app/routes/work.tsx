@@ -7,7 +7,7 @@ import { CASE_STUDIES, type CaseId } from "~/components/works/caseStudies";
 import { MetricsDashboardPage } from "~/components/works/MetricsDashboardPage";
 import { TradeAnalyticsPage } from "~/components/works/TradeAnalyticsPage";
 import { pageMeta } from "~/lib/seo";
-import { WORKS, fullTitle, workPath } from "~/lib/works";
+import { WORKS, workPath } from "~/lib/works";
 import type { Route } from "./+types/work";
 import "~/styles/works.css";
 import "~/styles/work.css";
@@ -28,7 +28,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) =>
   loaderData
     ? pageMeta({
         path: workPath(loaderData.work),
-        title: `${loaderData.work.org}: ${fullTitle(loaderData.work)} | Humza Khan`,
+        title: `${loaderData.work.org}: ${loaderData.work.title} | Humza Khan`,
         description: loaderData.work.description,
         type: "article",
       })
@@ -63,7 +63,7 @@ export default function WorkPage({ loaderData }: Route.ComponentProps) {
           ) : (
             <>
               <header className="work-header">
-                <h1>{fullTitle(work)}</h1>
+                <h1>{work.title}</h1>
                 <p className="work-meta">{work.meta}</p>
               </header>
               {CASE_STUDIES[work.id]}
@@ -73,7 +73,7 @@ export default function WorkPage({ loaderData }: Route.ComponentProps) {
 
         <Link className="work-next" to={workPath(next)}>
           <span>Next: {next.org}</span>
-          {fullTitle(next)} →
+          {next.title} →
         </Link>
 
         <footer className="footer">

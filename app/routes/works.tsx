@@ -6,7 +6,7 @@ import { Clock } from "~/components/Clock";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { Bento } from "~/components/works/Bento";
 import type { CaseId } from "~/components/works/caseStudies";
-import { AgentPhone, DraggedColumn, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
+import { AgentPhone, BeforeAfter, DraggedColumn, EightWeeks, IssuesCaught, TracedNumber } from "~/components/works/Figures";
 import { OpenSourceTools } from "~/components/works/OpenSourceTools";
 import type { TileSize } from "~/lib/bento";
 import { WORKS, workPath, type Work } from "~/lib/works";
@@ -68,10 +68,12 @@ export const meta: MetaFunction = () => [
   }),
 ];
 
-// Drawings for particular projects. A tile without one shows its stat.
+// Small drawings that back up each tile's outcome.
 const FIGURES: Partial<Record<CaseId, ReactNode>> = {
   verstack: <IssuesCaught />,
-  dashboard: <DraggedColumn rows={3} />,
+  tca: <BeforeAfter before="30 min" after="12 min" share={40} />,
+  lookout: <BeforeAfter before="Before" after="55% less" share={45} />,
+  dashboard: <DraggedColumn rows={1} />,
   syndic: <AgentPhone />,
   provenant: <TracedNumber />,
   sorbet: <EightWeeks />,
@@ -80,29 +82,21 @@ const FIGURES: Partial<Record<CaseId, ReactNode>> = {
 const TILES = WORKS.filter((work): work is Work & { size: TileSize } => Boolean(work.size));
 const LIST = WORKS.filter((work) => !work.size);
 
-function Stat({ value, from }: NonNullable<Work["stat"]>) {
-  return <div className="stat">{from && <s>{from}</s>}<strong>{value}</strong></div>;
-}
-
 function WorkTitle({ work }: { work: Work }) {
   return (
     <h2>
-      <Link to={workPath(work)}>
-        {work.number && <span className="sr-only">{work.number} </span>}
-        {work.title}
-      </Link>
+      <Link to={workPath(work)}>{work.title}</Link>
     </h2>
   );
 }
 
 function WorkTile({ work, style }: { work: Work; style: CSSProperties }) {
-  const figure = FIGURES[work.id] ?? (work.stat && <Stat {...work.stat} />);
   return (
     <article className={`work tile tile--${work.size}${work.solid ? " tile--solid" : ""}`} style={style}>
       <WorkTitle work={work} />
       <p className="work-meta">{work.meta}</p>
-      <div className="tile-figure" aria-hidden="true">{figure}</div>
       {work.blurb && <p className="tile-blurb">{work.blurb}</p>}
+      <div className="tile-figure" aria-hidden="true">{FIGURES[work.id]}</div>
     </article>
   );
 }

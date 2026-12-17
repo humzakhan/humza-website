@@ -10,15 +10,12 @@ export interface Work {
   org: string;
   /** \u2060 keeps a date range on one line. */
   meta: string;
+  /** The outcome in one short line. It is the biggest thing on the tile. */
   title: string;
-  /** Number drawn large on the works page, so its title there leaves it out. */
-  number?: string;
   description: string;
   /** Tile size on the works page. Leave it out to show the work in the list.
-   *  A tile needs a drawing (FIGURES in routes/works.tsx) or a stat, or it looks empty. */
+   *  A tile needs a drawing (FIGURES in routes/works.tsx), or it looks empty. */
   size?: TileSize;
-  /** Drawn large on the tile when the work has no drawing of its own. */
-  stat?: { value: string; from?: string };
   /** One line under the title. Only fits a large tile. */
   blurb?: string;
   /** Fill the tile with the accent colour. Best kept to one tile. */
@@ -32,8 +29,7 @@ export const WORKS: Work[] = [
     slug: "verstack-issue-detection",
     org: "Verstack",
     meta: "Verstack · 2025–now",
-    number: "92%",
-    title: "of issues caught, up from 79%",
+    title: "92% of issues caught, up from 79%",
     description: "AI that turns a phone walk-through of a rental unit into repair findings with evidence.",
     size: "large",
     blurb: "A phone walk-through becomes repair findings with evidence. Pilot result.",
@@ -43,11 +39,9 @@ export const WORKS: Work[] = [
     slug: "revelate-trade-analytics",
     org: "Revelate",
     meta: "Revelate · 2019\u2060–\u20602022",
-    number: "12 minutes, down from 30,",
-    title: "to deliver trade analytics",
+    title: "Analytics latency cut from 30 to 12 min",
     description: "How Humza Khan helped cut trade analytics delivery from 30 minutes to 12 at Revelate, over 200–400M messages a day from NYSE, NASDAQ and TSX.",
     size: "small",
-    stat: { value: "12 min", from: "30 min" },
     solid: true,
   },
   {
@@ -55,18 +49,16 @@ export const WORKS: Work[] = [
     slug: "lookout-device-ingestion",
     org: "Lookout",
     meta: "Lookout · 2022\u2060–\u20602024",
-    number: "$60K",
-    title: "saved a year, with 55% less latency",
+    title: "$60K saved a year, with 55% less latency",
     description: "Redesigning the ingestion service behind 12 million mobile devices at Lookout.",
     size: "small",
-    stat: { value: "$60K" },
   },
   {
     id: "dashboard",
     slug: "revelate-metrics-dashboard",
     org: "Revelate",
     meta: "Revelate · 2019\u2060–\u20602022",
-    title: "A metrics dashboard in under 10 seconds, not 70",
+    title: "Dashboard load time cut from 70 to under 10 seconds",
     description: "How Humza Khan rebuilt a jQuery metrics app in React at Revelate, cutting load times from 40–70 seconds to under 10 and letting each team build its own view.",
     size: "wide",
   },
@@ -132,4 +124,3 @@ export const WORKS: Work[] = [
 ];
 
 export const workPath = (work: Work) => `/works/${work.slug}`;
-export const fullTitle = (work: Work) => [work.number, work.title].filter(Boolean).join(" ");
