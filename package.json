@@ -10,6 +10,7 @@
     "dev": "react-router dev",
     "indexnow": "node scripts/indexnow.mjs",
     "deploy": "pnpm run build && wrangler pages deploy build/client --project-name humza-website --commit-dirty=true",
+    "og": "node scripts/build-og.mjs",
     "typecheck": "tsc --noEmit",
     "start": "wrangler dev",
     "dev:portless": "portless humza-website react-router dev"

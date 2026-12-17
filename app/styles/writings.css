@@ -1,7 +1,3 @@
-.writings-page .content {
-  max-width: 780px;
-}
-
 .writings-hero {
   padding-bottom: 3.75rem;
 }
@@ -192,6 +188,7 @@
 }
 
 .writing-why {
+  max-width: 680px;
   color: var(--ink-muted);
   font-family: 'Geist', sans-serif;
   font-size: 14px;
@@ -222,6 +219,7 @@
   .writing-channel,
   .writing-status {
     display: grid;
+    grid-template-columns: 1fr;
     gap: 0.65rem;
   }
 

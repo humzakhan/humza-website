@@ -164,7 +164,7 @@ export function BuildingSection() {
           </div>
           <p className="building-desc">Spatial intelligence meets autonomous maintenance. AI finds the issue, and agents coordinate the repair.</p>
           <ul className="building-kpis" role="list">
-            <li><strong>79→92%</strong> issues caught in pilot</li>
+            <li><strong>40%</strong> faster video analysis</li>
             <li><strong>24/7</strong> maintenance agents</li>
           </ul>
         </a>

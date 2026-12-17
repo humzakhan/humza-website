@@ -77,7 +77,7 @@ td.remove((node) => {
   if (node.getAttribute?.("aria-hidden") === "true") return true;
   if (name === "button" && /^\s*[\u00d7x]?\s*$/i.test(node.textContent ?? "")) return true;
   const cls = node.getAttribute?.("class") ?? "";
-  return /(^|\s)(ascii-bg|theme-toggle|clock|scroll-cue|skip-link)(\s|$)/.test(cls);
+  return /(^|\s)(ascii-bg|clock|scroll-cue|skip-link)(\s|$)/.test(cls);
 });
 
 // Card-style links wrap headings and paragraphs; flatten them to one line so
@@ -102,6 +102,11 @@ td.addRule("blockLink", {
   },
 });
 // Keep adjacent inline labels apart (e.g. stat value and unit spans).
+// remove() runs after the built-in image rule, so decorative images need their own.
+td.addRule("decorativeImage", {
+  filter: (node) => node.nodeName === "IMG" && node.getAttribute("aria-hidden") === "true",
+  replacement: () => "",
+});
 td.addRule("spacedSpan", {
   filter: (node) => node.nodeName === "SPAN" && !node.closest("pre, code"),
   replacement: (content) => (content.trim() ? ` ${content.trim()} ` : content),

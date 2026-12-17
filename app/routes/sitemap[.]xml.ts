@@ -1,4 +1,5 @@
 import { absoluteUrl, getPosts, postPath } from "~/lib/blog";
+import { WORKS, workPath } from "~/lib/works";
 
 export const handle = { staticPage: true };
 
@@ -11,15 +12,19 @@ const escapeXml = (s: string) =>
     .replace(/'/g, "&apos;");
 
 const SITE_UPDATED = "2026-10-19";
+const WORKS_UPDATED = "2026-12-17";
+const HOME_UPDATED = "2026-12-17";
+const BLOG_INDEX_UPDATED = "2026-12-16";
 
 /** Last-modified dates for static pages. "/blog/" follows the newest post. */
 const STATIC_LASTMOD: Record<string, string> = {
-  "/": SITE_UPDATED,
-  "/works": SITE_UPDATED,
-  "/resume": SITE_UPDATED,
+  "/": HOME_UPDATED,
+  "/works": WORKS_UPDATED,
+  "/resume": WORKS_UPDATED,
   "/writings": SITE_UPDATED,
 };
-const STATIC_PATHS = ["/", "/works", "/resume", "/writings", "/blog/"];
+const WORK_PATHS = WORKS.map(workPath);
+const STATIC_PATHS = ["/", "/works", ...WORK_PATHS, "/resume", "/writings", "/blog/"];
 
 export async function loader() {
   const posts = getPosts();
@@ -30,7 +35,7 @@ export async function loader() {
   );
 
   const pages = STATIC_PATHS.map((path) => {
-    const lastmod = path === "/blog/" ? newestPost || SITE_UPDATED : STATIC_LASTMOD[path];
+    const lastmod = path === "/blog/" ? (newestPost > BLOG_INDEX_UPDATED ? newestPost : BLOG_INDEX_UPDATED) : (STATIC_LASTMOD[path] ?? WORKS_UPDATED);
     return `  <url>\n    <loc>${escapeXml(absoluteUrl(path))}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n  </url>`;
   });
 

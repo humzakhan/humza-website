@@ -1,9 +1,9 @@
 import type { MetaFunction } from "react-router";
 import { useLoaderData } from "react-router";
-import { AsciiBackground } from "~/components/AsciiBackground";
 import { Nav } from "~/components/Nav";
-import { BLOG_PATH, SITE_NAME, absoluteUrl, formatDate, getPosts, postPath } from "~/lib/blog";
-import { BLOG_ID, PERSON_ID, WEBSITE_ID, jsonLd, pageMeta } from "~/lib/seo";
+import { PostList } from "~/components/PostList";
+import { BLOG_PATH, SITE_NAME, absoluteUrl, getPosts, postPath } from "~/lib/blog";
+import { BLOG_ID, PERSON_ID, WEBSITE_ID, jsonLd, ogImage, pageMeta } from "~/lib/seo";
 import "~/styles/blog.css";
 
 // Static page: prerendered, shipped without app JS.
@@ -21,7 +21,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
   const posts = data?.posts ?? [];
   const url = absoluteUrl(BLOG_PATH);
   return [
-    ...pageMeta({ path: BLOG_PATH, title: TITLE, description: DESCRIPTION }),
+    ...pageMeta({ path: BLOG_PATH, title: TITLE, description: DESCRIPTION, keywords: ["AI engineering blog", "verify AI-generated code", "local LLM cost", "AI agent specs", "agent infrastructure"], image: ogImage("blog", "Humza Khan, Essays & Notes") }),
     jsonLd(
       {
         "@type": "Blog",
@@ -56,36 +56,15 @@ export default function BlogIndex() {
   const { posts } = useLoaderData<typeof loader>();
 
   return (
-    <>
-      <AsciiBackground staticPage />
-      <div className="content">
-        <Nav staticPage />
-        <main className="blog-index">
-          <header className="blog-index-header">
-            <p className="eyebrow">blog</p>
-            <h1 className="blog-index-title">Essays &amp; Notes</h1>
-            <p className="blog-index-lead">
-              Essays on AI engineering, agent infrastructure and verifying AI-generated code, by a product engineer in Montréal.
-            </p>
-          </header>
-
-          <ul className="article-list">
-            {posts.map((post) => (
-              <li key={post.slug} className="article-row">
-                <a href={postPath(post.slug)} className="article-row-link">
-                  <div className="article-row-body">
-                    <h2 className="article-row-title">{post.title}</h2>
-                    <p className="article-row-desc">{post.description}</p>
-                  </div>
-                  <time className="article-row-date" dateTime={post.date}>
-                    {formatDate(post.date)}
-                  </time>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </main>
-      </div>
-    </>
+    <div className="content blog">
+      <Nav staticPage />
+      <main>
+        <header className="blog-header">
+          <h1>Essays &amp; Notes</h1>
+          <p>Practical notes on agentic systems, evals, and local inference from things I’ve built and broken.</p>
+        </header>
+        <PostList posts={posts} />
+      </main>
+    </div>
   );
 }

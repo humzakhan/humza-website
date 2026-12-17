@@ -1,558 +1,241 @@
-/* ── Works-specific overrides & new classes ── */
+/* ── Works page ── */
 
-/* Override landing.css .content max-width for works page */
-.works-page .content {
-  max-width: 1080px;
+.works-page {
+  --dot: color-mix(in srgb, var(--whisper) 80%, var(--bg));
+  --outline: color-mix(in srgb, var(--hairline) 80%, var(--whisper));
 }
 
-/* Override landing.css .eyebrow for works */
-.works-page .eyebrow {
-  font-size: 14px;
-  color: var(--ink-muted);
+.works-header { padding: var(--page-top) 0 1.75rem; }
+
+.works-header h1 {
+  font-size: var(--page-title);
   font-weight: 600;
-  margin: 0 0 1.5rem;
-}
-
-/* Works hero */
-.works-page .hero {
-  padding: 5rem 0 2.5rem;
-  max-width: 720px;
-}
-
-.works-page .hero-heading {
-  font-family: 'Geist', sans-serif;
-  font-size: clamp(36px, 5.5vw, 56px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
   color: var(--ink);
-  margin: 0 0 1rem;
-  line-height: 1.1;
+  text-wrap: balance;
 }
 
-.works-page .hero-subtitle {
-  font-family: 'Geist', sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--ink-soft);
-  letter-spacing: -0.005em;
-  margin: 0;
-  max-width: 600px;
-}
-
-/* ── Chapter eyebrow labels ── */
-.works-page .chapter-eyebrow {
-  font-family: 'Geist Mono', monospace;
-  font-size: 13px;
-  color: var(--ink-soft);
-  letter-spacing: 0.09em;
-  font-weight: 700;
-  margin: 0 0 1.25rem;
-  text-transform: uppercase;
-}
-
-/* ── Chapter sections ── */
-.works-page .chapter-section {
-  padding: 3.5rem 0 0;
-}
-
-.works-page .chapter-section + .chapter-section {
-  padding-top: 4rem;
-}
-
-/* ── Featured tile grid ── */
-.works-page .tile-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border: 0.5px solid var(--hairline);
-}
-
-.works-page .tile-row {
+/* ── Bento grid: equal cells, and tiles that span whole cells ──
+   Sizes and packing live in app/lib/bento.ts. Tiles never set their own width,
+   height or position here, so a new one always lines up with the rest. */
+.bento {
+  --gap: 1rem;
+  --cell: 212px;
+  --pad: 1.5rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--hairline);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--cell), auto);
+  gap: var(--gap);
 }
 
-.works-page .tile-row + .tile-row {
-  border-top: 1px solid var(--hairline);
-}
+.work { position: relative; display: flex; color: var(--ink); }
+.work h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.28; text-wrap: balance; }
+.work h2 a { color: inherit; text-decoration: none; }
 
-.works-page .tile {
-  background: var(--bg);
-  padding: 1.75rem 1.75rem 1.5rem;
-  cursor: pointer;
-  transition: background 0.25s ease;
-  position: relative;
-  min-height: 280px;
-  display: flex;
-  flex-direction: column;
-}
+/* The title is the link; this makes the whole tile clickable. */
+.work h2 a::after { content: ""; position: absolute; z-index: 1; inset: 0; }
+.work h2 a:focus-visible { outline: none; }
+.work:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.work-meta { font-size: 13px; line-height: 1.45; color: var(--ink-faint); }
 
-.works-page .tile:hover { background: var(--bg-hover); }
-
-/* Flagship tile: full-width, slightly taller */
-.works-page .tile-flagship {
-  grid-column: 1 / -1;
-  min-height: 220px;
-}
-
-/* Top row of flagship tile: tag left, role chip right */
-.works-page .tile-flagship-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-
-/* Role chip on tiles */
-.works-page .tile-role-chip {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-  letter-spacing: 0.05em;
-  border: 0.5px solid var(--hairline);
-  border-radius: 3px;
-  padding: 0.28rem 0.55rem;
-  font-weight: 500;
-}
-
-.works-page .tile-tag {
-  display: inline-block;
-  font-family: 'Geist Mono', monospace;
-  font-size: 12px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  padding: 0.32rem 0.6rem;
-  border: 0.5px solid var(--accent);
-  border-radius: 3px;
-  margin-bottom: 0;
-  align-self: flex-start;
-  font-weight: 600;
-  background: transparent;
-  opacity: 1;
-}
-
-/* When tag is NOT inside tile-flagship-top (ch04 tiles), restore bottom margin */
-.works-page .tile > .tile-tag {
-  margin-bottom: 0.75rem;
-}
-
-/* OSS meta line on ch04 tiles */
-.works-page .tile-oss-meta {
-  font-family: 'Geist Mono', monospace;
-  font-size: 12px;
-  color: var(--ink-muted);
-  letter-spacing: 0.05em;
-  margin: 0 0 0.85rem;
-  font-weight: 600;
-}
-
-/* Tile title — Geist to match resume heading font */
-.works-page .tile-name {
-  font-family: 'Geist', sans-serif;
-  font-size: 29px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin: 0 0 0.5rem;
-  line-height: 1.15;
-}
-
-/* External link inside tile name */
-.works-page .tile-name-link {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 1px;
-  font-family: 'Geist', sans-serif;
-  transition: opacity 0.2s ease;
-}
-
-.works-page .tile-name-link:hover {
-  opacity: 0.65;
-}
-
-.works-page .tile-name-link .ext {
-  font-family: 'Geist Mono', monospace;
-  font-size: 0.6em;
-  vertical-align: super;
-  border: none;
-}
-
-.works-page .tile-desc {
-  font-family: 'Geist', sans-serif;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink-muted);
-  margin: 0 0 auto;
-  letter-spacing: -0.005em;
-  max-width: 42ch;
-}
-
-/* Flagship dual-stat row */
-.works-page .tile-stat-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 2.5rem;
-  margin: 1.25rem 0 0;
-}
-
-.works-page .tile-stat {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin: 1.25rem 0 0;
-}
-
-/* When tile-stat is inside tile-stat-row, override top margin */
-.works-page .tile-stat-row .tile-stat {
-  margin: 0;
-}
-
-/* Tile stat value */
-.works-page .tile-stat-value {
-  font-family: 'Geist', sans-serif;
-  font-size: 36px;
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: -0.025em;
-  line-height: 1;
-}
-
-.works-page .tile-stat-label {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-
-/* Text stats (Stealth): value and label share one size */
-.works-page .tile-stat-row--text .tile-stat-value,
-.works-page .tile-stat-row--text .tile-stat-label {
-  font-family: 'Geist Mono', monospace;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.works-page .tile-stat-row--text .tile-stat-value {
-  color: var(--ink);
-}
-
-.works-page .tile-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 0.5px solid var(--hairline);
-  font-family: 'Geist Mono', monospace;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  font-weight: 500;
-  letter-spacing: 0.03em;
-}
-
-/* When tile-stat-row is present, tile-footer needs a top margin from it */
-.works-page .tile-stat-row + .tile-footer {
-  margin-top: 1.25rem;
-}
-
-.works-page .tile-cta {
-  color: var(--ink);
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transition: gap 0.2s;
-}
-
-.works-page .tile:hover .tile-cta { gap: 8px; }
-
-/* ── Case study expanded ── */
-.works-page .case {
-  background: var(--bg);
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  border-top: 0.5px solid transparent;
-  position: relative;
-}
-
-.works-page .case.open {
-  max-height: 4000px;
-  border-top: 0.5px solid var(--hairline);
-}
-
-.works-page .case-inner {
-  padding: 2.5rem 2rem 3rem;
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.4s ease 0.15s, transform 0.5s ease 0.15s;
-}
-
-.works-page .case.open .case-inner {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.works-page .case-close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  background: transparent;
-  border: 0.5px solid var(--hairline);
-  color: var(--ink-muted);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-family: 'Geist Mono', monospace;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s, border-color 0.2s, transform 0.2s;
-}
-
-.works-page .case-close:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-  transform: rotate(90deg);
-}
-
-.works-page .case-header {
-  max-width: 720px;
-  margin-bottom: 2.5rem;
-  padding-right: 3rem;
-}
-
-.works-page .case-eyebrow {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  margin: 0 0 0.75rem;
-  font-weight: 500;
-}
-
-/* Case title — Geist to match resume heading font */
-.works-page .case-title {
-  font-family: 'Geist', sans-serif;
-  font-size: clamp(30px, 4vw, 42px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  margin: 0 0 1rem;
-  line-height: 1.1;
-}
-
-.works-page .case-tagline {
-  font-family: 'Geist', sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--ink-soft);
-  letter-spacing: -0.005em;
-}
-
-.works-page .case-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 2rem;
-  padding: 2rem 0;
-  border-top: 0.5px solid var(--hairline);
-  border-bottom: 0.5px solid var(--hairline);
-  margin-bottom: 2.5rem;
-}
-
-.works-page .case-cell-label {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  margin: 0 0 0.75rem;
-  font-weight: 500;
-}
-
-.works-page .case-cell-text {
-  font-family: 'Geist', sans-serif;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--ink-soft);
-  letter-spacing: -0.005em;
-}
-
-.works-page .case-section {
-  margin-bottom: 2.5rem;
-}
-
-.works-page .case-section-label {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--label);
-  letter-spacing: 0.08em;
-  margin: 0 0 1rem;
-  font-weight: 500;
-}
-
-.works-page .case-section-body {
-  font-family: 'Geist', sans-serif;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--ink-soft);
-  max-width: 680px;
-  letter-spacing: -0.005em;
-}
-
-.works-page .case-section-body p + p { margin-top: 1rem; }
-.works-page .case-section-body strong { color: var(--ink); font-weight: 600; }
-
-.works-page .case-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.works-page .case-stack-tag {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-muted);
-  border: 0.5px solid var(--hairline);
-  padding: 0.35rem 0.65rem;
-  border-radius: 3px;
-  letter-spacing: 0.02em;
-}
-
-/* ── Case LINKS section — port affordance from resume.css ── */
-.works-page .case-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.works-page .project-link {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 1px;
-  font-family: 'Geist', sans-serif;
-  font-size: 14.5px;
-  font-weight: 600;
-  transition: opacity 0.2s ease;
-}
-
-.works-page .project-link:hover {
-  opacity: 0.65;
-}
-
-.works-page .project-link .ext {
-  font-family: 'Geist Mono', monospace;
-  font-size: 0.7em;
-  vertical-align: super;
-  border: none;
-}
-
-/* ── Chapter 05 — Open Source coda ── */
-.works-page .chapter-oss {
-  padding-bottom: 4rem;
-}
-
-.works-page .oss-intro {
-  font-family: 'Geist', sans-serif;
+/* Hover: the arrow steps forward and the edge brightens. */
+.work::after {
+  content: "→" / "";
+  flex: none;
   font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink-soft);
-  letter-spacing: -0.005em;
-  margin: 0 0 1.5rem;
+  line-height: 1.2;
+  opacity: 0.45;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.works-page .oss-github-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: 'Geist Mono', monospace;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 2px;
-  letter-spacing: 0.04em;
-  transition: opacity 0.2s ease;
+/* Every tile: label, the outcome in large type, then a small drawing at the foot. */
+.tile {
+  --fill: var(--bg-hover);
+  container-type: inline-size;
+  grid-column: var(--col);
+  grid-row: var(--row);
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--pad);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--fill);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.tile::after { position: absolute; top: calc(var(--pad) - 0.1rem); right: var(--pad); }
+.tile .work-meta { order: -1; padding-right: 1.5rem; }
+.tile h2 { margin-top: 0.6rem; font-size: 26px; letter-spacing: -0.028em; line-height: 1.14; }
+.tile--wide h2 { font-size: 32px; }
+.tile--large h2 { font-size: clamp(44px, 9.8cqi, 66px); letter-spacing: -0.042em; line-height: 1.02; }
+.tile-figure { margin-top: auto; padding-top: 1.1rem; }
+.tile-blurb { max-width: 26em; margin-top: 1rem; font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+.tile--solid { --fill: var(--accent); color: var(--bg); }
+.tile--solid .tile-blurb { color: color-mix(in srgb, var(--bg) 88%, var(--accent)); }
+.tile--solid .work-meta { color: color-mix(in srgb, var(--bg) 78%, var(--accent)); }
+
+@media (hover: hover) {
+  .work:hover::after { opacity: 1; transform: translateX(4px); }
+  .tile:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 5%, var(--fill)); }
+  .tile--solid:hover { background: color-mix(in srgb, var(--ink) 18%, var(--fill)); }
 }
 
-.works-page .oss-github-link:hover {
-  opacity: 0.65;
-}
+/* Verstack: the agent's proposal. Sits on the accent, in its tile and on its page. */
+.ask { display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
+.ask-said { justify-self: end; max-width: 85%; padding: 0.55rem 0.9rem; border-radius: 12px 12px 3px 12px; background: color-mix(in srgb, var(--bg) 16%, var(--accent)); color: var(--bg); }
+.ask-card, .walk, .still { padding: 1rem 1.15rem; border-radius: 12px; background: var(--bg); color: var(--ink); }
+.ask-card small { display: block; font-size: 13px; color: var(--ink-faint); }
+.ask-card b { display: block; margin-top: 0.15rem; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+.ask-card div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.8rem; }
+.ask-card span { padding: 0.35rem 0.9rem; border-radius: 7px; background: var(--bg-hover); font-size: 13.5px; font-weight: 500; }
+.ask-card .yes { background: var(--accent); color: var(--bg); font-weight: 600; }
+.ask-done { font-size: 14px; font-weight: 500; color: var(--bg); animation: ask-done 0.5s ease 0.9s both; }
+.ask-done u { margin-left: 0.6rem; text-underline-offset: 3px; }
 
-.works-page .oss-github-link .ext {
-  font-family: 'Geist Mono', monospace;
-  font-size: 0.75em;
-  vertical-align: super;
-}
+@keyframes ask-done { from { opacity: 0; transform: translateY(8px); } }
 
-/* ── OSS experiment list ── */
-.works-page .oss-list {
-  border-top: 0.5px solid var(--hairline);
-  margin-bottom: 1.75rem;
-}
+/* Verstack: rooms filmed on the phone */
+.walk { font-size: 14px; line-height: 1.3; }
+.walk > * { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
+.walk > p { padding-top: 0; }
+.walk p b { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
+.walk p span { font-size: 12.5px; color: var(--ink-faint); }
+.walk div { border-top: 1px solid var(--hairline); }
+.walk div:last-child { padding-bottom: 0; }
+.walk i { padding: 0.1rem 0.55rem; border-radius: 6px; background: var(--accent); font-size: 12.5px; font-style: normal; font-weight: 600; color: var(--bg); }
+.walk .missed i { background: none; box-shadow: inset 0 0 0 1px var(--dot); color: var(--ink-muted); }
 
-.works-page .oss-row {
-  display: flex;
-  align-items: baseline;
-  gap: 1.25rem;
-  width: 100%;
-  text-decoration: none;
-  padding: 0.9rem 0;
-  border-bottom: 0.5px solid var(--hairline);
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
+/* Two or three numbers in a row */
+.stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(5.75rem, 1fr); gap: 1rem; }
+.stats p { min-width: 0; }
+.stats p { padding-top: 0.75rem; border-top: 1px solid var(--dot); font-size: 14px; line-height: 1.4; color: var(--ink-muted); }
+.stats b { display: block; margin-bottom: 0.25rem; font-size: 30px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap; color: var(--accent); }
 
-.works-page .oss-row:hover {
-  background: var(--bg-hover);
-}
+/* Verstack: the usual way, and the short way */
+.two-paths small { display: block; padding: 0 0 0.45rem; font-size: 12.5px; color: var(--ink-faint); }
+.two-paths ol { display: flex; justify-content: start; gap: 5px; flex-wrap: wrap; padding: 0; list-style: none; }
+.two-paths ol + small { margin-top: 0.9rem; }
+.two-paths li { padding: 0.25rem 0.55rem; border-radius: 6px; background: var(--bg-hover); font-size: 12.5px; color: var(--ink-muted); }
+.two-paths .on li { flex: 1; background: var(--accent); font-weight: 600; text-align: center; color: var(--bg); }
 
-.works-page .oss-row-name {
-  font-family: 'Geist Mono', monospace;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: 0.02em;
-  min-width: 120px;
-  flex-shrink: 0;
-  transition: color 0.2s ease;
-}
+/* Verstack: one finding, pinned to its frame */
+.frames { --rest: color-mix(in srgb, var(--whisper) 34%, var(--bg-hover)); }
+.frames > div { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.frames i { height: 56px; border-radius: 5px; background: var(--rest); }
+.frames .on { background: var(--accent); }
+.frames p.frames-label { position: relative; width: max-content; margin: 14px 0 0 64.3%; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--bg); font-size: 14px; line-height: 1.4; transform: translateX(-50%); }
+.still .frames p.frames-label { background: var(--bg-hover); }
+.frames p::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 14px; border-left: 2px solid var(--accent); }
+.frames b { display: block; font-weight: 600; color: var(--ink); }
+.frames small { display: block; font-size: 13px; color: var(--ink-faint); }
 
-.works-page .oss-row:hover .oss-row-name {
-  color: var(--accent);
-}
+/* Before and after, to scale */
+.before-after { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 0.9rem; align-items: center; font-size: 13px; line-height: 1.2; color: var(--ink-faint); }
+.before-after i { height: 7px; border-radius: 9px; background: var(--dot); }
+.before-after .after { width: var(--share); background: var(--accent); }
+.before-after .after + span { font-weight: 600; color: var(--ink); }
+.tile--solid .before-after { color: color-mix(in srgb, var(--bg) 78%, var(--accent)); }
+.tile--solid .before-after i { background: color-mix(in srgb, var(--bg) 30%, var(--accent)); }
+.tile--solid .before-after .after { background: var(--bg); }
+.tile--solid .before-after .after + span { color: var(--bg); }
 
-.works-page .oss-row-desc {
-  font-family: 'Geist', sans-serif;
-  font-size: 14px;
+/* Syndic: the top of a phone, running off the foot of the tile. */
+.tile-figure:has(.phone) {
+  position: relative;
+  height: 240px;
+  margin-bottom: calc(-1 * var(--pad));
+  padding: 0;
+  overflow: hidden;
+}
+.phone {
+  position: absolute;
+  inset: 0 0 -20px;
+  width: min(250px, 100%);
+  margin: 0 auto;
+  padding: 1.1rem 0.75rem;
+  border: 1px solid var(--dot);
+  border-radius: 26px 26px 0 0;
+  background: var(--bg);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.tile--small .tile-figure:has(.phone) { flex: none; height: 116px; }
+.tile--small .phone { top: 1.1rem; }
+.phone-bar { display: flex; justify-content: space-between; padding: 0 0.3rem 0.55rem; font-size: 11.5px; color: var(--ink-faint); }
+.phone-task { margin-bottom: 0.45rem; padding: 0.55rem 0.7rem; border-radius: 10px; background: var(--bg-hover); }
+.phone-task small { display: flex; justify-content: space-between; align-items: center; margin-top: 0.15rem; font-size: 11.5px; color: var(--ink-faint); }
+.phone-task b { padding: 0.15rem 0.6rem; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 600; }
+
+@container (max-width: 360px) {
+  .tile--small .traced-source div + div { display: none; }
+}
+@container (max-width: 180px) { .phone-task b, .phone-bar span + span { display: none; } }
+
+/* Metrics dashboard: one column dragged into place */
+.columns { --rest: color-mix(in srgb, var(--whisper) 22%, var(--bg-hover)); --moved: var(--accent); --moved-ink: var(--bg); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.columns > div { padding: 0.45rem 0.65rem 0.65rem; border-radius: 8px; background: var(--rest); color: var(--ink-muted); }
+.columns > :nth-child(2) { background: var(--moved); color: var(--moved-ink); }
+.columns b { display: block; overflow: hidden; font-size: clamp(10px, 2.2cqi, 12.5px); font-weight: 500; white-space: nowrap; }
+.columns i { display: block; width: var(--width); height: 5px; margin-top: 7px; border-radius: 9px; background: currentColor; opacity: 0.4; }
+
+.tile--small .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.tile--small .columns > div { padding-inline: clamp(1px, 2cqi, 0.4rem); }
+.tile--small .columns b { font-size: clamp(9px, 4.1cqi, 12px); }
+.tile--small .columns > :nth-child(n + 4) { display: none; }
+
+/* Fauxbooks: one command, and the files that come out */
+.command code { display: block; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.4; color: var(--ink-muted); }
+.command code b { font-weight: 400; color: var(--accent); }
+.command div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.7rem; }
+.command span { flex: 1 1 auto; padding: 0.25rem 0.4rem; border-radius: 6px; background: color-mix(in srgb, var(--whisper) 22%, var(--bg-hover)); font-size: 12px; text-align: center; color: var(--ink-muted); }
+
+/* Provenant: a number and where it came from */
+.traced { font-size: 15px; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink-faint); }
+.traced mark { background: none; border-bottom: 1.5px solid var(--accent); font-weight: 600; color: var(--ink); }
+.traced-source { margin-top: 0.4rem; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0; line-height: 1.75; color: var(--ink-muted); }
+.traced-source b { font-weight: 500; color: var(--accent); }
+
+/* Sorbet: eight weeks, the last one shipped */
+.weeks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(2.9em, 1.2fr); font-size: 10.5px; gap: clamp(3px, 1.2cqi, 8px); }
+.weeks i {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--whisper) 26%, var(--bg-hover));
+  font-size: 10.5px;
+  font-style: normal;
   color: var(--ink-muted);
-  line-height: 1.5;
-  flex: 1;
 }
+.weeks .done { background: var(--accent); color: var(--bg); font-weight: 600; }
 
-.works-page .oss-row-arrow {
-  font-family: 'Geist Mono', monospace;
-  font-size: 12px;
-  color: var(--whisper);
-  margin-left: auto;
-  flex-shrink: 0;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
+/* ── The rest: a list, and small tools beside it ── */
+.work-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 3rem; }
 
-.works-page .oss-row:hover .oss-row-arrow {
-  color: var(--accent);
-  transform: translateX(3px);
+.work-list { grid-column: span 2; }
+.work-list .work { flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; padding: 1.1rem 0; }
+.work-list .work + .work { border-top: 1px solid var(--hairline); }
+.work-list h2 { flex: 1; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.work-list .work-meta { white-space: nowrap; }
+.list-blurb { order: 1; flex-basis: 100%; max-width: 36em; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+
+.tools { padding: 0.85rem 0 0 1.5rem; }
+.tools h2 { margin-bottom: 0.7rem; font-size: 13px; font-weight: 400; color: var(--ink-faint); }
+.tools ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+.tools a { color: var(--ink); text-decoration: none; }
+.tools li a { position: relative; display: block; padding: 0.35rem 0.85rem; border: 1px solid var(--outline); border-radius: 99px; font-size: 14px; }
+.tools li a:hover { border-color: var(--accent); }
+.tools .tools-all { display: inline-block; margin-top: 1rem; font-size: 13.5px; color: var(--ink-muted); }
+.tools .tools-all:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.works-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ── Footer override for works ── */
@@ -575,39 +258,34 @@
 }
 .works-page .footer a:hover { color: var(--ink); }
 
-/* ── Nav active link ── */
-.works-page .nav-links a.active { color: var(--ink); }
-
 /* ── Responsive ── */
-@media (max-width: 880px) {
-  .works-page .case-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+@media (max-width: 640px) {
+  .works-header { padding-bottom: 1.5rem; }
+  .bento { --gap: 0.85rem; --cell: 0px; --pad: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { grid-column: var(--phone-col); grid-row: var(--phone-row); }
+  .tile--small { --pad: 1rem; min-height: 180px; }
+  .tile h2 { font-size: 24px; }
+  .tile--small h2 { font-size: 18px; letter-spacing: -0.02em; }
+  .tile--large h2 { font-size: 38px; }
+  .tile-blurb { font-size: 15.5px; }
+  .tile-figure:has(.phone) { margin-top: 1.25rem; }
+  .columns { gap: 5px; }
+  .columns > div { padding: 0.55rem 0.35rem 0.75rem; }
+  .work-more { grid-template-columns: minmax(0, 1fr); }
+  .work-list { grid-column: auto; }
+  .tools { padding-left: 0; }
+  .tools li a { padding: 0.55rem 0.95rem; }
+  .works-page .footer { flex-direction: column; gap: 0.5rem; }
 }
 
-@media (max-width: 640px) {
-  .works-page .hero { padding: 3rem 0 2rem; }
-  .works-page .tile-row { grid-template-columns: 1fr; }
-  .works-page .tile { min-height: 200px; padding: 1.5rem 1.25rem 1.25rem; }
-  .works-page .tile-flagship { min-height: 180px; }
-  .works-page .tile-name { font-size: 24px; }
-  .works-page .tile-stat-value { font-size: 30px; }
-  .works-page .tile-stat-row { flex-wrap: wrap; gap: 0.75rem 1.5rem; }
-  .works-page .case-inner { padding: 2rem 1.25rem 2.5rem; }
-  .works-page .footer { flex-direction: column; gap: 0.5rem; }
-  .works-page .chapter-section { padding: 2.5rem 0 0; }
-  .works-page .chapter-section + .chapter-section { padding-top: 3rem; }
-  .works-page .oss-row {
-    flex-wrap: wrap;
-    gap: 0.35rem 0.75rem;
-  }
-  .works-page .oss-row-name {
-    min-width: unset;
-  }
-  .works-page .oss-row-desc {
-    flex-basis: 100%;
-    order: 3;
-  }
-  .works-page .oss-row-arrow {
-    margin-left: 0;
-    order: 2;
-  }
+@media (max-width: 350px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .tile { grid-column: 1; grid-row: auto; }
+  .columns { gap: 4px; }
+  .columns > div { padding-inline: 0.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-done { animation: none; }
+  .work::after, .tile { transition: none; }
 }

@@ -19,19 +19,12 @@ body { position: relative; }
   font-family: 'Geist Mono', monospace;
   font-size: 11px;
   line-height: 1.4;
-  color: var(--ink);
-  opacity: 0.06;
   white-space: pre;
   user-select: none;
   overflow: hidden;
   letter-spacing: 0.05em;
   z-index: 0;
-}
-
-[data-theme="dark"] .ascii-bg {
-  opacity: 1;
   color: transparent;
-  background: transparent;
   -webkit-text-fill-color: transparent;
   text-shadow:
     0 0 8px rgba(138, 170, 208, 0.10),
@@ -41,26 +34,10 @@ body { position: relative; }
   mask-image: radial-gradient(ellipse 55% 75% at 50% 45%, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.35) 55%, #000 100%);
 }
 
-/* Static pages (no data-theme): follow the system scheme. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .ascii-bg {
-    opacity: 1;
-    color: transparent;
-    background: transparent;
-    -webkit-text-fill-color: transparent;
-    text-shadow:
-      0 0 8px rgba(138, 170, 208, 0.10),
-      0 0 2px rgba(138, 170, 208, 0.16);
-    -webkit-text-stroke: 0.5px rgba(138, 170, 208, 0.13);
-    -webkit-mask-image: radial-gradient(ellipse 55% 75% at 50% 45%, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.35) 55%, #000 100%);
-    mask-image: radial-gradient(ellipse 55% 75% at 50% 45%, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.35) 55%, #000 100%);
-  }
-}
-
 .content {
   position: relative;
   z-index: 1;
-  max-width: 880px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -92,6 +69,15 @@ body { position: relative; }
   font-size: 13.5px;
 }
 
+/* A bigger tap area that leaves the layout where it was. */
+.nav-name,
+.nav-links a { padding: 0.45rem 0.3rem; margin: -0.45rem -0.3rem; }
+
+.not-found { padding: var(--page-top) 0 4rem; }
+.not-found h1 { margin-bottom: 0.75rem; font-size: var(--page-title); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
+.not-found p { margin-top: 0.5rem; font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+.not-found a { color: var(--accent); text-underline-offset: 3px; }
+
 .nav-dot {
   color: var(--accent);
   font-size: 1.5em;
@@ -105,7 +91,8 @@ body { position: relative; }
   cursor: pointer;
 }
 
-.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover,
+.nav-links a.active { color: var(--ink); }
 
 .nav-clock {
   color: var(--ink-soft);
@@ -128,116 +115,9 @@ body { position: relative; }
   50% { opacity: 1; }
 }
 
-/* ── Theme switcher ─────────────────────────────────── */
-.theme-toggle {
-  width: 30px;
-  height: 30px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.theme-toggle:hover { transform: scale(1.15); }
-.theme-toggle:active { transform: scale(0.92); }
-
-.theme-toggle svg {
-  width: 22px;
-  height: 22px;
-  overflow: visible;
-}
-
-/* ── Shared transition base ── */
-.tog-star-body,
-.tog-ray,
-.tog-planet,
-.tog-orbit-ring,
-.tog-sun-body,
-.tog-sun-ray {
-  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* ── LIGHT MODE: orbiting planet ── */
-/* Central star — small, sharp */
-.tog-star-body {
-  fill: #1a1612;
-  transform-origin: 11px 11px;
-}
-
-/* 4 short rays on the central star */
-.tog-ray {
-  stroke: #1a1612;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-}
-
-/* Orbit path — faint ellipse */
-.tog-orbit-ring {
-  fill: none;
-  stroke: #1a1612;
-  stroke-width: 0.6;
-  stroke-dasharray: 2 3;
-  opacity: 0.35;
-  transform-origin: 11px 11px;
-}
-
-/* Planet dot — orbits the star */
-.tog-planet {
-  fill: #1a1612;
-  transform-origin: 11px 11px;
-  animation: planet-orbit 3s linear infinite;
-}
-
-@keyframes planet-orbit {
-  0%   { transform: rotate(0deg)   translate(7px, 0) scale(1); }
-  25%  { transform: rotate(90deg)  translate(7px, 0) scale(0.7); }
-  50%  { transform: rotate(180deg) translate(7px, 0) scale(1); }
-  75%  { transform: rotate(270deg) translate(7px, 0) scale(0.7); }
-  100% { transform: rotate(360deg) translate(7px, 0) scale(1); }
-}
-
-/* ── DARK MODE: sun with rays ── */
-.tog-sun-body {
-  fill: #f0f4fc;
-  transform-origin: 11px 11px;
-}
-
-.tog-sun-ray {
-  stroke: #f0f4fc;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  transform-origin: 11px 11px;
-}
-
-/* LIGHT: show orbit system, hide sun */
-[data-theme="light"] .tog-star-body { opacity: 1; }
-[data-theme="light"] .tog-ray       { opacity: 1; }
-[data-theme="light"] .tog-orbit-ring{ opacity: 0.35; }
-[data-theme="light"] .tog-planet    { opacity: 1; animation: planet-orbit 3s linear infinite; }
-[data-theme="light"] .tog-sun-body  { opacity: 0; transform: scale(0.3); }
-[data-theme="light"] .tog-sun-ray   { opacity: 0; transform: scale(0.3); }
-
-/* DARK: show sun with rays, hide orbit */
-[data-theme="dark"] .tog-star-body  { opacity: 0; transform: scale(0.3); }
-[data-theme="dark"] .tog-ray        { opacity: 0; }
-[data-theme="dark"] .tog-orbit-ring { opacity: 0; }
-[data-theme="dark"] .tog-planet     { opacity: 0; animation: none; }
-[data-theme="dark"] .tog-sun-body   { opacity: 1; transform: scale(1); }
-[data-theme="dark"] .tog-sun-ray    { opacity: 1; transform: scale(1); animation: sun-breathe 4s ease-in-out infinite; }
-
-@keyframes sun-breathe {
-  0%, 100% { opacity: 1;   stroke-width: 1.5; }
-  50%       { opacity: 0.7; stroke-width: 1.2; }
-}
-
 /* ── Hero ─────────────────────────────────── */
 .hero {
-  padding: 7rem 0 5rem;
+  padding: var(--page-top) 0 5rem;
   max-width: 640px;
 }
 
@@ -253,7 +133,7 @@ body { position: relative; }
 
 .hero-heading {
   font-family: 'Geist', sans-serif;
-  font-size: clamp(30px, 5vw, 44px);
+  font-size: var(--page-title);
   line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -1080,15 +960,16 @@ a.interest-proof:focus-visible {
   .content { padding: 0 1.25rem; }
   .nav-links { gap: 1rem; font-size: 11px; }
   .nav-clock { display: none; }
-  .hero { padding: 4rem 0 3rem; }
+  .hero { padding-bottom: 3rem; }
   .scroll-cue { display: flex; }
   .ledger-row { grid-template-columns: 1fr; gap: 0.2rem; }
   .ledger-metric { text-align: left; }
-  .ascii-bg { font-size: 9px; opacity: 0.05; }
+  .ascii-bg { font-size: 9px; }
+  .section-heading p, .building-desc, .interest-desc { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot-blink, [data-theme="dark"] .star { animation: none; opacity: 0.6; }
+  .dot-blink, .star { animation: none; opacity: 0.6; }
   .ascii-bg { display: none; }
   *, *::before, *::after { transition: none !important; }
 }

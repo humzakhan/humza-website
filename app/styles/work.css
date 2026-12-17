@@ -1,0 +1,282 @@
+/* ── Project pages (/works/<slug>) ── */
+
+.work-page main { display: block; }
+
+.work-back { display: inline-block; margin-top: var(--page-top); font-size: 14px; color: var(--ink-muted); text-decoration: none; }
+.work-back:hover { color: var(--ink); }
+
+.work-header { padding: 1.1rem 0 2rem; }
+.work-header h1 {
+  max-width: 17em;
+  font-size: clamp(32px, 5.4vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Project pages with their own story: the title, with a small drawing beside it. */
+.work-top { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 3rem; align-items: center; margin-top: 1.5rem; }
+.work-top .work-hero { order: 1; }
+.work-top .work-header { padding: 0; }
+.work-top h1 { font-size: clamp(28px, 3.8vw, 38px); line-height: 1.12; letter-spacing: -0.03em; }
+
+/* Role, and where it sits in my career */
+.tenure { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 1.4rem; }
+.tenure p { font-size: 14.5px; line-height: 1.5; color: var(--ink-muted); }
+.tenure p b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.tenure-bar { height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--whisper) 26%, var(--bg)); }
+.tenure-bar i { display: block; width: var(--length); height: 100%; margin-left: var(--start); border-radius: 9px; background: var(--accent); }
+.tenure-years { position: relative; display: flex; justify-content: space-between; margin-top: 0.45rem; font-size: 13px; color: var(--ink-faint); }
+.tenure-years b { position: absolute; left: var(--start); font-weight: 500; color: var(--ink); }
+
+.tenure-years .ongoing { right: 0; left: auto; }
+
+.work-link { display: inline-block; margin-top: 0.9rem; font-size: 14.5px; font-weight: 500; color: var(--accent); text-decoration: none; }
+.work-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.work-hero { order: 1; }
+.work-top .work-header { padding: 0; }
+.work-top h1 { font-size: clamp(28px, 3.8vw, 38px); line-height: 1.12; letter-spacing: -0.03em; }
+
+/* Role, and where it sits in my career */
+.tenure { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 1.4rem; }
+.tenure p { font-size: 14.5px; line-height: 1.5; color: var(--ink-muted); }
+.tenure p b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.tenure-bar { height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--whisper) 26%, var(--bg)); }
+.tenure-bar i { display: block; width: var(--length); height: 100%; margin-left: var(--start); border-radius: 9px; background: var(--accent); }
+.tenure-years { position: relative; display: flex; justify-content: space-between; margin-top: 0.45rem; font-size: 13px; color: var(--ink-faint); }
+.tenure-years b { position: absolute; left: var(--start); font-weight: 500; color: var(--ink); }
+
+/* clip, not hidden: it lets a tall drawing stretch the frame on phones. */
+.work-hero { overflow: clip; border-radius: 14px; background: var(--accent); }
+
+/* The resting wedge is 12 minutes; the animation starts it at 30. */
+.clock { display: block; width: 100%; }
+.clock path { fill: none; }
+.clock .clock-before { fill: color-mix(in srgb, var(--bg) 20%, var(--accent)); }
+.clock-after { stroke: var(--bg); stroke-dasharray: 12 60; animation: clock-close 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.5s both; }
+.clock-tick { stroke: var(--bg); stroke-width: 4; }
+.clock-tick--saved { opacity: 0.45; }
+.clock text { font-size: 104px; font-weight: 600; letter-spacing: -0.05em; fill: var(--ink); }
+.clock .clock-was { fill: color-mix(in srgb, var(--bg) 82%, var(--accent)); }
+
+@keyframes clock-close { from { stroke-dasharray: 30 60; } }
+
+/* A table running off the bottom edge, with one column moving to second place. */
+/* The grid keeps the figure as tall as the frame, so it counts as fully in view and plays. */
+.work-hero--table { display: grid; grid-template-rows: minmax(0, 1fr); container-type: inline-size; aspect-ratio: 2.4; padding: 20px 20px 0; }
+.work-hero--table .columns { --shift: calc(100% + var(--column-gap)); --column-gap: clamp(5px, 1.2cqi, 12px); --rest: color-mix(in srgb, var(--bg) 20%, var(--accent)); --moved: var(--bg); --moved-ink: var(--ink); gap: var(--column-gap); }
+.work-hero--table .columns > div { padding: clamp(9px, 1.9cqi, 20px) clamp(3px, 1.7cqi, 18px) 30px; border-radius: clamp(8px, 1.2cqi, 12px); color: var(--bg); }
+.work-hero--table .columns > :nth-child(2) { position: relative; z-index: 1; color: var(--ink); animation: column-drag 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.6s both; }
+.work-hero--table .columns > :is(:nth-child(3), :nth-child(4)) { animation: column-make-room 1s cubic-bezier(0.5, 0, 0.2, 1) 0.95s both; }
+.work-hero--table .columns b { font-size: clamp(10px, 2cqi, 20px); font-weight: 600; letter-spacing: -0.015em; }
+.work-hero--table .columns i { height: clamp(6px, 1.1cqi, 11px); margin-top: clamp(13px, 2.5cqi, 25px); }
+
+@keyframes column-drag {
+  from { transform: translateX(calc(2 * var(--shift))); }
+  25% { transform: translateX(calc(2 * var(--shift))) translateY(-10px) rotate(1.5deg); }
+  80% { transform: translateY(-10px) rotate(1.5deg); }
+}
+@keyframes column-make-room { from { transform: translateX(calc(-1 * var(--shift))); } }
+
+/* The other heroes share one frame: the accent, with a small drawing in the middle. */
+.work-hero:is(.work-hero--card, .work-hero--plan) { display: grid; align-items: center; container-type: inline-size; aspect-ratio: 2.1; padding: 1.1rem 9%; color: var(--bg); }
+.work-hero small { font-size: 13px; color: var(--ink-muted); }
+
+.funnel { display: block; width: 100%; }
+.funnel path { fill: none; stroke: color-mix(in srgb, var(--bg) 60%, var(--accent)); stroke-width: 4; stroke-dasharray: 1; animation: draw 1.3s ease-in-out var(--delay) both; }
+.funnel rect { fill: var(--bg); }
+.funnel text { font-size: 92px; font-weight: 600; letter-spacing: -0.04em; text-anchor: middle; fill: var(--ink); }
+
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+.source-card, .balance { padding: 1.1rem 1.25rem; border-radius: 12px; background: var(--bg); color: var(--ink); }
+.source-card p { font-size: clamp(17px, 6cqi, 22px); font-weight: 500; letter-spacing: -0.025em; }
+.source-card mark { border-bottom: 2px solid var(--accent); background: none; font-weight: 600; color: var(--ink); }
+.source-card small { display: block; margin-top: 0.5rem; font-family: 'Geist Mono', monospace; font-size: 12.5px; animation: rise 0.5s ease 0.7s both; }
+
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.balance { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+.balance i { display: block; width: 100%; height: 6px; margin-top: 7px; border-radius: 9px; background: color-mix(in srgb, var(--whisper) 34%, var(--bg)); }
+.balance i:nth-child(3) { width: 72%; }
+.balance p + p i:nth-child(4) { width: 55%; }
+.balance b { display: block; margin-top: 0.6rem; padding-top: 0.35rem; border-top: 1.5px solid var(--ink); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+
+
+.plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.plan span { padding: 0.5rem 0.25rem; border: 1.5px dashed var(--bg); border-radius: 8px; text-align: center; font-size: 13px; font-weight: 500; }
+.plan span:first-child, .plan span:last-child { grid-column: 1 / -1; }
+
+.work-facts { margin: 2.5rem 0 0; }
+.work-tagline { margin-top: 0.7rem; font-size: 19px; letter-spacing: -0.01em; line-height: 1.4; color: var(--accent); }
+.work-page .stats { gap: 1.5rem; margin-top: 2.5rem; }
+.work-page .stats p { max-width: none; padding-top: 1rem; font-size: 15.5px; }
+.work-page .stats b { margin-bottom: 0.4rem; font-size: clamp(34px, 5vw, 48px); }
+.work-facts > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: baseline; padding: 0.95rem 0; border-top: 1px solid var(--hairline); }
+.work-facts dt { font-size: 15.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.work-facts dd { max-width: 38em; font-size: 16.5px; letter-spacing: -0.005em; line-height: 1.55; color: var(--ink-muted); text-wrap: pretty; }
+.work-facts b { font-weight: 600; color: var(--ink); }
+/* The result for the people who used it: a little larger than the rest. */
+.work-fact--outcome b { display: block; margin-bottom: 0.2rem; font-size: 20px; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance; color: var(--accent); }
+
+.work-section { margin-top: 4rem; }
+.work-section h2 { font-size: clamp(21px, 2.4vw, 25px); font-weight: 600; letter-spacing: -0.028em; line-height: 1.14; color: var(--ink); text-wrap: balance; }
+.work-section h3 { font-size: 17.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); text-wrap: balance; }
+.work-section p { margin-top: 0.6rem; font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); }
+
+.work-step { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: center; padding: 1.5rem 0; }
+.work-step + .work-step { border-top: 1px solid var(--hairline); }
+
+/* Step drawings: blue is what the step is about, grey is the rest. */
+.work-drawing { --rest: color-mix(in srgb, var(--whisper) 34%, var(--bg-hover)); display: grid; align-content: center; min-height: 190px; padding: 1.5rem; border-radius: 14px; background: var(--bg-hover); font-size: 14.5px; color: var(--ink-muted); }
+.work-drawing small { font-size: 13px; color: var(--ink-faint); }
+/* Drawings size themselves to their card, not the screen. */
+.work-drawing { container-type: inline-size; }
+.work-drawing .on { background: var(--accent); color: var(--bg); }
+
+.path { --gap: clamp(10px, 8cqi, 26px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--gap); align-items: center; font-size: clamp(12px, 5.2cqi, 14.5px); }
+.path span { position: relative; padding: 1rem 0.2rem; border-radius: 10px; background: var(--rest); text-align: center; line-height: 1.3; color: var(--ink); }
+.path .on { padding: 2rem 0.2rem; font-size: clamp(14.5px, 7cqi, 21px); font-weight: 600; letter-spacing: -0.02em; }
+.path small { display: block; font-size: clamp(11.5px, 4.6cqi, 13px); font-weight: 400; letter-spacing: 0; color: inherit; }
+.path span + span::before { content: ""; position: absolute; top: 50%; right: 100%; width: var(--gap); border-top: 2px solid var(--dot); }
+
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.parts-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-bottom: 0.6rem; }
+.parts-grid--split { column-gap: 7px; }
+.parts-grid i { height: 28px; border-radius: 3px; background: var(--rest); }
+
+.lookup { display: grid; gap: 1.1rem; }
+.lookup div { display: flex; align-items: center; }
+.lookup span { flex: none; width: 6.4rem; }
+.lookup i { flex: 0 1 var(--size); border-top: 2px solid var(--dot); }
+.lookup b { flex: none; padding: 0.7rem 1.1rem; border-radius: 9px; background: var(--rest); font-weight: 600; color: var(--ink); }
+
+.jobs-row { position: relative; height: 24px; }
+.jobs-row i { position: absolute; left: var(--start); width: calc(var(--size) - 3px); height: 100%; background: var(--rest); }
+.jobs-stack { display: grid; gap: 4px; margin-top: 1.4rem; }
+.jobs-stack i { width: var(--size); height: 16px; background: var(--accent); }
+.jobs i { border-radius: 4px; }
+.jobs small { display: block; margin-top: 0.5rem; }
+
+.split-up { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.split-up > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.split-up > div:first-child { grid-template-columns: 1fr; }
+.split-up span { display: grid; place-items: center; min-height: 54px; padding: 0.5rem; border-radius: 8px; background: var(--rest); text-align: center; font-weight: 500; color: var(--ink); }
+.split-up > div:first-child span { min-height: 114px; }
+.split-up .on { color: var(--bg); }
+.split-up small { grid-column: 1 / -1; margin-top: 0.2rem; }
+
+.pages { display: grid; grid-template-columns: 1fr auto; gap: 6px 1.25rem; }
+.pages i { grid-column: 1; height: 12px; border-radius: 4px; background: var(--rest); }
+.pages i:nth-child(3) { margin-bottom: 8px; }
+.pages small { grid-column: 2; grid-row: 2; align-self: center; line-height: 1; }
+.pages small:last-child { grid-row: 6; }
+
+.reorder { display: grid; gap: 1rem; }
+.reorder div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.reorder span { padding: 1rem 0.25rem; border-radius: 8px; background: var(--rest); text-align: center; font-weight: 500; color: var(--ink); }
+.reorder .on { color: var(--bg); }
+
+.teams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.teams > div > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 0.6rem; }
+.teams i { aspect-ratio: 1.15; border-radius: 4px; background: var(--rest); }
+
+.rows > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.55rem 0; }
+.rows > div + div { border-top: 1px solid var(--hairline); }
+.rows span { color: var(--ink); }
+.rows b { padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 13.5px; font-weight: 500; text-align: right; }
+.rows .off span { text-decoration: line-through; color: var(--ink-faint); }
+
+.bars { display: grid; gap: 1rem; }
+.bars i { display: block; width: var(--size); height: 22px; margin-top: 0.35rem; border-radius: 5px; background: var(--rest); }
+
+.chain { --gap: clamp(6px, 4cqi, 16px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); font-size: clamp(11px, 4.6cqi, 13.5px); }
+.chain span { position: relative; padding: 1.1rem 0.2rem; border-radius: 9px; background: var(--rest); text-align: center; color: var(--ink); }
+.chain .on { color: var(--bg); font-weight: 600; }
+.chain span + span::before { content: ""; position: absolute; top: 50%; right: 100%; width: var(--gap); border-top: 2px solid var(--dot); }
+.chain .broken { border: 1.5px dashed var(--dot); background: none; color: var(--ink-faint); }
+.chain .broken::before { border-top-style: dotted; }
+
+.fan { display: grid; gap: 22px; }
+.fan > span, .fan div span { padding: 0.8rem 0.25rem; border-radius: 9px; text-align: center; }
+.fan > span { font-weight: 600; }
+.fan div { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-size: 13.5px; }
+.fan div span { position: relative; background: var(--rest); color: var(--ink); }
+.fan div span::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 22px; border-left: 2px solid var(--dot); }
+
+
+.grow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; }
+.grow div { display: grid; gap: 4px; }
+.grow i { height: 20px; border-radius: 4px; background: var(--rest); }
+
+.work-section .work-credit { max-width: 44rem; margin-top: 1.1rem; font-size: 17.5px; letter-spacing: -0.01em; line-height: 1.75; color: var(--ink-muted); }
+.work-credit mark { padding: 0.1em 0.3em; border-radius: 5px; background: var(--accent); color: var(--bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Sorbet: a freelancer's page, made of blocks */
+.profile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 14.5px; }
+.profile > div { display: grid; align-content: center; min-height: 58px; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--bg); color: var(--ink); line-height: 1.3; }
+.profile b { font-weight: 600; letter-spacing: -0.015em; }
+.profile small { display: block; font-size: 12px; }
+.profile .profile-me { grid-column: span 2; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: center; }
+.profile-me i { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); }
+.work-drawing .profile-pay { background: var(--accent); color: var(--bg); }
+.work-drawing .profile-pay small { color: inherit; }
+.profile .profile-next { border: 1.5px dashed var(--accent); background: none; text-align: center; }
+.work-hero--card:has(.profile) { aspect-ratio: auto; padding: 1.25rem; }
+
+.headroom > div { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-bottom: 0.9rem; }
+.headroom i { aspect-ratio: 1; border-radius: 50%; background: var(--rest); }
+
+/* Syndic: a real screen, running off the foot of its frame. The radius matches the phone's. */
+.screen { display: block; width: min(250px, 78%); height: auto; margin: 0 auto; border-radius: 13% / 6.4%; }
+.work-hero--screen { height: 290px; padding-top: 24px; }
+.work-drawing:has(.screen) { align-content: start; height: 330px; padding-bottom: 0; overflow: clip; }
+
+/* Provenant: the argument, then the two sides of it */
+.work-section .work-thesis { max-width: 34em; margin-top: 1.1rem; font-size: clamp(19px, 2.4vw, 23px); letter-spacing: -0.015em; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
+.work-thesis b { font-weight: 600; color: var(--ink); }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.versus > div { padding: 1.5rem 1.6rem; border: 1px solid var(--outline); border-radius: 14px; background: var(--bg); }
+.versus > div + div { border-color: var(--accent); }
+.versus ul { margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.versus li { padding: 0.65rem 0; border-top: 1px solid var(--hairline); font-size: 16.5px; line-height: 1.45; color: var(--ink-muted); }
+.versus > div + div li { color: var(--ink); }
+.work-facts--in { margin-top: 1.25rem; }
+
+.work-also h3 a { color: inherit; text-decoration: none; }
+.work-also h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.work-also { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.25rem; margin-top: 1.5rem; }
+
+.work-stack { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline); font-size: 14.5px; color: var(--ink-muted); }
+
+.work-next { display: block; margin: 2.5rem 0; padding: 1.35rem 1.5rem; border: 1px solid var(--outline); border-radius: 14px; background: var(--bg); font-size: clamp(17px, 2vw, 20px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); text-decoration: none; }
+.work-next span { display: block; margin-bottom: 0.25rem; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-faint); }
+.work-next:hover { border-color: var(--accent); }
+
+@media (max-width: 1000px) {
+  .work-top { grid-template-columns: minmax(0, 1fr) 320px; gap: 2rem; }
+  .tenure { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+@media (max-width: 760px) {
+  .work-back { margin-top: 1.5rem; }
+  .clock text { font-size: 124px; }
+  .work-page .stats { gap: 0.9rem; margin-top: 2rem; }
+  .work-page .stats b { font-size: 30px; }
+  .work-top { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; margin-top: 1.25rem; }
+  .work-top .work-hero { order: 0; }
+  .work-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding: 1.1rem 0; }
+  .work-section { margin-top: 3.75rem; }
+  .work-step { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.75rem 0; }
+  .work-drawing { min-height: 0; padding: 1.5rem 1.25rem; }
+  .work-also { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .versus { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock-after, .work-hero--table .columns > div:nth-child(n), .funnel path, .source-card small { animation: none; }
+}

@@ -18,14 +18,27 @@ export const canonicalLink = (path: string) => ({
 
 type OgImage = { url: string; alt: string; width: number; height: number };
 
+/** Per-page card from public/og (built by `pnpm og`). `file` is the PNG path without extension. */
+export const ogImage = (file: string, alt: string): OgImage => ({
+  url: absoluteUrl(`/og/${file}.png`),
+  alt,
+  width: 1200,
+  height: 630,
+});
+
 export function pageMeta(opts: {
   path: string;
   title: string;
   description: string;
+  /** og:title and twitter:title, when the social card should read differently from the <title>. */
+  socialTitle?: string;
+  /** Meta keywords: 4 to 7 phrases the page really covers. */
+  keywords?: string[];
   image?: OgImage;
   type?: "website" | "article" | "profile";
 }): MetaDescriptor[] {
   const { path, title, description, type = "website" } = opts;
+  const socialTitle = opts.socialTitle ?? title;
   const image = opts.image ?? {
     url: DEFAULT_OG_IMAGE,
     alt: DEFAULT_OG_IMAGE_ALT,
@@ -39,9 +52,10 @@ export function pageMeta(opts: {
     { name: "description", content: description },
     canonicalLink(path),
     { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+    ...(opts.keywords?.length ? [{ name: "keywords", content: opts.keywords.join(", ") }] : []),
     { property: "og:type", content: type },
     { property: "og:url", content: url },
-    { property: "og:title", content: title },
+    { property: "og:title", content: socialTitle },
     { property: "og:description", content: description },
     { property: "og:site_name", content: AUTHOR.name },
     { property: "og:locale", content: "en_CA" },
@@ -52,7 +66,7 @@ export function pageMeta(opts: {
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:site", content: TWITTER_HANDLE },
     { name: "twitter:creator", content: TWITTER_HANDLE },
-    { name: "twitter:title", content: title },
+    { name: "twitter:title", content: socialTitle },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image.url },
     { name: "twitter:image:alt", content: image.alt },
