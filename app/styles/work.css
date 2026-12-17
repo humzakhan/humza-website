@@ -235,9 +235,6 @@
 .fan div span { position: relative; background: var(--rest); color: var(--ink); }
 .fan div span::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 22px; border-left: 2px solid var(--dot); }
 
-.blocks > div:first-child { gap: 6px; }
-.split-up.blocks > div:first-child span { min-height: 34px; }
-.split-up.blocks > div:last-child { grid-template-columns: 1fr; }
 
 .grow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; }
 .grow div { display: grid; gap: 4px; }
@@ -245,6 +242,21 @@
 
 .work-section .work-credit { max-width: 44rem; margin-top: 1.1rem; font-size: 17.5px; letter-spacing: -0.01em; line-height: 1.75; color: var(--ink-muted); }
 .work-credit mark { padding: 0.1em 0.3em; border-radius: 5px; background: var(--accent); color: var(--bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Sorbet: a freelancer's page, made of blocks */
+.profile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 14.5px; }
+.profile > div { display: grid; align-content: center; min-height: 58px; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--bg); color: var(--ink); line-height: 1.3; }
+.profile b { font-weight: 600; letter-spacing: -0.015em; }
+.profile small { display: block; font-size: 12px; }
+.profile .profile-me { grid-column: span 2; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: center; }
+.profile-me i { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); }
+.work-drawing .profile-pay { background: var(--accent); color: var(--bg); }
+.work-drawing .profile-pay small { color: inherit; }
+.profile .profile-next { border: 1.5px dashed var(--accent); background: none; text-align: center; }
+.work-hero--card:has(.profile) { aspect-ratio: auto; padding: 1.25rem; }
+
+.headroom > div { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-bottom: 0.9rem; }
+.headroom i { aspect-ratio: 1; border-radius: 50%; background: var(--rest); }
 
 /* Provenant: the argument, then the two sides of it */
 .work-section .work-thesis { max-width: 34em; margin-top: 1.1rem; font-size: clamp(19px, 2.4vw, 23px); letter-spacing: -0.015em; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
