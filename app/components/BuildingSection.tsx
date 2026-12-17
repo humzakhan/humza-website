@@ -54,6 +54,46 @@ function VerstackBoard() {
   );
 }
 
+// Illustrative figures. They balance: 420 + 980 = 310 + 1,090.
+const STATEMENT = [
+  { line: "Trade receivables", amount: "420", label: "Current assets" },
+  { line: "Plant & equipment", amount: "980", label: "Fixed assets" },
+  { line: "Accounts payable", amount: "310", label: "Current liabilities" },
+  { line: "Retained earnings", amount: "1,090", label: "Equity" },
+];
+
+function StatementReader() {
+  return (
+    <div className="vs-window fs-window">
+      <div className="vs-main">
+        <div className="vs-board">
+          <div className="fs-head">
+            <span className="vs-title">Statement</span>
+            <span className="fs-offline">offline</span>
+          </div>
+          <div className="fs-rows">
+            <span className="fs-highlight" />
+            {STATEMENT.map((row) => (
+              <div className="fs-row" key={row.line}>
+                <span className="fs-line">{row.line}</span>
+                <span className="fs-amount">{row.amount}</span>
+                <span className="fs-label">{row.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="vs-order">
+          <span className="fs-summary-title">Balance sheet</span>
+          <div className="fs-total"><span>Assets</span>1,400</div>
+          <div className="fs-total"><span>Liabilities</span>310</div>
+          <div className="fs-total"><span>Equity</span>1,090</div>
+          <div className="fs-total fs-total--check"><span>Balanced</span>✓</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function BuildingSection() {
   return (
     <section className="section" id="building" aria-labelledby="building-heading">
@@ -85,18 +125,8 @@ export function BuildingSection() {
         </a>
 
         <article className="building-tile">
-          <div className="building-stage">
-            <div className="building-document" aria-hidden="true">
-              <span className="building-highlight" />
-              {Array.from({ length: 10 }, (_, index) => (
-                <span className="building-document-line" key={index} />
-              ))}
-            </div>
-            <span className="building-extraction-arrow" aria-hidden="true">→</span>
-            <div className="building-table" aria-hidden="true">
-              {Array.from({ length: 10 }, (_, index) => <span key={index} />)}
-            </div>
-            <span className="building-offline">offline · no API calls</span>
+          <div className="building-stage" aria-hidden="true">
+            <StatementReader />
           </div>
           <div className="building-tile-heading">
             <h3>Small specialist models</h3>
