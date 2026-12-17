@@ -566,77 +566,164 @@ a.building-tile:focus-visible {
   color: var(--ink);
 }
 
-.building-room {
+/* Verstack tile: one 8.4s loop. The pointer opens a job, its work order
+   slides over the board, then everything resets. */
+.vs-window {
   position: absolute;
-  inset: 14px 22px;
-  border: 1.5px solid var(--ink-faint);
-  border-radius: 3px;
+  inset: 12px 12px -1px;
+  display: flex;
+  border: 1px solid var(--hairline);
+  border-radius: 8px 8px 0 0;
+  background: var(--bg);
+  font-size: 10px;
+  line-height: 1.35;
+  overflow: hidden;
 }
 
-.building-room::after {
-  content: "";
-  position: absolute;
-  left: 40%;
-  top: 0;
-  bottom: 45%;
-  border-left: 1.5px solid var(--ink-faint);
+.vs-rail {
+  flex: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding-top: 12px;
+  border-right: 1px solid var(--hairline);
+  background: #111214;
 }
 
-.building-scan {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 65%;
-  width: 2px;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-  animation: building-scan 3.2s ease-in-out -1s infinite;
+.vs-rail span {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
 }
 
-@keyframes building-scan {
-  0%, 100% { left: 0; }
-  50% { left: calc(100% - 2px); }
+.vs-rail span:nth-child(4) { background: rgba(255, 255, 255, 0.95); }
+
+.vs-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
-.building-pin {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 50% 50% 50% 0;
-  background: var(--ink-soft);
-  transform: rotate(-45deg);
-  animation: building-pin 3.2s infinite;
+.vs-board {
+  padding: 8px 0 0 10px;
+  opacity: 0.4;
+  animation: vs-board 8.4s ease-in-out infinite;
 }
 
-.building-pin:nth-child(2) { left: 30%; top: 30%; animation-delay: -2.4s; }
-.building-pin:nth-child(3) { left: 68%; top: 58%; animation-delay: -1.7s; }
-.building-pin:nth-child(4) { left: 52%; top: 24%; animation-delay: -1s; }
-
-@keyframes building-pin {
-  0%, 10%, 100% { transform: rotate(-45deg) scale(0); }
-  18%, 85% { transform: rotate(-45deg) scale(1); }
+.vs-title {
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.building-finding {
-  position: absolute;
-  inset-inline: 8px;
-  bottom: 10px;
-  width: fit-content;
-  margin-inline: auto;
-  padding: 3px 8px;
+.vs-lanes {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.vs-lane {
+  flex: 0 0 158px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vs-lane-name { color: var(--ink-muted); }
+
+.vs-job {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 8px;
   border: 1px solid var(--hairline);
   border-radius: 6px;
-  background: var(--bg);
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  text-align: center;
-  animation: building-finding 3.2s -1s infinite;
 }
 
-@keyframes building-finding {
-  0% { opacity: 0; transform: translateY(4px); }
-  10%, 80% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; }
+.vs-lane:first-child .vs-job:last-child {
+  border-color: var(--accent);
+  background: var(--row-highlight);
+  animation: vs-job 8.4s ease-in-out infinite;
+}
+
+.vs-job-title {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vs-job-title::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 1px;
+  background: var(--urgency);
+}
+
+.vs-urgency--high { --urgency: #e5484d; }
+.vs-urgency--medium { --urgency: #e5a50a; }
+
+.vs-job-place { color: var(--ink-muted); }
+
+.vs-order {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 164px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  border-left: 1px solid var(--hairline);
+  background: var(--bg);
+  animation: vs-order 8.4s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+}
+
+.vs-order-row {
+  display: flex;
+  white-space: nowrap;
+}
+
+.vs-order-row span {
+  flex: 0 0 46px;
+  color: var(--ink-muted);
+}
+
+.vs-pointer {
+  position: absolute;
+  left: 112px;
+  top: 112px;
+  width: 15px;
+  height: 15px;
+  fill: var(--ink);
+  stroke: var(--bg);
+  animation: vs-pointer 8.4s ease-in-out infinite;
+}
+
+@keyframes vs-board {
+  0%, 50%, 88%, 100% { opacity: 1; }
+  57%, 82% { opacity: 0.4; }
+}
+
+@keyframes vs-job {
+  0%, 36%, 92%, 100% { border-color: var(--hairline); background: transparent; }
+  41%, 87% { border-color: var(--accent); background: var(--row-highlight); }
+}
+
+@keyframes vs-order {
+  0%, 50% { transform: translateX(105%); }
+  57%, 82% { transform: translateX(0); }
+  88%, 100% { transform: translateX(105%); }
+}
+
+@keyframes vs-pointer {
+  0%, 12% { transform: translate(84px, -62px); }
+  36%, 44% { transform: none; }
+  47% { transform: scale(0.8); }
+  50%, 88% { transform: none; }
+  100% { transform: translate(84px, -62px); }
 }
 
 .building-document {
@@ -720,11 +807,12 @@ a.building-tile:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .building-scan,
-  .building-pin,
-  .building-finding,
+  .vs-board,
+  .vs-job,
+  .vs-order,
   .building-highlight,
-  .building-table span { animation: none; }
+  .building-table span { animation: none !important; }
+  .vs-pointer { display: none; }
 }
 
 /* ── Interests ───────────────────────────────── */

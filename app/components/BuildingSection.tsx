@@ -1,3 +1,59 @@
+// Miniature of the maintenance board demo on verstack.ai/demo.
+const LANES = [
+  {
+    name: "Needs decision",
+    jobs: [
+      { title: "Replace door closer", place: "Lobby · General", urgency: "medium" },
+      { title: "Kitchen faucet leaking", place: "109 · Plumbing", urgency: "high" },
+    ],
+  },
+  {
+    name: "Approved",
+    jobs: [
+      { title: "Water heater leaking", place: "214 · Plumbing", urgency: "high" },
+      { title: "Clean kitchen", place: "318 · General", urgency: "medium" },
+    ],
+  },
+];
+
+function VerstackBoard() {
+  return (
+    <div className="vs-window">
+      <div className="vs-rail">
+        {Array.from({ length: 5 }, (_, index) => <span key={index} />)}
+      </div>
+      <div className="vs-main">
+        <div className="vs-board">
+          <span className="vs-title">Maintenance</span>
+          <div className="vs-lanes">
+            {LANES.map((lane) => (
+              <div className="vs-lane" key={lane.name}>
+                <span className="vs-lane-name">{lane.name}</span>
+                {lane.jobs.map((job) => (
+                  <div className="vs-job" key={job.title}>
+                    <span className={`vs-job-title vs-urgency--${job.urgency}`}>{job.title}</span>
+                    <span className="vs-job-place">{job.place}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="vs-order">
+          <span className="vs-job-title vs-urgency--high">Kitchen faucet leaking</span>
+          <div className="vs-order-row"><span>Stage</span>Needs decision</div>
+          <div className="vs-order-row"><span>Unit</span>109 · Kitchen</div>
+          <div className="vs-order-row"><span>Trade</span>Plumbing</div>
+          <div className="vs-order-row"><span>Source</span>Inspection</div>
+        </div>
+        <svg className="vs-pointer" viewBox="0 0 16 16">
+          <path d="M2 1.5 14 7.2 8.6 8.8 6.4 14Z" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 export function BuildingSection() {
   return (
     <section className="section" id="building" aria-labelledby="building-heading">
@@ -14,14 +70,8 @@ export function BuildingSection() {
           rel="noreferrer"
           aria-labelledby="verstack-heading"
         >
-          <div className="building-stage">
-            <div className="building-room" aria-hidden="true">
-              <span className="building-scan" />
-              <span className="building-pin" />
-              <span className="building-pin" />
-              <span className="building-pin" />
-            </div>
-            <span className="building-finding">◆ Leak under sink · Kitchen · 0:42</span>
+          <div className="building-stage" aria-hidden="true">
+            <VerstackBoard />
           </div>
           <div className="building-tile-heading">
             <h3 id="verstack-heading">Verstack <span aria-hidden="true">↗</span></h3>
