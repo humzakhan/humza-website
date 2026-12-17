@@ -6,8 +6,6 @@
 .work-back:hover { color: var(--ink); }
 
 .work-header { padding: 1.1rem 0 2rem; }
-.work-hero + .work-header { display: flex; flex-direction: column; padding: 2rem 0 0; }
-.work-hero + .work-header .work-meta { order: -1; margin: 0 0 0.5rem; }
 .work-header h1 {
   max-width: 17em;
   font-size: clamp(32px, 5.4vw, 54px);
@@ -18,6 +16,16 @@
   text-wrap: balance;
 }
 .work-header .work-meta { margin-top: 0.9rem; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
+.work-hero + .work-header { padding: 2rem 0 0; }
+
+/* Role, and where it sits in my career */
+.tenure { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.75rem; align-items: center; margin-top: 1.5rem; }
+.tenure p { font-size: 16px; line-height: 1.5; color: var(--ink-muted); }
+.tenure p b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.tenure-bar { height: 10px; border-radius: 9px; background: color-mix(in srgb, var(--whisper) 26%, var(--bg)); }
+.tenure-bar i { display: block; width: var(--length); height: 100%; margin-left: var(--start); border-radius: 9px; background: var(--accent); }
+.tenure-years { position: relative; display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 14px; color: var(--ink-faint); }
+.tenure-years b { position: absolute; left: var(--start); font-weight: 500; color: var(--ink); }
 
 /* The original write-ups sit inside their own frame. */
 .work-page .case-inner { border-top: 1px solid var(--hairline); padding: 2.25rem 0 1rem; }
@@ -36,9 +44,28 @@
 
 @keyframes clock-close { from { stroke-dasharray: 30 60; } }
 
-.work-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; margin: 2rem 0 0; }
-.work-facts dt { margin-bottom: 0.45rem; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
-.work-facts dd { font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+.work-facts { margin: 2.25rem 0 0; }
+.work-facts > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: baseline; padding: 1.25rem 0; border-top: 1px solid var(--hairline); }
+.work-facts dt { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.work-facts dd { max-width: 34em; font-size: 21px; letter-spacing: -0.015em; line-height: 1.42; color: var(--ink-muted); text-wrap: pretty; }
+.work-facts b { font-weight: 600; color: var(--ink); }
+
+/* The result for the people who used it: the one solid block under the hero. */
+.work-outcome { --tint: color-mix(in srgb, var(--bg) 24%, var(--accent)); margin-top: 0.75rem; padding: 2.25rem; border-radius: 14px; background: var(--accent); color: var(--bg); }
+.work-outcome h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.outcome-lead { display: flex; align-items: center; gap: 2rem; margin-top: 0.9rem; }
+.outcome-lead strong { font-size: clamp(72px, 12vw, 128px); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; }
+.outcome-lead span { max-width: 17em; font-size: clamp(20px, 2.8vw, 29px); font-weight: 600; letter-spacing: -0.024em; line-height: 1.22; text-wrap: balance; }
+.work-outcome > p:last-child { max-width: 40em; margin-top: 1.5rem; font-size: 17px; line-height: 1.55; }
+
+/* Drawn to scale: 12 of 30 minutes, then the 18 saved. */
+.outcome-bar { display: grid; grid-template-columns: 12fr 18fr; gap: 0.6rem 0; margin-top: 2.25rem; font-size: 14.5px; line-height: 1.4; }
+.outcome-bar > span { padding: 0.7rem 0.9rem; border-radius: 0 9px 9px 0; background: var(--tint); font-weight: 500; white-space: nowrap; }
+.outcome-bar > :first-child { border-radius: 9px 0 0 9px; background: var(--bg); color: var(--ink); }
+.outcome-bar > div { display: flex; justify-content: space-between; }
+.outcome-bar b { font-weight: 600; }
+.outcome-bar b:nth-child(2) { text-align: right; }
+.outcome-bar small { display: block; font-size: 13.5px; font-weight: 400; }
 
 .work-section { margin-top: 5rem; }
 .work-section h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -0.028em; line-height: 1.14; color: var(--ink); text-wrap: balance; }
@@ -92,7 +119,15 @@
   .work-back { margin-top: 1.5rem; }
   .clock text { font-size: 124px; }
   .work-header .work-meta { font-size: 15.5px; }
-  .work-facts { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .tenure { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .work-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding: 1.1rem 0; }
+  .work-facts dd { font-size: 18.5px; }
+  .work-outcome { padding: 1.4rem 1.25rem; }
+  .outcome-lead { display: block; }
+  .outcome-lead span { display: block; margin-top: 0.7rem; }
+  .outcome-bar { margin-top: 1.6rem; font-size: 12px; }
+  .outcome-bar > span { padding: 0.6rem; }
+  .outcome-bar small { display: none; }
   .work-section { margin-top: 3.75rem; }
   .work-step { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.75rem 0; }
   .work-drawing { min-height: 0; padding: 1.5rem 1.25rem; }

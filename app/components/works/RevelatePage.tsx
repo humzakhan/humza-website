@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Animated, vars } from "./Figures";
+import { Tenure } from "./Tenure";
 
 // A half dial where the full sweep is 30 minutes. It starts full and closes to 12.
 const DIAL = { x: 600, y: 468, radius: 400 };
@@ -137,23 +138,37 @@ export function RevelatePage() {
 
       <header className="work-header">
         <h1>Trade analytics in 12 minutes, not 30</h1>
-        <p className="work-meta">Revelate · Full stack engineer · 2019–2022</p>
+        <Tenure role="Full stack engineer" org="Revelate" from={[2019, 3]} to={[2022, 7]} />
       </header>
 
       <dl className="work-facts">
         <div>
           <dt>The problem</dt>
-          <dd>Analytics on the day’s trades took 30 minutes to arrive. By then it was too late to act on them.</dd>
+          <dd>Clients waited <b>30 minutes</b> to see how their trades had gone. By then it was often <b>too late to act</b>.</dd>
         </div>
         <div>
           <dt>What I helped with</dt>
-          <dd>Finding where the time went, then cutting it from the queries, the storage and the pipeline.</dd>
+          <dd>Finding where the time went, then cutting it from <b>the queries, the storage and the pipeline</b>.</dd>
         </div>
         <div>
           <dt>What changed</dt>
-          <dd>About 18 minutes saved, across 200&#8288;–&#8288;400 million messages a day. People could act on the numbers much sooner.</dd>
+          <dd>The wait dropped to <b>12 minutes</b>, across <b>200&#8288;–&#8288;400 million messages</b> a day.</dd>
         </div>
       </dl>
+
+      <section className="work-outcome">
+        <h2>What it meant for clients</h2>
+        <p className="outcome-lead">
+          <strong>275+</strong> <span>metrics on how their trades were executed, 12 minutes after they happened</span>
+        </p>
+        <div className="outcome-bar" aria-hidden="true">
+          <span>12 min wait</span>
+          <span>18 more minutes to act</span>
+          <div><b>Trade happens</b></div>
+          <div><b>After<small>metrics ready</small></b><b>Before<small>metrics ready</small></b></div>
+        </div>
+        <p>Clients used these numbers to make live trading decisions. Getting them sooner helped them make better ones.</p>
+      </section>
 
       <section className="work-section">
         <h2>How I did it</h2>
