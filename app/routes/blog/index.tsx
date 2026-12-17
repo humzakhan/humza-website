@@ -2,7 +2,7 @@ import type { MetaFunction } from "react-router";
 import { useLoaderData } from "react-router";
 import { Nav } from "~/components/Nav";
 import { PostList } from "~/components/PostList";
-import { BLOG_PATH, SITE_NAME, SUBSCRIBE_URL, absoluteUrl, getPosts, postPath } from "~/lib/blog";
+import { BLOG_PATH, SITE_NAME, absoluteUrl, getPosts, postPath } from "~/lib/blog";
 import { BLOG_ID, PERSON_ID, WEBSITE_ID, jsonLd, pageMeta } from "~/lib/seo";
 import "~/styles/blog.css";
 
@@ -61,10 +61,7 @@ export default function BlogIndex() {
       <main>
         <header className="blog-header">
           <h1>Essays &amp; Notes</h1>
-          <p>
-            Essays on AI engineering, agent infrastructure and verifying AI-generated code, by a product engineer in Montréal.
-          </p>
-          <a className="subscribe" href={SUBSCRIBE_URL} rel="noopener">Subscribe</a>
+          <p>What I’m learning from building with AI agents.</p>
         </header>
         <PostList posts={posts} />
       </main>
